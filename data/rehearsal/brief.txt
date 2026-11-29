@@ -1,0 +1,1 @@
+I need an assistant for ship safety officers and crew trainers. It should answer questions about how to abandon ship, how to stay alive while adrift at sea (water, food, exposure, signalling), and basic first aid for burns, scalds and frost-bite. It should also tell trainees the current sea state and weather at their position right now.

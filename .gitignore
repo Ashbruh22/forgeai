@@ -38,3 +38,6 @@ huggingface/
 .cache_noise/
 .cache_confirm/
 .cache_final/
+
+# Evidence of an unattended build is committed (the *.log rule above ignores every other log)
+!runs/final/**/build.log
