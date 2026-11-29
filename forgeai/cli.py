@@ -440,9 +440,12 @@ def _not_yet(phase: str) -> None:
 
 
 @app.command()
-def build() -> None:
-    """Brief + documents -> tested agent (phases P3 to P9)."""
-    _not_yet("P3-P9")
+def report(run: Path = typer.Option(..., help="A finished run folder")) -> None:
+    """Write 05_final/report.md and scorecard.md from the run's artifacts (nothing is typed in by hand)."""
+    from forgeai.report import write_report
+
+    path = write_report(run)
+    console.print(f"[green]wrote {path} and scorecard.md[/green]")
 
 
 @app.command("eval")
