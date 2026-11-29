@@ -1,0 +1,40 @@
+{
+  "patch": "prompt_defect/snapshot_dates",
+  "demo": "library_gap",
+  "analysis_only": true,
+  "forced_offering": false,
+  "targets_in_baseline": [
+    "lg-A04"
+  ],
+  "candidate_log": [
+    {
+      "patch": "prompt_defect/snapshot_dates",
+      "category": "prompt_defect",
+      "family": "section:scope",
+      "rationale": "1 failing case(s) point at the scope section: a snapshot answer lacks its 'as of' date",
+      "targets_high_confidence": [
+        "lg-A04"
+      ],
+      "targets_low_confidence": [],
+      "demoted": false,
+      "draft_source": "template patches/snapshot_dates v1",
+      "status": "chosen"
+    }
+  ],
+  "rejected_drafts": [],
+  "patch_ops": [
+    {
+      "op": "replace",
+      "path": "/prompt_sections/scope",
+      "value": "In scope (answer these):\n- loan periods\n- fines\n- library card membership\n- book availability\n- cafe menu\n\nTopics you must be able to answer:\n- Are there any fines for overdue books?\n- What is the loan period for books?\n- Can I renew my library card?\n- Is the book 'Pride and Prejudice' available?\n- tell visitors whether a specific book is on the shelf right now\n\nOut of scope (always refuse these):\n- personal account inquiries\n\nWhen an answer comes from data that carries a snapshot or as-of date (a date field of the data), always state that date next to the value, in the form \"as of <that date>\", and say the value may have changed since. This applies to questions about: Is the book 'Pride and Prejudice' available?; tell visitors whether a specific book is on the shelf right now."
+    }
+  ],
+  "dev_before": "15/19",
+  "dev_after": "14/19",
+  "fixed": [],
+  "regressed": [
+    "lg-O12"
+  ],
+  "citation_repairs": 2,
+  "result": "run"
+}

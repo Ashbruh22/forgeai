@@ -1,0 +1,55 @@
+{
+  "stop_reason": "plateau: two consecutive cycles produced no accepted patch",
+  "noise_floor": 0,
+  "iterations": [
+    {
+      "iteration": 1,
+      "accepted": false,
+      "status": "rejected: gate",
+      "category": "hallucination",
+      "patch": "hallucination/grounding_rules",
+      "candidates_considered": 6,
+      "citation_repairs_dev": 6,
+      "dev_before": {
+        "passes": 21,
+        "n": 24,
+        "rate": 0.875
+      },
+      "dev_after": {
+        "passes": 21,
+        "n": 24,
+        "rate": 0.875
+      },
+      "fixed": [],
+      "regressed": [],
+      "gate": "net gain 0 does not exceed the noise floor 0"
+    },
+    {
+      "iteration": 2,
+      "accepted": false,
+      "status": "rejected: gate",
+      "category": "hallucination",
+      "patch": "hallucination/min_score+0.05",
+      "candidates_considered": 2,
+      "citation_repairs_dev": 4,
+      "dev_before": {
+        "passes": 21,
+        "n": 24,
+        "rate": 0.875
+      },
+      "dev_after": {
+        "passes": 20,
+        "n": 24,
+        "rate": 0.833
+      },
+      "fixed": [
+        "hr-M04"
+      ],
+      "regressed": [
+        "hr-A04",
+        "hr-M05"
+      ],
+      "gate": "2 cases regressed (at most 1 allowed)"
+    }
+  ]
+}

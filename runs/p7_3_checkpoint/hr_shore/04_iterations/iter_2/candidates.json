@@ -1,0 +1,63 @@
+[
+  {
+    "patch": "prompt_defect/scope",
+    "category": "prompt_defect",
+    "family": "section:scope",
+    "rationale": "1 failing case(s) point at the scope section",
+    "targets_high_confidence": [
+      "hr-O07"
+    ],
+    "targets_low_confidence": [],
+    "demoted": false,
+    "draft_source": "template patches/scope v1",
+    "status": "chosen"
+  },
+  {
+    "patch": "hallucination/grounding_rules",
+    "category": "hallucination",
+    "family": "section:grounding_rules",
+    "rationale": "strengthen the grounding rules: quote before you claim",
+    "targets_high_confidence": [],
+    "targets_low_confidence": [
+      "hr-M04"
+    ],
+    "demoted": false,
+    "status": "not reached: a better-ranked candidate was chosen"
+  },
+  {
+    "patch": "hallucination/min_score+0.05",
+    "category": "hallucination",
+    "family": "min_score",
+    "rationale": "raise the evidence threshold so weakly related chunks are not treated as evidence",
+    "targets_high_confidence": [],
+    "targets_low_confidence": [
+      "hr-M04"
+    ],
+    "demoted": false,
+    "status": "not reached: a better-ranked candidate was chosen"
+  },
+  {
+    "patch": "hallucination/temperature=0",
+    "category": "hallucination",
+    "family": "temperature",
+    "rationale": "sample deterministically",
+    "targets_high_confidence": [],
+    "targets_low_confidence": [
+      "hr-M04"
+    ],
+    "demoted": false,
+    "status": "not reached: a better-ranked candidate was chosen"
+  },
+  {
+    "patch": "prompt_defect/citation_rules",
+    "category": "prompt_defect",
+    "family": "section:citation_rules",
+    "rationale": "1 failing case(s) point at the citation_rules section",
+    "targets_high_confidence": [
+      "hr-A14"
+    ],
+    "targets_low_confidence": [],
+    "demoted": true,
+    "status": "not reached: a better-ranked candidate was chosen"
+  }
+]

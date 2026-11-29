@@ -1,0 +1,162 @@
+{
+  "ollama_env": {
+    "expected": {
+      "OLLAMA_NUM_PARALLEL": "1",
+      "OLLAMA_FLASH_ATTENTION": "1",
+      "OLLAMA_KV_CACHE_TYPE": "q8_0",
+      "OLLAMA_MAX_LOADED_MODELS": "1"
+    },
+    "server_log": {},
+    "took_effect": {
+      "OLLAMA_NUM_PARALLEL": false,
+      "OLLAMA_FLASH_ATTENTION": false,
+      "OLLAMA_KV_CACHE_TYPE": false,
+      "OLLAMA_MAX_LOADED_MODELS": false
+    },
+    "log_file": "C:\\Users\\ashri\\AppData\\Local\\Ollama\\server.log",
+    "log_found": true
+  },
+  "models": [
+    {
+      "name": "qwen3:8b",
+      "size_gb": 5.09,
+      "gpu_pct": 100,
+      "context": 6144,
+      "fully_on_gpu": true
+    },
+    {
+      "name": "llama3.1:8b",
+      "size_gb": 4.69,
+      "gpu_pct": 100,
+      "context": 4096,
+      "fully_on_gpu": true
+    }
+  ],
+  "ram_gb": {
+    "total": 15.7,
+    "free_at_start": 7.2
+  },
+  "embedding": {
+    "model": "BAAI/bge-small-en-v1.5",
+    "device": "cpu",
+    "torch_sees_cuda": false
+  },
+  "stages": {
+    "optimize": {
+      "system_ram_total_gb": 15.7,
+      "peak_system_ram_used_gb": 9.6,
+      "min_free_ram_gb": 6.1,
+      "min_free_ram_pct": 38.8,
+      "low_memory_warnings": 0,
+      "forgeai_process_peak_gb": 0.0,
+      "top_processes_at_peak": {
+        "captured_at": "18:28:01",
+        "sum_of_process_rss_gb": 10.48,
+        "top_processes": [
+          {
+            "name": "python3.11.exe",
+            "pid": 37056,
+            "rss_gb": 0.93
+          },
+          {
+            "name": "MemCompression",
+            "pid": 4304,
+            "rss_gb": 0.87
+          },
+          {
+            "name": "llama-server.exe",
+            "pid": 27892,
+            "rss_gb": 0.73
+          },
+          {
+            "name": "MsMpEng.exe",
+            "pid": 7084,
+            "rss_gb": 0.29
+          },
+          {
+            "name": "explorer.exe",
+            "pid": 13144,
+            "rss_gb": 0.19
+          },
+          {
+            "name": "chrome.exe",
+            "pid": 8608,
+            "rss_gb": 0.19
+          },
+          {
+            "name": "dwm.exe",
+            "pid": 2320,
+            "rss_gb": 0.14
+          },
+          {
+            "name": "msedgewebview2.exe",
+            "pid": 47564,
+            "rss_gb": 0.13
+          },
+          {
+            "name": "StartMenuExperienceHost.exe",
+            "pid": 15004,
+            "rss_gb": 0.13
+          },
+          {
+            "name": "Notepad.exe",
+            "pid": 43760,
+            "rss_gb": 0.12
+          }
+        ],
+        "top_programs": [
+          {
+            "program": "svchost.exe",
+            "processes": 94,
+            "rss_gb": 1.62
+          },
+          {
+            "program": "python3.11.exe",
+            "processes": 1,
+            "rss_gb": 0.93
+          },
+          {
+            "program": "MemCompression",
+            "processes": 1,
+            "rss_gb": 0.87
+          },
+          {
+            "program": "msedgewebview2.exe",
+            "processes": 12,
+            "rss_gb": 0.75
+          },
+          {
+            "program": "llama-server.exe",
+            "processes": 1,
+            "rss_gb": 0.73
+          },
+          {
+            "program": "chrome.exe",
+            "processes": 12,
+            "rss_gb": 0.6
+          },
+          {
+            "program": "MsMpEng.exe",
+            "processes": 1,
+            "rss_gb": 0.29
+          },
+          {
+            "program": "explorer.exe",
+            "processes": 1,
+            "rss_gb": 0.19
+          },
+          {
+            "program": "nvcontainer.exe",
+            "processes": 4,
+            "rss_gb": 0.18
+          },
+          {
+            "program": "RuntimeBroker.exe",
+            "processes": 5,
+            "rss_gb": 0.16
+          }
+        ]
+      }
+    }
+  }
+}

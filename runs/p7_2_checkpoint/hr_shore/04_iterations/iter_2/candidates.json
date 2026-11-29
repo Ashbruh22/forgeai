@@ -1,0 +1,26 @@
+[
+  {
+    "patch": "hallucination/min_score+0.05",
+    "category": "hallucination",
+    "family": "min_score",
+    "rationale": "raise the evidence threshold so weakly related chunks are not treated as evidence",
+    "targets_high_confidence": [],
+    "targets_low_confidence": [
+      "hr-M04"
+    ],
+    "demoted": false,
+    "status": "chosen"
+  },
+  {
+    "patch": "hallucination/temperature=0",
+    "category": "hallucination",
+    "family": "temperature",
+    "rationale": "sample deterministically",
+    "targets_high_confidence": [],
+    "targets_low_confidence": [
+      "hr-M04"
+    ],
+    "demoted": false,
+    "status": "not reached: a better-ranked candidate was chosen"
+  }
+]

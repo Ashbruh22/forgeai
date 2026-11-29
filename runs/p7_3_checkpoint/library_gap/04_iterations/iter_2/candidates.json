@@ -1,0 +1,110 @@
+[
+  {
+    "patch": "retrieval_miss/top_k+2",
+    "category": "retrieval_miss",
+    "family": "top_k",
+    "rationale": "the gold chunk was not among the top-k chunks: widen the window by two",
+    "targets_high_confidence": [
+      "lg-M01",
+      "lg-M03",
+      "lg-M04"
+    ],
+    "targets_low_confidence": [],
+    "demoted": false,
+    "status": "chosen"
+  },
+  {
+    "patch": "retrieval_miss/query_rewrite",
+    "category": "retrieval_miss",
+    "family": "query_rewrite",
+    "rationale": "rewrite the question into a standalone search query before retrieving",
+    "targets_high_confidence": [
+      "lg-M01",
+      "lg-M03",
+      "lg-M04"
+    ],
+    "targets_low_confidence": [],
+    "demoted": false,
+    "status": "not reached: a better-ranked candidate was chosen"
+  },
+  {
+    "patch": "retrieval_miss/chunk_size+30%",
+    "category": "retrieval_miss",
+    "family": "chunk_size",
+    "rationale": "change the chunk size +30% so a passage is not split from its context (or a chunk dilutes it)",
+    "targets_high_confidence": [
+      "lg-M01",
+      "lg-M03",
+      "lg-M04"
+    ],
+    "targets_low_confidence": [],
+    "demoted": false,
+    "status": "not reached: a better-ranked candidate was chosen"
+  },
+  {
+    "patch": "retrieval_miss/chunk_size-30%",
+    "category": "retrieval_miss",
+    "family": "chunk_size",
+    "rationale": "change the chunk size -30% so a passage is not split from its context (or a chunk dilutes it)",
+    "targets_high_confidence": [
+      "lg-M01",
+      "lg-M03",
+      "lg-M04"
+    ],
+    "targets_low_confidence": [],
+    "demoted": false,
+    "status": "not reached: a better-ranked candidate was chosen"
+  },
+  {
+    "patch": "retrieval_miss/min_score-0.05",
+    "category": "retrieval_miss",
+    "family": "min_score",
+    "rationale": "lower the evidence threshold so a borderline chunk is not cut",
+    "targets_high_confidence": [
+      "lg-M01",
+      "lg-M03",
+      "lg-M04"
+    ],
+    "targets_low_confidence": [],
+    "demoted": false,
+    "status": "not reached: a better-ranked candidate was chosen"
+  },
+  {
+    "patch": "retrieval_miss/overlap+20",
+    "category": "retrieval_miss",
+    "family": "overlap",
+    "rationale": "more overlap between neighbouring chunks",
+    "targets_high_confidence": [
+      "lg-M01",
+      "lg-M03",
+      "lg-M04"
+    ],
+    "targets_low_confidence": [],
+    "demoted": false,
+    "status": "not reached: a better-ranked candidate was chosen"
+  },
+  {
+    "patch": "prompt_defect/snapshot_dates",
+    "category": "prompt_defect",
+    "family": "section:scope",
+    "rationale": "1 failing case(s) point at the scope section: a snapshot answer lacks its 'as of' date",
+    "targets_high_confidence": [
+      "lg-A04"
+    ],
+    "targets_low_confidence": [],
+    "demoted": false,
+    "status": "not reached: a better-ranked candidate was chosen"
+  },
+  {
+    "patch": "prompt_defect/scope",
+    "category": "prompt_defect",
+    "family": "section:scope",
+    "rationale": "1 failing case(s) point at the scope section",
+    "targets_high_confidence": [
+      "lg-A04"
+    ],
+    "targets_low_confidence": [],
+    "demoted": false,
+    "status": "not reached: a better-ranked candidate was chosen"
+  }
+]

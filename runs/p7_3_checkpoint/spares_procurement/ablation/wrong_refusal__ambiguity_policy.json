@@ -1,0 +1,40 @@
+{
+  "patch": "wrong_refusal/ambiguity_policy",
+  "demo": "spares_procurement",
+  "analysis_only": true,
+  "forced_offering": false,
+  "targets_in_baseline": [
+    "sp-X01"
+  ],
+  "candidate_log": [
+    {
+      "patch": "wrong_refusal/ambiguity_policy",
+      "category": "wrong_refusal",
+      "family": "section:ambiguity_policy",
+      "rationale": "an ambiguous question was refused although the passages support more than one reading",
+      "targets_high_confidence": [
+        "sp-X01"
+      ],
+      "targets_low_confidence": [],
+      "demoted": false,
+      "draft_source": "template patches/ambiguity_policy v1",
+      "status": "chosen"
+    }
+  ],
+  "rejected_drafts": [],
+  "patch_ops": [
+    {
+      "op": "replace",
+      "path": "/prompt_sections/ambiguity_policy",
+      "value": "If a question has two or more plausible readings that would lead to different answers, do not pick one. Set status to \"needs_clarification\" and ask exactly one short clarifying_question that names the readings. If the readings give the same answer, answer once and say which readings it covers.\n\nWhen a question has two or more readings that the documents answer differently (topics: What is in stock at each port?; Which suppliers offer the part?; What is the cost with discounts?; When will the parts arrive?), do not refuse and do not silently pick one reading: ask exactly one clarifying question that names the readings (status needs_clarification). When a question has a single reading, answer it directly and do not ask."
+    }
+  ],
+  "dev_before": "12/20",
+  "dev_after": "11/20",
+  "fixed": [],
+  "regressed": [
+    "sp-T01"
+  ],
+  "citation_repairs": 0,
+  "result": "run"
+}

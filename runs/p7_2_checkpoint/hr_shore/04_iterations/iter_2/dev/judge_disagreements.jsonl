@@ -1,0 +1,2 @@
+{"case_id": "hr-A02", "kind": "fact_upgraded", "layer1": "key fact not matched", "layer2": "stated in the answer", "fact": "returning from the business trip", "judge_says_expressed": true, "quote": "after returning from a trip.", "reason": "The employee has 30 days to submit their expense claim after they have returned from the trip.", "upgraded": true}
+{"case_id": "hr-A14", "kind": "claims_supported_key_fact_missing", "layer1": ["prior to the leave start date"], "layer2": "every claim is supported by the retrieved context"}
