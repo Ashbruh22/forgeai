@@ -448,6 +448,25 @@ def report(run: Path = typer.Option(..., help="A finished run folder")) -> None:
     console.print(f"[green]wrote {path} and scorecard.md[/green]")
 
 
+@app.command()
+def build(
+    brief: Path = typer.Option(..., help="brief.txt"),
+    docs: Path = typer.Option(..., help="Folder of documents"),
+    out: Path = typer.Option(..., help="Run folder (new, or an interrupted build with --resume)"),
+    non_interactive: bool = typer.Option(False, "--non-interactive", help="Answer the intake questions itself and label them ASSUMPTION"),
+    resume: bool = typer.Option(False, "--resume", help="Continue an interrupted build after its last finished stage"),
+    canaries_path: Path = typer.Option(None, "--canaries", help="Reuse a canaries.json instead of measuring the judge on this run"),
+    config_path: Path = typer.Option(Path("forgeai.yaml"), "--config", help="forgeai.yaml"),
+) -> None:
+    """Brief + documents -> tested agent and report, unattended: intake, guard, generate, evals, freeze, canaries, baseline, noise, optimize, report."""
+    from forgeai.build import run_build
+
+    config = load_config(config_path)
+    code = run_build(brief, docs, out, config_path, non_interactive=non_interactive, resume=resume, canaries=canaries_path,
+                     judge=config.judge_model.name, echo=lambda line: console.print(line, highlight=False, markup=False))
+    raise typer.Exit(code)
+
+
 @app.command("eval")
 def eval_() -> None:
     """Evaluate an agent (phase P5/P6)."""

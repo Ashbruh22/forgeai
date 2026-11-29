@@ -37,3 +37,4 @@ huggingface/
 .forgeai.lock
 .cache_noise/
 .cache_confirm/
+.cache_final/
