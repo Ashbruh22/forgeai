@@ -309,3 +309,35 @@ Fixes in layer 1 (`layer1.py`, `normalize.py`): punctuation-insensitive matching
 **Response cache note.** Re-running a patch whose critic draft is byte-identical to an earlier run reads the cached agent answers (same prompt, same seed): hr_shore's P7.1 optimize stage took 53 s for that reason. That is reproducibility, not a skipped measurement.
 
 **Verification.** Offline suite 465 passed; full live suite 36 passed (`runs/p7_1_checkpoint/live_suite.log`).
+
+
+## M. P7.2 and P7.3: ranking, precedence, no-op guard, allowlist, rule templates (2026-11-29)
+
+**P7.2 loop changes.** (1) *Classification precedence:* a low-confidence layer-2 "unsupported claim" verdict no longer decides the category when a code-checked signal applies (a missing key fact, wrong citation or tool failure with the gold chunk retrieved); the failure keeps its `low_confidence` flag. sp-A01 moved from hallucination to prompt_defect/scope with the `snapshot_date` tag, the same as lg-A04. No other iteration-0 classification changed. (2) *Ranking:* each candidate is scored by the high-confidence failures its tag targets (`patches.targeted`), then the low-confidence ones; after a rejection every candidate of the same family (section or parameter family: `top_k`, `min_score`, `section:citation_rules` for both citation patches, `section:refusal_policy` for both refusal patches) is demoted below other families; the same family is never picked twice in a row (logged as a skip). (3) *No-op guard:* a drafted text more than 0.9 similar (normalised word edit similarity) to the section, or a patch that leaves the agent unchanged, is skipped without a dev run and without costing a cycle. The critic is given the failure tag and a generic description of the defect, never judge output or case text.
+
+**Test changed after it was first written (section B rule).** `test_the_loop_never_runs_more_than_three_cycles_after_the_baseline` relied on picking `top_k+2` three times in a row; the new rule forbids that, so the scripted evaluator now rewards three different families. The cap itself is unchanged.
+
+**Finding: the 8B critic could not write general rules.** In P7.2 no text patch ever reached a dev run. On spares every `gap_refusal` draft was rejected (first the guard flagged the snapshot date, which the section already carried; the retry dropped a listed refusal item); on hr_shore the drafts were no-ops (similarity 1.00 or unchanged text). So the optimizer could only tune retrieval and the prompt-defect category never produced a fix. The P7.2 run is kept in `runs/p7_2_checkpoint/` as the evidence.
+
+**P7.3 fix.** (a) *Allowlist:* words that come from `requirements.yaml` (topic, gap and aspect names, redirects, must-refuse items, scope lists, the snapshot field name) may appear in patch text and may overlap a dev question (`templates.PatchContext.vocabulary`). Still banned: question 5-grams, key-fact values, identifiers, and entities only a dev case names. One related change in the guard: a date that the section already contains is not a new leak (before, it blocked the generator's own refusal text). (b) *Templates:* `gap_refusal`, `snapshot_dates`, `ambiguity_policy`, `citation_format` and `scope` are fixed generic rules in `forgeai/prompts/patches/` (versioned), filled only from requirements and appended to the existing section, so no listed refusal item can be dropped. Dates are never inserted. A template the requirements cannot fill (for example `snapshot_dates` on hr_shore, which has no snapshot topic) is "unfit" and the critic LLM drafts instead; `candidates.json` logs `draft_source` for every text patch. Tests: a gap-refusal rule naming the gap passes the guard and the same rule fails without the allowlist; rules containing a dev key-fact phrase, number or identifier fail.
+
+**Ablation (analysis only, `scripts/p7_ablation.py`, one patch alone on agent v0, dev only, no gate).**
+
+| Patch | Demo | Dev | Fixed | Regressed |
+|---|---|---|---|---|
+| gap_refusal | spares | 12 to 12/20 | sp-O08 | sp-T01 |
+| ambiguity_policy | spares | 12 to 11/20 | none | sp-T01 |
+| snapshot_dates | spares | 12 to 11/20 | none | sp-T01 |
+| snapshot_dates | library_gap | 15 to 14/19 | none | lg-O12 |
+| scope | hr_shore | 21 to 21/24 | none | none |
+| few_shot_format | hr_shore | not run (skipped for time and memory) | | |
+
+`gap_refusal` is the first non-retrieval fix (sp-O08). The ablation was twice interrupted by the OS memory monitor; those runs were not restarted automatically.
+
+**Diagnosis sp-T01 (single-case runs).** Under v0 the answer is "...is 10." and passes. Under all three spares patches it is "...is 10 units.": the value, citation and tool call are right and the fact check passes, but the layer-2 judge flags "nothing says the unit is units" as an unsupported claim. This is a judge false positive on an added unit word, triggered by any added prompt text (it re-samples the wording); it is not a spill of `gap_refusal`'s wording, so no template was changed. The judge is frozen, so it is not fixed here. lg-O12 is the case that already flipped in the library_gap noise measurement.
+
+**Diagnosis snapshot dates (sp-A01, lg-A04).** The date IS in the retrieved context: every CSV row chunk carries `snapshot_date: ...` (sp-A01's chunk `#c208`, lg-A04's `books.csv#c7`), and the answers cite exactly that row. With the `snapshot_dates` rule in the scope section the answers are unchanged (no "as of"). So this is not an ingestion defect and nothing was changed there; the 8B agent model ignores the rule. Documented as a model limit.
+
+**Final P7 run** (`runs/p7_3_checkpoint/`; same gate, confirmation rerun and 3-cycle cap; baselines and noise floors reused, eval and judge hashes unchanged). Shipped agents: hr_shore = v0 (dev 21/24, test 6/8); spares = iteration 1 (dev 15/20, test 5/8; `top_k` 6 to 8 and BM25 weight 0.5 to 0.7, a retrieval patch, 3 of 3 fixes held on the confirmation rerun); library_gap = v0 (dev 15/19, test 6/8). hr_shore tried two template patches (`citation_format`, `scope`, both written from the templates): net 0, rejected. Rejected candidates are not shipped (hr_shore's `scope` candidate scored 5/8 on test). Text patches rank behind retrieval patches because they target fewer high-confidence failures, and the only case `gap_refusal` targets on spares (sp-O08) is low-confidence, so it was never chosen in the loop; its effect is shown only by the ablation. The classification, the library and the loop now work as specified, but the factory run shows one accepted patch over three demos.
+
+**Verification.** Full live suite 36 passed (`runs/p7_3_checkpoint/live_suite.log`).
