@@ -148,7 +148,7 @@ def agent_diff(agent0_path: Path, final: AgentDef, corpus_dir: Path) -> str:
 
 
 def run_optimizer(run_dir: Path, out: Path, config: ForgeConfig, embedder: Embedder, low_types: list[str], vocabulary: str,
-                  progress=print) -> LoopResult:  # noqa: ANN001
+                  context=None, progress=print) -> LoopResult:  # noqa: ANN001
     """Iteration 0 is the baseline in ``out/05_baseline``; this runs up to three cycles and writes ``04_iterations`` and ``05_final``."""
     check_frozen(run_dir, config)
     noise = json.loads((out / "noise_floor.json").read_text(encoding="utf-8"))  # the loop refuses to run without a measured floor
@@ -183,7 +183,7 @@ def run_optimizer(run_dir: Path, out: Path, config: ForgeConfig, embedder: Embed
 
     result = optimize(agent0=agent0, cases=dev, baseline=baseline, evaluator=DevEvaluator(ruler, list(dev.values())), config=config, out=out,
                       corpus_dir=corpus_dir, noise_floor=int(noise["noise_floor"]), vocabulary=vocabulary, after_iteration=after_iteration,
-                      leakage_check=leakage_check_for(embedder, [c.question for c in dev.values()]))
+                      leakage_check=leakage_check_for(embedder, [c.question for c in dev.values()]), context=context)
     final_dir = out / "05_final"
     write_agent(result.final, final_dir, corpus_dir)
     (final_dir / "agent_diff.txt").write_text(agent_diff(agent0_path, result.final, corpus_dir), encoding="utf-8")

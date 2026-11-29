@@ -93,16 +93,20 @@ def classify(case: EvalCase, score: CaseScore) -> Failure:
     # expected answered, got answered
     if _retrieval_incomplete(case, score):
         return Failure(cid, RETRIEVAL_MISS, "", "no gold chunk (or not every expected document) was among the retrieved chunks")
-    if l2.unsupported:
-        return Failure(cid, HALLUCINATION, "grounding_rules", "; ".join(c.missing for c in l2.claims if not c.supported)[:200], score.low_confidence)
-    if l1.citation_issues or l1.source_ok is False or l1.grounded_ok is False:
-        return Failure(cid, PROMPT_DEFECT, "citation_rules", "wrong or invalid citation: the expected source was not cited", tags=("citation_source",))
-    if l1.tool_ok is False:
-        return Failure(cid, PROMPT_DEFECT, "tool_policy", "; ".join(l1.tool_notes))
     kinds = sorted({f.kind for f in l1.facts if not f.matched})
+    code_signal = bool(l1.citation_issues or l1.source_ok is False or l1.grounded_ok is False or l1.tool_ok is False or kinds)
+    if l2.unsupported and not (score.low_confidence and code_signal):
+        return Failure(cid, HALLUCINATION, "grounding_rules", "; ".join(c.missing for c in l2.claims if not c.supported)[:200], score.low_confidence)
+    # Precedence (P7.2): a low-confidence layer-2 verdict never decides the category when a code-checked signal applies (gold
+    # chunk retrieved, yet a citation, tool or key fact is wrong or missing). The low_confidence flag is kept on the failure.
+    lc = score.low_confidence and bool(l2.unsupported)
+    if l1.citation_issues or l1.source_ok is False or l1.grounded_ok is False:
+        return Failure(cid, PROMPT_DEFECT, "citation_rules", "wrong or invalid citation: the expected source was not cited", lc, ("citation_source",))
+    if l1.tool_ok is False:
+        return Failure(cid, PROMPT_DEFECT, "tool_policy", "; ".join(l1.tool_notes), lc)
     tags = ("snapshot_date",) if "snapshot_date" in kinds else ()
     return Failure(cid, PROMPT_DEFECT, "scope", f"the answer lacks required facts (kinds: {', '.join(kinds) or 'phrase'}) that were supported by the evidence",
-                   tags=tags)
+                   lc, tags)
 
 
 def classify_all(cases: dict[str, EvalCase], scores: dict[str, CaseScore]) -> list[Failure]:

@@ -41,6 +41,21 @@ class PatchSet:
     def needs_text(self) -> bool:
         return bool(self.section)
 
+    @property
+    def family(self) -> str:
+        """What the patch touches: a prompt section, or one retrieval/model parameter family. Two patches of one family are
+        variants of the same idea (``citation_format`` and ``citation_rules`` both rewrite citation_rules; every top_k step is top_k)."""
+        if self.section:
+            return f"section:{self.section}"
+        name = self.id.split("/", 1)[1]
+        if name == "few_shot_format":
+            return "few_shot"
+        for prefix, fam in (("top_k", "top_k"), ("reserve_prose", "reserve_prose"), ("query_rewrite", "query_rewrite"), ("chunk_size", "chunk_size"),
+                            ("min_score", "min_score"), ("overlap", "overlap"), ("temperature", "temperature")):
+            if name.startswith(prefix):
+                return fam
+        return name
+
 
 def to_dict(agent: AgentDef) -> dict[str, Any]:
     return agent.model_dump(mode="json")
@@ -212,6 +227,28 @@ def _prompt_candidates(agent: AgentDef, failures: list[Failure]) -> list[PatchSe
                             "answers break the reply format: add one format-only example (a made-up passage, no corpus content)"))
     seen: set[str] = set()
     return [p for p in out if not (p.id in seen or seen.add(p.id))]
+
+
+_FORMAT_TAGS = {"contract_invalid", "citation_invalid"}
+
+
+def targeted(patch: PatchSet, failures: list[Failure]) -> list[Failure]:
+    """The current failures a patch is meant to fix: those of its category that carry the tag (or point at the section) it addresses."""
+    name = patch.id.split("/", 1)[1]
+    mine = [f for f in failures if f.category == patch.category]
+    if name == "gap_refusal":
+        return [f for f in mine if "expected_refused" in f.tags]
+    if name == "ambiguity_policy":
+        return [f for f in mine if "ambiguous" in f.tags]
+    if name == "snapshot_dates":
+        return [f for f in mine if "snapshot_date" in f.tags]
+    if name == "citation_format":
+        return [f for f in mine if {"citation_invalid", "citation_source"} & set(f.tags)]
+    if name == "few_shot_format":
+        return [f for f in mine if _FORMAT_TAGS & set(f.tags)]
+    if patch.section:
+        return [f for f in mine if f.section == patch.section]
+    return mine
 
 
 def candidates(category: str, agent: AgentDef, failures: list[Failure], questions: list[str], *, crowded_out: bool = False,

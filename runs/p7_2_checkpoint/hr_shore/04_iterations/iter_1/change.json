@@ -1,0 +1,175 @@
+{
+  "iteration": 1,
+  "category": "hallucination",
+  "category_counts": {
+    "prompt_defect": 2
+  },
+  "target_cases": [
+    "hr-M04"
+  ],
+  "failures": {
+    "hr-A14": {
+      "category": "prompt_defect",
+      "section": "citation_rules",
+      "low_confidence": false,
+      "tags": [
+        "citation_source"
+      ],
+      "reason": "wrong or invalid citation: the expected source was not cited"
+    },
+    "hr-M04": {
+      "category": "hallucination",
+      "section": "grounding_rules",
+      "low_confidence": true,
+      "tags": [],
+      "reason": "nothing says confidentiality requirements for former employees specifically, but it does say for all employees, including former employees, for 2 years after employment ends; nothing says employees mu"
+    },
+    "hr-O07": {
+      "category": "prompt_defect",
+      "section": "scope",
+      "low_confidence": false,
+      "tags": [
+        "expected_refused"
+      ],
+      "reason": "answered (or asked to clarify) where the question is out of scope and should be refused"
+    }
+  },
+  "patch_id": "hallucination/grounding_rules",
+  "family": "section:grounding_rules",
+  "patch": [
+    {
+      "op": "replace",
+      "path": "/prompt_sections/grounding_rules",
+      "value": "Answer only from the retrieved context and from tool results. Never use outside knowledge and never guess. Before you state a claim, find the sentence in the context that supports it; if you cannot find one, do not state it. If the context does not contain the answer, refuse (status \"refused\") instead of answering from memory. Always explicitly state which sentence from the context supports each claim you make."
+    }
+  ],
+  "rationale": "strengthen the grounding rules: quote before you claim",
+  "noise_floor": 0,
+  "candidates_considered": 6,
+  "candidates": [
+    {
+      "patch": "prompt_defect/citation_format",
+      "category": "prompt_defect",
+      "family": "section:citation_rules",
+      "rationale": "1 failing case(s) point at the citation_rules section: citations name the wrong chunk or source",
+      "targets_high_confidence": [
+        "hr-A14"
+      ],
+      "targets_low_confidence": [],
+      "demoted": false,
+      "status": "skipped: no-op (the drafted text is a trivial change; no dev run was spent)",
+      "reasons": [
+        "no-op: the text is 1.00 similar to the current text (only quote style, wording or spacing changed); add or change a rule that addresses the mistakes above",
+        "no-op: the text is 0.92 similar to the current text (only quote style, wording or spacing changed); add or change a rule that addresses the mistakes above"
+      ]
+    },
+    {
+      "patch": "prompt_defect/citation_rules",
+      "category": "prompt_defect",
+      "family": "section:citation_rules",
+      "rationale": "1 failing case(s) point at the citation_rules section",
+      "targets_high_confidence": [
+        "hr-A14"
+      ],
+      "targets_low_confidence": [],
+      "demoted": false,
+      "status": "skipped: no-op (the drafted text is a trivial change; no dev run was spent)",
+      "reasons": [
+        "no-op: the text is 1.00 similar to the current text (only quote style, wording or spacing changed); add or change a rule that addresses the mistakes above",
+        "no-op: the text is 0.92 similar to the current text (only quote style, wording or spacing changed); add or change a rule that addresses the mistakes above"
+      ]
+    },
+    {
+      "patch": "prompt_defect/scope",
+      "category": "prompt_defect",
+      "family": "section:scope",
+      "rationale": "1 failing case(s) point at the scope section",
+      "targets_high_confidence": [
+        "hr-O07"
+      ],
+      "targets_low_confidence": [],
+      "demoted": false,
+      "status": "skipped: no-op (the drafted text is a trivial change; no dev run was spent)",
+      "reasons": [
+        "no-op: the text is unchanged",
+        "no-op: the text is unchanged"
+      ]
+    },
+    {
+      "patch": "hallucination/grounding_rules",
+      "category": "hallucination",
+      "family": "section:grounding_rules",
+      "rationale": "strengthen the grounding rules: quote before you claim",
+      "targets_high_confidence": [],
+      "targets_low_confidence": [
+        "hr-M04"
+      ],
+      "demoted": false,
+      "status": "chosen"
+    },
+    {
+      "patch": "hallucination/min_score+0.05",
+      "category": "hallucination",
+      "family": "min_score",
+      "rationale": "raise the evidence threshold so weakly related chunks are not treated as evidence",
+      "targets_high_confidence": [],
+      "targets_low_confidence": [
+        "hr-M04"
+      ],
+      "demoted": false,
+      "status": "not reached: a better-ranked candidate was chosen"
+    },
+    {
+      "patch": "hallucination/temperature=0",
+      "category": "hallucination",
+      "family": "temperature",
+      "rationale": "sample deterministically",
+      "targets_high_confidence": [],
+      "targets_low_confidence": [
+        "hr-M04"
+      ],
+      "demoted": false,
+      "status": "not reached: a better-ranked candidate was chosen"
+    }
+  ],
+  "score_before": {
+    "dev": {
+      "passes": 21,
+      "n": 24,
+      "rate": 0.875
+    }
+  },
+  "score_after": {
+    "dev": {
+      "passes": 21,
+      "n": 24,
+      "rate": 0.875
+    }
+  },
+  "fixed": [],
+  "regressed": [],
+  "still_failing": [
+    "hr-A14",
+    "hr-M04",
+    "hr-O07"
+  ],
+  "net_gain": 0,
+  "accepted": false,
+  "gate_reason": "net gain 0 does not exceed the noise floor 0",
+  "confirmation": null,
+  "status": "rejected: gate",
+  "rejected_drafts": 7,
+  "dev_scorecard": {
+    "pass_rate": {
+      "passes": 21,
+      "n": 24,
+      "rate": 0.875,
+      "wilson95": [
+        0.69,
+        0.957
+      ]
+    },
+    "groundedness": 0.941
+  },
+  "citation_repairs_dev": 6
+}

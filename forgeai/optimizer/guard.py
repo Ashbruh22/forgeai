@@ -4,11 +4,13 @@ The critic may write the TEXT of one named prompt section, and that text must be
 A text is rejected if it contains
 
 * a run of words copied from a dev question (n-gram check),
-* a key-fact value of a dev case (a number, a date, a phrase),
+* a key-fact value of a dev case (a number, a date, a phrase) that the section did not already contain,
 * a code or part number of a dev case, or a name or title written in a dev question that the section did not
   already contain.
 
-The check reads dev cases only. A rejected patch is logged with its reasons (``rejected_patches.json``).
+Words that come from ``requirements.yaml`` (topic, gap, aspect, refusal and snapshot-field names; ``templates.PatchContext.vocabulary``)
+are allowed: they may be written in a rule and may overlap a dev question. Question n-grams, key-fact values, identifiers
+and any other entity named only by a dev case stay banned. The check reads dev cases only. A rejected patch is logged with its reasons (``rejected_patches.json``).
 """
 
 from __future__ import annotations
@@ -26,6 +28,21 @@ _CODE = re.compile(r"(?<![\w-])[A-Za-z]{1,6}[-_]?\d[\w-]*")
 _NAME = re.compile(r"(?<![.?!] )(?<!^)\b[A-Z][a-z]{2,}(?: [A-Z][a-z]{2,})*\b")
 _QUOTED = re.compile(r"['\"‘“]([^'\"’”]{3,60})['\"’”]")
 MIN_PHRASE_FACT = 4
+NOOP_SIMILARITY = 0.9  # a rewrite at least this similar to the original (after normalising) is a no-op and is not worth a dev run
+_QUOTE_FOLD = str.maketrans({"‘": "'", "’": "'", "“": '"', "”": '"', "`": "'"})
+
+
+def is_noop(original: str, text: str) -> float | None:
+    """The normalised edit similarity (0..1) when ``text`` is a trivial change of ``original`` (quote style, case, spacing,
+    punctuation, a few words), else None. Words are compared, so reflowing or re-quoting the same sentences counts as no change."""
+    from difflib import SequenceMatcher
+
+    def words(t: str) -> list[str]:
+        return re.findall(r"[a-z0-9_]+", t.translate(_QUOTE_FOLD).lower())
+
+    a, b = words(original), words(text)
+    ratio = SequenceMatcher(None, a, b, autojunk=False).ratio() if a or b else 1.0
+    return round(ratio, 3) if ratio > NOOP_SIMILARITY else None
 
 
 def _grams(text: str, n: int = NGRAM) -> set[tuple[str, ...]]:
@@ -60,7 +77,7 @@ def violations(text: str, cases: list[EvalCase], original: str = "", allowed_voc
         for fact in case.key_facts:
             fact_text = normalize(fact.text).lower()
             if fact.kind in ("number", "snapshot_date", "date"):
-                if fact.kind != "number" and fact_text in body:
+                if fact.kind != "number" and fact_text in body and fact_text not in normalize(original).lower():  # a date the section already carries is not new
                     problems.append(f"contains the date {fact.text!r} of a dev case")
                 elif fact.kind == "number" and any(re.search(rf"(?<![\w.]){re.escape(f'{n:g}')}(?![\w])", body) for n in numbers_in(fact.text)):
                     problems.append(f"contains the number {fact.text!r}, a key fact of a dev case")

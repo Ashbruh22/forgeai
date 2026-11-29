@@ -278,13 +278,21 @@ def test_a_patch_that_does_not_beat_the_noise_floor_is_reverted_and_two_rejectio
 
 
 def test_the_loop_never_runs_more_than_three_cycles_after_the_baseline(tmp_path, config) -> None:
+    # P7.2: the same family is never picked twice in a row, so each accepted fix needs a different kind of patch
     cases = {f"c{i}": case(f"c{i}") for i in range(8)}
-    evaluator = Scripted(cases, lambda a, c: int(c.id[1:]) < (a.retrieval.top_k - 1) // 2)  # every +2 of top_k fixes one more case
+
+    def rule(a: AgentDef, c: EvalCase) -> bool:
+        i = int(c.id[1:])
+        return (i < 2 and a.retrieval.top_k >= 3) or (2 <= i < 4 and a.retrieval.query_rewrite) or (4 <= i < 6 and a.retrieval.chunking.size_tokens != 350)
+
+    evaluator = Scripted(cases, rule)
     baseline = evaluator.dev(agent(top_k=1), 0)
     result = optimize(agent0=agent(top_k=1), cases=cases, baseline=baseline, evaluator=evaluator, config=config, out=tmp_path, corpus_dir=tmp_path / "docs",
                       noise_floor=0, max_cycles=10)
     assert len(result.iterations) == 3 and evaluator.calls == [0, 1, 2, 3] and "cycle limit" in result.stop_reason
-    assert result.final.retrieval.top_k == 7
+    families = [r.change["family"] for r in result.iterations]
+    assert families[:2] == ["top_k", "query_rewrite"] and families[2] != "query_rewrite"
+    assert result.final.retrieval.top_k >= 3 and result.final.retrieval.query_rewrite
 
 
 def test_the_loop_stops_when_nothing_is_patchable(tmp_path, config) -> None:
@@ -480,3 +488,204 @@ def test_a_citation_is_not_repaired_when_the_quote_is_in_no_chunk_or_in_several_
     valid = Citation(doc="a.md", chunk_id="a.md#c1", quote="Same sentence here.")
     fixed, repairs = repair_citations([nowhere, several, valid], hits)
     assert fixed == [nowhere, several, valid] and repairs == []  # an invented quote stays invalid; so does an ambiguous one
+
+
+# ---- P7.2: classification precedence, ranking by targeted failures, family demotion, no-op guard ------------------
+
+
+def test_a_low_confidence_hallucination_verdict_does_not_decide_when_a_code_checked_signal_applies() -> None:
+    c = case("a")
+    snap = classify(c, score(c, unsupported=1, low=True, facts_ok=False))  # gold chunk retrieved, a key fact missing
+    assert snap.category == PROMPT_DEFECT and snap.section == "scope" and snap.low_confidence  # the flag is kept
+    cited = classify(c, score(c, unsupported=1, low=True, citation_issue=True))
+    assert cited.category == PROMPT_DEFECT and cited.section == "citation_rules" and cited.low_confidence
+    solid = classify(c, score(c, unsupported=1, low=False, facts_ok=False))
+    assert solid.category == HALLUCINATION  # a high-confidence unsupported claim still decides
+    assert classify(c, score(c, unsupported=1, low=True)).category == HALLUCINATION  # nothing else applies: stays a flagged hallucination
+
+
+def test_a_snapshot_date_failure_is_one_category_whatever_the_layer_two_verdict() -> None:
+    c = case("a")
+    s1 = score(c, facts_ok=False)
+    s2 = score(c, unsupported=1, low=True, facts_ok=False)
+    for s in (s1, s2):
+        s.layer1.facts[0].kind = "snapshot_date"
+    f1, f2 = classify(c, s1), classify(c, s2)
+    assert (f1.category, f1.tags) == (f2.category, f2.tags) == (PROMPT_DEFECT, ("snapshot_date",))
+
+
+def test_candidates_are_ranked_by_the_high_confidence_failures_they_target() -> None:
+    from forgeai.optimizer.loop import rank_candidates
+
+    a = agent()
+    cases = {f"c{i}": case(f"c{i}") for i in range(4)}
+    failures = [Failure("c0", PROMPT_DEFECT, "scope", "", tags=("snapshot_date",)), Failure("c1", RETRIEVAL_MISS, "", ""),
+                Failure("c2", RETRIEVAL_MISS, "", ""), Failure("c3", HALLUCINATION, "grounding_rules", "", low_confidence=True, tags=("expected_refused",))]
+    ranked = rank_candidates(a, failures, cases, DevResult({}), ["retrieval_miss", "prompt_defect", "hallucination"], set())
+    ids = [p.id for _, p in ranked]
+    assert ids[0] == "retrieval_miss/top_k+2"  # 2 high-confidence failures beat 1
+    assert ids.index("prompt_defect/snapshot_dates") < ids.index("hallucination/gap_refusal")  # 1 high-confidence beats 1 low-confidence
+
+
+def test_after_a_rejection_the_whole_family_is_demoted_below_patches_for_other_failures() -> None:
+    from forgeai.optimizer.loop import rank_candidates
+    from forgeai.optimizer.patches import PatchSet
+
+    a = agent()
+    cases = {f"c{i}": case(f"c{i}") for i in range(3)}
+    failures = [Failure("c0", RETRIEVAL_MISS, "", ""), Failure("c1", RETRIEVAL_MISS, "", ""),
+                Failure("c2", PROMPT_DEFECT, "citation_rules", "", tags=("citation_source",))]
+    ranked = rank_candidates(a, failures, cases, DevResult({}), ["retrieval_miss", "prompt_defect"], set(), frozenset({"top_k"}))
+    ids = [p.id for _, p in ranked]
+    assert ids.index("prompt_defect/citation_format") < ids.index("retrieval_miss/top_k+2")  # demoted below another failure's patch
+    assert ids.index("retrieval_miss/query_rewrite") < ids.index("retrieval_miss/top_k+2")
+    one = PatchSet("prompt_defect/citation_format", PROMPT_DEFECT, section="citation_rules").family
+    assert one == PatchSet("prompt_defect/citation_rules", PROMPT_DEFECT, section="citation_rules").family  # one family
+    assert PatchSet("retrieval_miss/top_k+2", RETRIEVAL_MISS).family == "top_k"
+    assert PatchSet("hallucination/gap_refusal", HALLUCINATION, section="refusal_policy").family == PatchSet(
+        "wrong_refusal/refusal_policy", WRONG_REFUSAL, section="refusal_policy").family
+
+
+def test_the_same_family_is_never_picked_twice_in_a_row_and_the_skip_is_logged(tmp_path, config) -> None:
+    cases = {f"c{i}": case(f"c{i}") for i in range(6)}
+    evaluator = Scripted(cases, lambda a, c: a.retrieval.top_k >= (5 if int(c.id[1:]) < 3 else 7))  # a wider top_k helps twice, but not twice in a row
+    baseline = evaluator.dev(agent(), 0)
+    result = optimize(agent0=agent(), cases=cases, baseline=baseline, evaluator=evaluator, config=config, out=tmp_path, corpus_dir=tmp_path / "docs",
+                      noise_floor=0)
+    families = [r.change["family"] for r in result.iterations]
+    assert len(families) >= 2 and all(x != y for x, y in zip(families, families[1:]))
+    log = json.loads((tmp_path / "04_iterations" / "iter_2" / "candidates.json").read_text(encoding="utf-8"))
+    assert families[0] == "top_k" and any(e["patch"] == "retrieval_miss/top_k+2" and e["status"].startswith("skipped: same family") for e in log)
+
+
+def test_a_trivial_rewrite_is_a_no_op_skipped_without_spending_a_cycle(tmp_path, config) -> None:
+    from tests.test_judge import install
+
+    cases = {"c0": case("c0")}
+    a = agent()
+    evaluator = Scripted(cases, lambda ag, c: False)
+    baseline = evaluator.dev(a, 0)
+    baseline.scores["c0"] = score(cases["c0"], unsupported=1)
+    install(config, tmp_path, SectionDraft=lambda u: {"rationale": "r", "text": "Answer from the Context."})  # only case and a full stop: a no-op
+    optimize(agent0=a, cases=cases, baseline=baseline, evaluator=evaluator, config=config, out=tmp_path, corpus_dir=tmp_path / "docs", noise_floor=0)
+    log = json.loads((tmp_path / "04_iterations" / "iter_1" / "candidates.json").read_text(encoding="utf-8"))
+    assert log[0]["patch"] == "hallucination/grounding_rules" and log[0]["status"].startswith("skipped: no-op")
+    assert next(e for e in log if e["status"] == "chosen")["patch"] == "hallucination/min_score+0.05"  # the same cycle went on to the next candidate
+    first = json.loads((tmp_path / "04_iterations" / "iter_1" / "change.json").read_text(encoding="utf-8"))
+    assert first["patch_id"] == "hallucination/min_score+0.05" and evaluator.calls[:2] == [0, 1]  # the no-op cost no dev run
+
+
+def test_the_noop_check_ignores_quote_style_and_spacing_but_not_a_new_rule() -> None:
+    old = 'Cite the "chunk" for every claim.  Quote it verbatim from the passage you rely on in the answer text.'
+    assert guard.is_noop(old, "Cite the “chunk” for every claim. Quote it verbatim from the passage you rely on in the answer text.") is not None
+    assert guard.is_noop(old, old + " Copy the chunk_id exactly as it is written in the passage header and never invent one.") is None
+
+
+def test_the_critic_is_told_the_failure_tag_and_a_generic_description_never_case_text() -> None:
+    from forgeai.optimizer.critic import mistakes
+
+    c = case("a", question="How many days does grade G7 get?")
+    text = mistakes([Failure("a", PROMPT_DEFECT, "scope", "the answer lacks 24 days for G7", tags=("snapshot_date",))], {"a": c})
+    assert "snapshot_date" in text and "date the data is valid on" in text
+    assert "G7" not in text and "24" not in text and "grade" not in text
+
+
+# ---- P7.3: requirements allowlist and deterministic rule templates -----------------------------------------------
+
+GAP = "What is the current availability status of the item at each port?"
+
+
+def _context():  # noqa: ANN202
+    from forgeai.optimizer.templates import PatchContext
+
+    return PatchContext(topics=["What is in stock at each port?"], snapshot_topics=["What is in stock at each port?"], snapshot_field="snapshot_date",
+                        gaps=[GAP], redirects=["Please contact the relevant team directly."], refuse_topics=["legal advice"], scope_in=["ship spares"],
+                        scope_out=["legal advice"])
+
+
+def test_a_rule_naming_a_requirements_gap_passes_the_guard_but_a_dev_key_fact_value_fails() -> None:
+    gap_case = case("g1", kind="out_of_scope", expected="refused", question=GAP)
+    fact_case = case("f1", question="Where is part MT-6017 held?", key_facts=[KeyFact(text="Rotterdam", kind="phrase"), KeyFact(text="24", kind="number")])
+    cases = [gap_case, fact_case]
+    vocab = _context().vocabulary()
+    rule = f"Never state the current or live value of: {GAP.rstrip('?')}. Redirect the user."
+    assert guard.violations(rule, cases, original="Refuse the listed topics.", allowed_vocabulary=vocab) == []  # the gap is named in requirements.yaml
+    assert guard.violations(rule, cases, original="Refuse the listed topics.", allowed_vocabulary="")  # without the allowlist the same rule copies a dev question
+    for bad in ("Say that the part is held in Rotterdam.", "Allow 24 days.", "Look up MT-6017 first."):
+        assert guard.violations(f"Never state the live value of the current availability status of the item. {bad}", cases,
+                                original="", allowed_vocabulary=vocab), bad
+
+
+def test_a_date_the_section_already_carries_is_not_a_leak_but_a_new_one_is() -> None:
+    c = case("d1", key_facts=[KeyFact(text="2026-11-01", kind="snapshot_date")])
+    assert guard.violations('State the data as of 2026-11-01.', [c], original="Records are as of 2026-11-01.") == []
+    assert guard.violations('State the data as of 2026-11-01.', [c], original="Records are dated.")
+
+
+def test_every_template_appends_a_rule_to_the_existing_section_and_keeps_its_text() -> None:
+    from forgeai.optimizer import templates
+
+    ctx = _context()
+    for pid, section in (("hallucination/gap_refusal", "refusal_policy"), ("prompt_defect/snapshot_dates", "scope"),
+                         ("wrong_refusal/ambiguity_policy", "ambiguity_policy"), ("prompt_defect/citation_format", "citation_rules"),
+                         ("prompt_defect/scope", "scope")):
+        before = "Refuse:\n- payroll\n- legal advice"
+        out = templates.render(pid, before, ctx)
+        assert isinstance(out, templates.Rendered) and out.text.startswith(before) and out.rule in out.text and "{{" not in out.rule, pid
+        again = templates.render(pid, out.text, ctx)
+        assert isinstance(again, templates.Rendered) and again.text == out.text  # idempotent: a rule is never added twice
+    gap = templates.render("hallucination/gap_refusal", "x", ctx)
+    assert GAP.rstrip("?") in gap.rule and "contact the relevant team" in gap.rule
+    assert "snapshot_date" in templates.render("prompt_defect/snapshot_dates", "x", ctx).rule
+
+
+def test_a_template_the_requirements_cannot_fill_is_unfit_and_a_generic_section_has_none() -> None:
+    from forgeai.optimizer import templates
+    from forgeai.optimizer.templates import PatchContext
+
+    assert isinstance(templates.render("hallucination/gap_refusal", "x", PatchContext()), templates.Unfit)
+    assert isinstance(templates.render("hallucination/grounding_rules", "x", _context()), templates.Unfit)  # no template: the critic is the fallback
+    assert isinstance(templates.render("prompt_defect/scope", "x", None), templates.Unfit)
+
+
+def test_the_snapshot_field_and_gaps_are_read_from_requirements() -> None:
+    from forgeai.intake.schema import load_requirements
+    from forgeai.optimizer.templates import PatchContext
+
+    found = 0
+    for path in sorted(Path("runs").glob("p7_*_checkpoint/*/00_intake/requirements.yaml"))[:3]:
+        ctx = PatchContext.from_requirements(load_requirements(path))
+        assert ctx.topics and ctx.vocabulary()
+        found += 1
+    assert found
+
+
+def test_a_gap_refusal_patch_is_written_by_the_template_and_logged_as_such(tmp_path, config) -> None:
+    cases = {"c0": case("c0", kind="out_of_scope", expected="refused", question=GAP)}
+    a = agent()
+    evaluator = Scripted(cases, lambda ag, c: "live value" in (ag.prompt_sections.refusal_policy or ""))
+    baseline = evaluator.dev(a, 0)
+    baseline.scores["c0"] = score(cases["c0"], status="answered", unsupported=1)
+    ctx = _context()
+    result = optimize(agent0=a, cases=cases, baseline=baseline, evaluator=evaluator, config=config, out=tmp_path, corpus_dir=tmp_path / "docs",
+                      noise_floor=0, vocabulary=ctx.vocabulary(), context=ctx)  # no critic installed: a call to it would fail the test
+    log = json.loads((tmp_path / "04_iterations" / "iter_1" / "candidates.json").read_text(encoding="utf-8"))
+    assert log[0]["patch"] == "hallucination/gap_refusal" and log[0]["status"] == "chosen" and log[0]["draft_source"].startswith("template patches/gap_refusal v1")
+    text = result.final.prompt_sections.refusal_policy
+    assert "- payroll" in text and "- legal advice" in text and "live value" in text and result.iterations[0].accepted
+
+
+def test_the_critic_is_used_only_when_no_template_fits_and_the_log_says_so(tmp_path, config) -> None:
+    from tests.test_judge import install
+
+    cases = {"c0": case("c0")}
+    a = agent()
+    evaluator = Scripted(cases, lambda ag, c: False)
+    baseline = evaluator.dev(a, 0)
+    baseline.scores["c0"] = score(cases["c0"], unsupported=1)
+    install(config, tmp_path, SectionDraft=lambda u: {"rationale": "r", "text": "Answer only from the retrieved passages, and say so when they do not contain the answer."})
+    ctx = _context()
+    optimize(agent0=a, cases=cases, baseline=baseline, evaluator=evaluator, config=config, out=tmp_path, corpus_dir=tmp_path / "docs", noise_floor=0,
+             vocabulary=ctx.vocabulary(), context=ctx)
+    log = json.loads((tmp_path / "04_iterations" / "iter_1" / "candidates.json").read_text(encoding="utf-8"))
+    assert log[0]["patch"] == "hallucination/grounding_rules" and log[0]["draft_source"].startswith("critic (LLM fallback)")

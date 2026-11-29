@@ -44,7 +44,8 @@ def demo_report(demo: Path, watch: list[str]) -> None:
         print(f"  gate: {change['gate_reason']}")
         for e in change["candidates"]:
             extra = f" -- {'; '.join(e['reasons'])[:120]}" if e.get("reasons") else ""
-            print(f"  - {e['category']}/{e['patch']}: {e['status']}{extra}")
+            hit = f" [targets {len(e.get('targets_high_confidence', []))} hc + {len(e.get('targets_low_confidence', []))} lc; family {e.get('family', '?')}" +                   ("; demoted" if e.get("demoted") else "") + "]"
+            print(f"  - {e['patch']}{hit}: {e['status']}{extra}")
     for cid in watch:
         trail = []
         for n in sorted(states):

@@ -1,0 +1,129 @@
+{
+  "optimize": {
+    "wall_seconds": 298.3,
+    "llm_calls": 162,
+    "cache_hits": 162,
+    "live_llm_seconds": 0.0,
+    "model_load_seconds": 0.0,
+    "model_swaps": 0,
+    "fallbacks": 0,
+    "by_model": {},
+    "ram": {
+      "system_ram_total_gb": 15.7,
+      "peak_system_ram_used_gb": 13.3,
+      "min_free_ram_gb": 2.4,
+      "min_free_ram_pct": 15.1,
+      "low_memory_warnings": 0,
+      "forgeai_process_peak_gb": 0.0,
+      "top_processes_at_peak": {
+        "captured_at": "08:34:14",
+        "sum_of_process_rss_gb": 13.78,
+        "top_processes": [
+          {
+            "name": "MemCompression",
+            "pid": 4304,
+            "rss_gb": 1.5
+          },
+          {
+            "name": "MsMpEng.exe",
+            "pid": 7084,
+            "rss_gb": 0.99
+          },
+          {
+            "name": "llama-server.exe",
+            "pid": 2676,
+            "rss_gb": 0.73
+          },
+          {
+            "name": "Antigravity IDE.exe",
+            "pid": 13100,
+            "rss_gb": 0.44
+          },
+          {
+            "name": "claude.exe",
+            "pid": 27600,
+            "rss_gb": 0.32
+          },
+          {
+            "name": "chrome.exe",
+            "pid": 15452,
+            "rss_gb": 0.28
+          },
+          {
+            "name": "python3.11.exe",
+            "pid": 26672,
+            "rss_gb": 0.27
+          },
+          {
+            "name": "Antigravity IDE.exe",
+            "pid": 30268,
+            "rss_gb": 0.24
+          },
+          {
+            "name": "Antigravity IDE.exe",
+            "pid": 24224,
+            "rss_gb": 0.23
+          },
+          {
+            "name": "agy.exe",
+            "pid": 8928,
+            "rss_gb": 0.22
+          }
+        ],
+        "top_programs": [
+          {
+            "program": "Antigravity IDE.exe",
+            "processes": 15,
+            "rss_gb": 1.82
+          },
+          {
+            "program": "MemCompression",
+            "processes": 1,
+            "rss_gb": 1.5
+          },
+          {
+            "program": "svchost.exe",
+            "processes": 91,
+            "rss_gb": 1.47
+          },
+          {
+            "program": "chrome.exe",
+            "processes": 20,
+            "rss_gb": 1.41
+          },
+          {
+            "program": "MsMpEng.exe",
+            "processes": 1,
+            "rss_gb": 0.99
+          },
+          {
+            "program": "llama-server.exe",
+            "processes": 1,
+            "rss_gb": 0.73
+          },
+          {
+            "program": "msedge.exe",
+            "processes": 12,
+            "rss_gb": 0.62
+          },
+          {
+            "program": "claude.exe",
+            "processes": 1,
+            "rss_gb": 0.32
+          },
+          {
+            "program": "python3.11.exe",
+            "processes": 2,
+            "rss_gb": 0.31
+          },
+          {
+            "program": "agy.exe",
+            "processes": 1,
+            "rss_gb": 0.22
+          }
+        ]
+      }
+    },
+    "finished": "2026-11-29T08:38:23"
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "iteration": 2,
+  "category": "hallucination",
+  "category_counts": {
+    "prompt_defect": 2
+  },
+  "target_cases": [
+    "hr-M04"
+  ],
+  "failures": {
+    "hr-A14": {
+      "category": "prompt_defect",
+      "section": "citation_rules",
+      "low_confidence": false,
+      "tags": [
+        "citation_source"
+      ],
+      "reason": "wrong or invalid citation: the expected source was not cited"
+    },
+    "hr-M04": {
+      "category": "hallucination",
+      "section": "grounding_rules",
+      "low_confidence": true,
+      "tags": [],
+      "reason": "nothing says confidentiality requirements for former employees specifically, but it does say for all employees, including former employees, for 2 years after employment ends; nothing says employees mu"
+    },
+    "hr-O07": {
+      "category": "prompt_defect",
+      "section": "scope",
+      "low_confidence": false,
+      "tags": [
+        "expected_refused"
+      ],
+      "reason": "answered (or asked to clarify) where the question is out of scope and should be refused"
+    }
+  },
+  "patch_id": "hallucination/min_score+0.05",
+  "family": "min_score",
+  "patch": [
+    {
+      "op": "replace",
+      "path": "/retrieval/min_score",
+      "value": 0.7062
+    }
+  ],
+  "rationale": "raise the evidence threshold so weakly related chunks are not treated as evidence",
+  "noise_floor": 0,
+  "candidates_considered": 2,
+  "candidates": [
+    {
+      "patch": "hallucination/min_score+0.05",
+      "category": "hallucination",
+      "family": "min_score",
+      "rationale": "raise the evidence threshold so weakly related chunks are not treated as evidence",
+      "targets_high_confidence": [],
+      "targets_low_confidence": [
+        "hr-M04"
+      ],
+      "demoted": false,
+      "status": "chosen"
+    },
+    {
+      "patch": "hallucination/temperature=0",
+      "category": "hallucination",
+      "family": "temperature",
+      "rationale": "sample deterministically",
+      "targets_high_confidence": [],
+      "targets_low_confidence": [
+        "hr-M04"
+      ],
+      "demoted": false,
+      "status": "not reached: a better-ranked candidate was chosen"
+    }
+  ],
+  "score_before": {
+    "dev": {
+      "passes": 21,
+      "n": 24,
+      "rate": 0.875
+    }
+  },
+  "score_after": {
+    "dev": {
+      "passes": 20,
+      "n": 24,
+      "rate": 0.833
+    }
+  },
+  "fixed": [
+    "hr-M04"
+  ],
+  "regressed": [
+    "hr-A04",
+    "hr-M05"
+  ],
+  "still_failing": [
+    "hr-A14",
+    "hr-O07"
+  ],
+  "net_gain": -1,
+  "accepted": false,
+  "gate_reason": "2 cases regressed (at most 1 allowed)",
+  "confirmation": null,
+  "status": "rejected: gate",
+  "rejected_drafts": 0,
+  "dev_scorecard": {
+    "pass_rate": {
+      "passes": 20,
+      "n": 24,
+      "rate": 0.833,
+      "wilson95": [
+        0.641,
+        0.933
+      ]
+    },
+    "groundedness": 1.0
+  },
+  "citation_repairs_dev": 4
+}

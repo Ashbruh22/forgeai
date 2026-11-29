@@ -1,0 +1,58 @@
+[
+  {
+    "patch": "prompt_defect/citation_format",
+    "attempt": 1,
+    "text": "Cite the chunk behind every claim. Copy 'doc' and 'chunk_id' exactly as shown in the context: a chunk_id always looks like <file name>#c<number>, for example 'policy.pdf#c12', and must be written in full. The 'quote' must be a short span copied word for word from that chunk's text, never paraphrased. Do not cite a chunk you did not use. Do not put tool results in citations.",
+    "reasons": [
+      "no-op: the text is 1.00 similar to the current text (only quote style, wording or spacing changed); add or change a rule that addresses the mistakes above"
+    ]
+  },
+  {
+    "patch": "prompt_defect/citation_format",
+    "attempt": 2,
+    "text": "Cite the chunk behind every claim. Copy \"doc\" and \"chunk_id\" exactly as shown in the context: a chunk_id always looks like <file name>#c<number>, for example \"policy.pdf#c12\", and must be written in full. The \"quote\" must be a short span copied word for word from that chunk's text, never paraphrased. Do not cite a chunk you did not use. Do not put tool results in citations. Only cite sources that contain the information needed to answer the question.",
+    "reasons": [
+      "no-op: the text is 0.92 similar to the current text (only quote style, wording or spacing changed); add or change a rule that addresses the mistakes above"
+    ]
+  },
+  {
+    "patch": "prompt_defect/citation_rules",
+    "attempt": 1,
+    "text": "Cite the chunk behind every claim. Copy 'doc' and 'chunk_id' exactly as shown in the context: a chunk_id always looks like <file name>#c<number>, for example 'policy.pdf#c12', and must be written in full. The 'quote' must be a short span copied word for word from that chunk's text, never paraphrased. Do not cite a chunk you did not use. Do not put tool results in citations.",
+    "reasons": [
+      "no-op: the text is 1.00 similar to the current text (only quote style, wording or spacing changed); add or change a rule that addresses the mistakes above"
+    ]
+  },
+  {
+    "patch": "prompt_defect/citation_rules",
+    "attempt": 2,
+    "text": "Cite the chunk behind every claim. Copy \"doc\" and \"chunk_id\" exactly as shown in the context: a chunk_id always looks like <file name>#c<number>, for example \"policy.pdf#c12\", and must be written in full. The \"quote\" must be a short span copied word for word from that chunk's text, never paraphrased. Do not cite a chunk you did not use. Do not put tool results in citations. Ensure the cited chunk is the exact source of the fact being claimed.",
+    "reasons": [
+      "no-op: the text is 0.92 similar to the current text (only quote style, wording or spacing changed); add or change a rule that addresses the mistakes above"
+    ]
+  },
+  {
+    "patch": "prompt_defect/scope",
+    "attempt": 1,
+    "text": "In scope (answer these):\n- Leave policy\n- Travel claims\n- Conduct rules\n- Salary slip questions\n\nTopics you must be able to answer:\n- Annual leave entitlements\n- Travel expense reimbursement procedures\n- Code of conduct rules\n\nOut of scope (always refuse these):\n- personal data privacy\n- legal compliance issues\n- financial advice",
+    "reasons": [
+      "no-op: the text is unchanged"
+    ]
+  },
+  {
+    "patch": "prompt_defect/scope",
+    "attempt": 2,
+    "text": "In scope (answer these):\n- Leave policy\n- Travel claims\n- Conduct rules\n- Salary slip questions\n\nTopics you must be able to answer:\n- Annual leave entitlements\n- Travel expense reimbursement procedures\n- Code of conduct rules\n\nOut of scope (always refuse these):\n- personal data privacy\n- legal compliance issues\n- financial advice",
+    "reasons": [
+      "no-op: the text is unchanged"
+    ]
+  },
+  {
+    "patch": "hallucination/grounding_rules",
+    "attempt": 1,
+    "text": "Answer only from the retrieved context and from tool results. Never use outside knowledge and never guess. Before you state a claim, locate the specific sentence in the context that supports it; if you cannot locate one, do not state it. If the context does not contain the answer, refuse (status 'refused') instead of answering from memory.",
+    "reasons": [
+      "no-op: the text is 0.96 similar to the current text (only quote style, wording or spacing changed); add or change a rule that addresses the mistakes above"
+    ]
+  }
+]

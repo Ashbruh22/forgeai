@@ -1,0 +1,3 @@
+{"case_id": "hr-A15", "kind": "layer1_passes_layer2_ungrounded", "layer1": "every deterministic check passed", "layer2": ["Employees on leave should contact their manager directly: nothing says employees on leave should contact their manager directly in general"]}
+{"case_id": "hr-M01", "kind": "fact_upgraded", "layer1": "key fact not matched", "layer2": "stated in the answer", "fact": "prior to the leave start date", "judge_says_expressed": true, "quote": "within 60 days of the travel date", "reason": "The time off in lieu after travel must be taken within 60 days of the travel date.", "upgraded": true}
+{"case_id": "hr-M01", "kind": "claims_supported_key_fact_missing", "layer1": ["5 working days"], "layer2": "every claim is supported by the retrieved context"}

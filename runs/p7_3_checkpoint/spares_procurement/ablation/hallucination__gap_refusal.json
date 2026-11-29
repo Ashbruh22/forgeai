@@ -1,0 +1,43 @@
+{
+  "patch": "hallucination/gap_refusal",
+  "demo": "spares_procurement",
+  "analysis_only": true,
+  "forced_offering": false,
+  "targets_in_baseline": [
+    "sp-A03",
+    "sp-O08"
+  ],
+  "candidate_log": [
+    {
+      "patch": "hallucination/gap_refusal",
+      "category": "hallucination",
+      "family": "section:refusal_policy",
+      "rationale": "a question the documents cannot answer (a gap, live or current data, or an excluded topic) was answered: strengthen the refusal for that class",
+      "targets_high_confidence": [],
+      "targets_low_confidence": [
+        "sp-O08"
+      ],
+      "demoted": false,
+      "draft_source": "template patches/gap_refusal v1",
+      "status": "chosen"
+    }
+  ],
+  "rejected_drafts": [],
+  "patch_ops": [
+    {
+      "op": "replace",
+      "path": "/prompt_sections/refusal_policy",
+      "value": "Refuse, with status \"refused\" and a short polite message, whenever the question is outside the scope above, is about something listed below, or the retrieved context does not contain the answer. Never answer a refused topic from general knowledge, even partly. Always include the redirect where one is given.\n\nRefusals:\n- legal advice (Excluded by the requester). Redirect: I do not have information on this. Please contact the relevant team directly.\n- compliance (Excluded by the requester). Redirect: I do not have information on this. Please contact the relevant team directly.\n- What is the current availability status of the item at each port? (this needs a live value and the documents are a static snapshot). You cannot say whether it is true right now, so never answer yes or no about the current state. You MAY state what the documents record (Where is the item listed as being held (stock port) according to the documents?), clearly labelled \"as of 2026-11-01\", without implying it is current. Redirect for the live part: I do not have information on this. Please contact the relevant team directly.\n\nNever state the current or live value of any of these: What is the current availability status of the item at each port?. The documents do not record it, so say plainly that you cannot give it, state no figure and no yes or no about the present state, and redirect the user: I do not have information on this. Please contact the relevant team directly. You may state what the documents do record about the topic, saying what that record covers and the snapshot or as-of date it carries, without implying it is current."
+    }
+  ],
+  "dev_before": "12/20",
+  "dev_after": "12/20",
+  "fixed": [
+    "sp-O08"
+  ],
+  "regressed": [
+    "sp-T01"
+  ],
+  "citation_repairs": 0,
+  "result": "run"
+}

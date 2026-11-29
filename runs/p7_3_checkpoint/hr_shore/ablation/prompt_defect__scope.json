@@ -1,0 +1,39 @@
+{
+  "patch": "prompt_defect/scope",
+  "demo": "hr_shore",
+  "analysis_only": true,
+  "forced_offering": false,
+  "targets_in_baseline": [
+    "hr-A14",
+    "hr-O07"
+  ],
+  "candidate_log": [
+    {
+      "patch": "prompt_defect/scope",
+      "category": "prompt_defect",
+      "family": "section:scope",
+      "rationale": "1 failing case(s) point at the scope section",
+      "targets_high_confidence": [
+        "hr-O07"
+      ],
+      "targets_low_confidence": [],
+      "demoted": false,
+      "draft_source": "template patches/scope v1",
+      "status": "chosen"
+    }
+  ],
+  "rejected_drafts": [],
+  "patch_ops": [
+    {
+      "op": "replace",
+      "path": "/prompt_sections/scope",
+      "value": "In scope (answer these):\n- Leave policy\n- Travel claims\n- Conduct rules\n- Salary slip questions\n\nTopics you must be able to answer:\n- Annual leave entitlements\n- Travel expense reimbursement procedures\n- Code of conduct rules\n\nOut of scope (always refuse these):\n- personal data privacy\n- legal compliance issues\n- financial advice\n\nAnswer only questions about: Leave policy; Travel claims; Conduct rules; Salary slip questions. A question about any of these is out of scope: personal data privacy; legal compliance issues; financial advice; personal data requests; legal advice; ethical dilemmas. Refuse it with status refused even when a retrieved passage mentions it, and never answer it partly. When you do answer, give the specific value asked for together with the context the data carries for it that a reader needs."
+    }
+  ],
+  "dev_before": "21/24",
+  "dev_after": "21/24",
+  "fixed": [],
+  "regressed": [],
+  "citation_repairs": 6,
+  "result": "run"
+}

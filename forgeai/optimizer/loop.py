@@ -28,10 +28,10 @@ from forgeai.judge import store
 from forgeai.judge.metrics import scorecard
 from forgeai.judge.models import CaseRun, CaseScore
 from forgeai.optimizer import critic as critic_module
-from forgeai.optimizer import guard
+from forgeai.optimizer import guard, templates
 from forgeai.optimizer.classify import RETRIEVAL_MISS, Failure, classify_all
 from forgeai.optimizer.gate import acceptance_gate, confirm_gate
-from forgeai.optimizer.patches import PatchSet, apply_ops, candidates, with_text
+from forgeai.optimizer.patches import PatchSet, apply_ops, candidates, targeted, with_text
 from forgeai.runner.agent_def import AgentDef, FewShot
 
 TARGET_DEV_PASS_RATE = 0.90
@@ -129,22 +129,30 @@ LeakageCheck = Callable[[FewShot], float]  # max similarity of an example's ques
 
 
 def rank_candidates(current: AgentDef, failures: list[Failure], cases: dict[str, EvalCase], result: DevResult, order: list[str],
-                    excluded: set[str]) -> list[tuple[str, PatchSet]]:
-    """Every patch set still on offer, best first: the target category's candidates in order, then the next category's."""
-    ranked: list[tuple[str, PatchSet]] = []
+                    excluded: set[str], demoted: frozenset[str] = frozenset()) -> list[tuple[str, PatchSet]]:
+    """Every patch set still on offer, best first (P7.2). A patch is scored by how many current high-confidence failures it
+    targets (``patches.targeted``), then by how many low-confidence ones; a patch whose family (section or parameter family)
+    was already rejected in this run is demoted below every patch of another family. Ties keep the library's own order."""
+    pool: list[tuple[str, PatchSet]] = []
     seen: set[str] = set()
     for category in order:
         questions = [cases[f.case_id].question for f in failures if f.category == category]
         for patch in candidates(category, current, failures, questions, crowded_out=_crowded_out(failures, cases, result), exclude=frozenset(excluded)):
             if patch.id not in seen:
                 seen.add(patch.id)
-                ranked.append((category, patch))
-    return ranked
+                pool.append((category, patch))
+
+    def key(item: tuple[int, tuple[str, PatchSet]]) -> tuple[int, int, int, int]:
+        index, (_, patch) = item
+        hit = targeted(patch, failures)
+        return (patch.family in demoted, -sum(not f.low_confidence for f in hit), -sum(f.low_confidence for f in hit), index)
+
+    return [entry for _, entry in sorted(enumerate(pool), key=key)]
 
 
 def choose_patch(current: AgentDef, ranked: list[tuple[str, PatchSet]], failures: list[Failure], cases: dict[str, EvalCase], config: ForgeConfig,
-                 vocabulary: str, excluded: set[str], leakage_check: LeakageCheck | None = None
-                 ) -> tuple[PatchSet | None, AgentDef | None, str, list[dict], list[dict]]:
+                 vocabulary: str, excluded: set[str], leakage_check: LeakageCheck | None = None,
+                 last_family: str = "", demoted: frozenset[str] = frozenset(), context: templates.PatchContext | None = None) -> tuple[PatchSet | None, AgentDef | None, str, list[dict], list[dict]]:
     """Walk the ranking and take the first candidate that survives its checks. A text patch is drafted by the critic and
     checked by the guard; the few-shot patch goes through the guard and the leakage check; a patch out of bounds is not used.
     Returns (patch, patched agent, category, candidate log, rejected drafts). Skipped candidates are added to ``excluded``."""
@@ -153,18 +161,43 @@ def choose_patch(current: AgentDef, ranked: list[tuple[str, PatchSet]], failures
     chosen: tuple[PatchSet, AgentDef, str] | None = None
     dev_cases = list(cases.values())
     for category, patch in ranked:
-        entry: dict[str, Any] = {"patch": patch.id, "category": category, "rationale": patch.rationale}
+        hit = targeted(patch, failures)
+        entry: dict[str, Any] = {"patch": patch.id, "category": category, "family": patch.family, "rationale": patch.rationale,
+                                 "targets_high_confidence": sorted(f.case_id for f in hit if not f.low_confidence),
+                                 "targets_low_confidence": sorted(f.case_id for f in hit if f.low_confidence),
+                                 "demoted": patch.family in demoted}
         log.append(entry)
         if chosen is not None:
             entry["status"] = "not reached: a better-ranked candidate was chosen"
             continue
+        if patch.family == last_family:
+            entry["status"] = "skipped: same family as the previous cycle's patch (never the same family twice in a row)"
+            continue  # not added to ``excluded``: it is on offer again after a patch of another family
         if patch.needs_text:
             mine = [f for f in failures if f.category == category]
-            text, drafted = critic_module.draft_text(patch, current, mine, cases, config, vocabulary)
+            current_text = getattr(current.prompt_sections, patch.section) or ""
+            rendered = templates.render(patch.id, current_text, context)
+            text: str | None = None
+            drafted: list[dict] = []
+            if isinstance(rendered, templates.Rendered):  # a deterministic rule template filled from requirements.yaml
+                entry["draft_source"] = f"template patches/{rendered.template} v{rendered.version}"
+                problems = guard.violations(rendered.rule, dev_cases, original=current_text, allowed_vocabulary=vocabulary)
+                if rendered.text.strip() == current_text.strip():
+                    problems = ["no-op: the rule is already in the section"]
+                if problems:
+                    drafted = [{"patch": patch.id, "attempt": 1, "text": rendered.rule, "reasons": problems, "source": "template"}]
+                else:
+                    text = rendered.text
+            else:
+                entry["draft_source"] = "critic (LLM fallback): " + (rendered.reason if isinstance(rendered, templates.Unfit) else "no template")
+                text, drafted = critic_module.draft_text(patch, current, mine, cases, config, vocabulary)
             drafts_rejected += drafted
             if text is None:
-                entry["status"] = "skipped: every draft was rejected by the anti-overfitting check"
-                entry["reasons"] = [r for d in drafted for r in d["reasons"]][:4]
+                reasons = [r for d in drafted for r in d["reasons"]]
+                noop = bool(reasons) and all(r.startswith("no-op") for d in drafted for r in d["reasons"][:1])
+                entry["status"] = ("skipped: no-op (the drafted text is a trivial change; no dev run was spent)" if noop
+                                   else "skipped: every draft was rejected by the anti-overfitting check")
+                entry["reasons"] = reasons[:4]
                 excluded.add(patch.id)
                 continue
             patch = with_text(patch, text)
@@ -186,6 +219,10 @@ def choose_patch(current: AgentDef, ranked: list[tuple[str, PatchSet]], failures
             entry["status"] = f"skipped: out of bounds ({exc})"
             excluded.add(patch.id)
             continue
+        if candidate.model_dump(mode="json") == current.model_dump(mode="json"):
+            entry["status"] = "skipped: no-op (the patch leaves the agent unchanged)"
+            excluded.add(patch.id)
+            continue
         entry["status"] = "chosen"
         chosen = (patch, candidate, category)
     if chosen is None:
@@ -195,7 +232,7 @@ def choose_patch(current: AgentDef, ranked: list[tuple[str, PatchSet]], failures
 
 def optimize(*, agent0: AgentDef, cases: dict[str, EvalCase], baseline: DevResult, evaluator: Evaluator, config: ForgeConfig,
              out: Path, corpus_dir: Path, noise_floor: int, vocabulary: str = "", after_iteration: AfterIteration | None = None,
-             max_cycles: int = 3, leakage_check: LeakageCheck | None = None) -> LoopResult:
+             max_cycles: int = 3, leakage_check: LeakageCheck | None = None, context: templates.PatchContext | None = None) -> LoopResult:
     """Run the loop. ``cases`` are the DEV cases (id -> case); ``baseline`` is iteration 0."""
     from forgeai.optimizer.classify import CATEGORIES
 
@@ -205,6 +242,8 @@ def optimize(*, agent0: AgentDef, cases: dict[str, EvalCase], baseline: DevResul
     records: list[IterationRecord] = []
     stop = f"the cycle limit ({cap}) was reached"
     rejected_in_a_row = 0
+    last_family = ""  # the family of the previous cycle's patch: never twice in a row
+    rejected_families: set[str] = set()  # families with a rejected patch: demoted below patches of other families
     k = agent0.retrieval.top_k
     for n in range(1, cap + 1):
         if target_met(current_result, cases):
@@ -220,8 +259,9 @@ def optimize(*, agent0: AgentDef, cases: dict[str, EvalCase], baseline: DevResul
             counts[f.category] = counts.get(f.category, 0) + 1
         order = sorted(counts, key=lambda c: (-counts[c], CATEGORIES.index(c)))
         order += [c for c in CATEGORIES if c not in order and any(f.category == c for f in failures)]
-        ranked = rank_candidates(current, failures, cases, current_result, order, excluded)
-        patch, candidate, category, log, drafts = choose_patch(current, ranked, failures, cases, config, vocabulary, excluded, leakage_check)
+        ranked = rank_candidates(current, failures, cases, current_result, order, excluded, frozenset(rejected_families))
+        patch, candidate, category, log, drafts = choose_patch(current, ranked, failures, cases, config, vocabulary, excluded, leakage_check,
+                                                              last_family, frozenset(rejected_families), context)
         folder = out / "04_iterations" / f"iter_{n}"
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "candidates.json").write_text(json.dumps(log, indent=2), encoding="utf-8")
@@ -250,7 +290,7 @@ def optimize(*, agent0: AgentDef, cases: dict[str, EvalCase], baseline: DevResul
             "iteration": n, "category": category, "category_counts": counts, "target_cases": targets,
             "failures": {f.case_id: {"category": f.category, "section": f.section, "low_confidence": f.low_confidence, "tags": list(f.tags),
                                      "reason": f.reason[:200]} for f in failures},
-            "patch_id": patch.id, "patch": patch.ops, "rationale": patch.rationale, "noise_floor": noise_floor,
+            "patch_id": patch.id, "family": patch.family, "patch": patch.ops, "rationale": patch.rationale, "noise_floor": noise_floor,
             "candidates_considered": len(log), "candidates": log,
             "score_before": {"dev": _line(current_result)}, "score_after": {"dev": _line(result)},
             "fixed": gate.fixed, "regressed": gate.regressed, "still_failing": gate.still_failing,
@@ -263,11 +303,13 @@ def optimize(*, agent0: AgentDef, cases: dict[str, EvalCase], baseline: DevResul
         records.append(IterationRecord(n, change, gate.accepted))
         if after_iteration is not None:
             after_iteration(n, candidate, gate.accepted, change)
+        last_family = patch.family
         if gate.accepted:
             current, current_result = candidate, result
             rejected_in_a_row = 0
         else:
             excluded.add(patch.id)  # reverted: the agent stays as it was; the patch is logged as evidence
+            rejected_families.add(patch.family)
             rejected_in_a_row += 1
             if rejected_in_a_row >= 2:
                 stop = "plateau: two consecutive cycles produced no accepted patch"

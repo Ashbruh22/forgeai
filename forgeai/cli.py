@@ -277,8 +277,10 @@ def _optimizer_context(run: Path, config_path: Path):  # noqa: ANN202
 
     config = load_config(config_path)
     req = load_requirements(run / "00_intake" / "requirements.yaml")
-    vocabulary = " ".join([req.purpose, req.audience, *[t.topic for t in req.must_answer_topics], *[t.topic for t in req.must_refuse_topics]])
-    return config, vocabulary
+    from forgeai.optimizer.templates import PatchContext
+
+    context = PatchContext.from_requirements(req)
+    return config, context.vocabulary(), context
 
 
 @app.command()
@@ -313,13 +315,13 @@ def optimize(
     from forgeai.iterate import run_optimizer
     from forgeai.judge.fingerprint import JudgeChangedError, JudgeNotFrozenError
 
-    config, vocabulary = _optimizer_context(run, config_path)
+    config, vocabulary, context = _optimizer_context(run, config_path)
     low = json.loads(canaries_path.read_text(encoding="utf-8"))["low_confidence_types"]
     preflight(config, run)
     embedder = SentenceTransformerEmbedder(config.embedding_model, config.embedding_revision)
     try:
         with run_lock(run, "optimize"), stage_timer(run, "optimize", config.min_free_ram_pct):
-            result = run_optimizer(run, run, config, embedder, low, vocabulary, progress=lambda line: console.print(line, highlight=False))
+            result = run_optimizer(run, run, config, embedder, low, vocabulary, context=context, progress=lambda line: console.print(line, highlight=False))
     except (EvalSetChangedError, EvalSetNotFrozenError, JudgeChangedError, JudgeNotFrozenError) as exc:
         console.print(f"[red]{exc}[/red]")
         raise typer.Exit(7) from exc
