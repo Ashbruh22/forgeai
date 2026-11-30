@@ -1,0 +1,167 @@
+{
+  "ollama_env": {
+    "expected": {
+      "OLLAMA_NUM_PARALLEL": "1",
+      "OLLAMA_FLASH_ATTENTION": "1",
+      "OLLAMA_KV_CACHE_TYPE": "q8_0",
+      "OLLAMA_MAX_LOADED_MODELS": "1"
+    },
+    "server_log": {
+      "OLLAMA_NUM_PARALLEL": "1",
+      "OLLAMA_FLASH_ATTENTION": "true",
+      "OLLAMA_KV_CACHE_TYPE": "q8_0",
+      "OLLAMA_MAX_LOADED_MODELS": "1"
+    },
+    "took_effect": {
+      "OLLAMA_NUM_PARALLEL": true,
+      "OLLAMA_FLASH_ATTENTION": true,
+      "OLLAMA_KV_CACHE_TYPE": true,
+      "OLLAMA_MAX_LOADED_MODELS": true
+    },
+    "log_file": "C:\\Users\\ashri\\AppData\\Local\\Ollama\\server.log",
+    "log_found": true
+  },
+  "models": [
+    {
+      "name": "qwen3:8b",
+      "size_gb": 5.09,
+      "gpu_pct": 100,
+      "context": 6144,
+      "fully_on_gpu": true
+    },
+    {
+      "name": "llama3.1:8b",
+      "size_gb": 4.69,
+      "gpu_pct": 100,
+      "context": 4096,
+      "fully_on_gpu": true
+    }
+  ],
+  "ram_gb": {
+    "total": 15.7,
+    "free_at_start": 8.4
+  },
+  "embedding": {
+    "model": "BAAI/bge-small-en-v1.5",
+    "device": "cpu",
+    "torch_sees_cuda": false
+  },
+  "stages": {
+    "optimize": {
+      "system_ram_total_gb": 15.7,
+      "peak_system_ram_used_gb": 8.7,
+      "min_free_ram_gb": 7.0,
+      "min_free_ram_pct": 44.4,
+      "low_memory_warnings": 0,
+      "forgeai_process_peak_gb": 0.0,
+      "top_processes_at_peak": {
+        "captured_at": "06:31:02",
+        "sum_of_process_rss_gb": 9.59,
+        "top_processes": [
+          {
+            "name": "python3.11.exe",
+            "pid": 42724,
+            "rss_gb": 0.91
+          },
+          {
+            "name": "llama-server.exe",
+            "pid": 36052,
+            "rss_gb": 0.85
+          },
+          {
+            "name": "MemCompression",
+            "pid": 4304,
+            "rss_gb": 0.81
+          },
+          {
+            "name": "TiWorker.exe",
+            "pid": 25592,
+            "rss_gb": 0.51
+          },
+          {
+            "name": "MsMpEng.exe",
+            "pid": 7084,
+            "rss_gb": 0.2
+          },
+          {
+            "name": "explorer.exe",
+            "pid": 41804,
+            "rss_gb": 0.13
+          },
+          {
+            "name": "Registry",
+            "pid": 376,
+            "rss_gb": 0.11
+          },
+          {
+            "name": "OmenCommandCenterBackground.exe",
+            "pid": 16136,
+            "rss_gb": 0.1
+          },
+          {
+            "name": "TouchpointAnalyticsClientService.exe",
+            "pid": 4572,
+            "rss_gb": 0.09
+          },
+          {
+            "name": "chrome.exe",
+            "pid": 45256,
+            "rss_gb": 0.09
+          }
+        ],
+        "top_programs": [
+          {
+            "program": "svchost.exe",
+            "processes": 93,
+            "rss_gb": 1.55
+          },
+          {
+            "program": "python3.11.exe",
+            "processes": 2,
+            "rss_gb": 0.94
+          },
+          {
+            "program": "llama-server.exe",
+            "processes": 1,
+            "rss_gb": 0.85
+          },
+          {
+            "program": "MemCompression",
+            "processes": 1,
+            "rss_gb": 0.81
+          },
+          {
+            "program": "TiWorker.exe",
+            "processes": 1,
+            "rss_gb": 0.51
+          },
+          {
+            "program": "chrome.exe",
+            "processes": 10,
+            "rss_gb": 0.38
+          },
+          {
+            "program": "msedgewebview2.exe",
+            "processes": 6,
+            "rss_gb": 0.22
+          },
+          {
+            "program": "MsMpEng.exe",
+            "processes": 1,
+            "rss_gb": 0.2
+          },
+          {
+            "program": "nvcontainer.exe",
+            "processes": 4,
+            "rss_gb": 0.17
+          },
+          {
+            "program": "RuntimeBroker.exe",
+            "processes": 6,
+            "rss_gb": 0.16
+          }
+        ]
+      }
+    }
+  }
+}

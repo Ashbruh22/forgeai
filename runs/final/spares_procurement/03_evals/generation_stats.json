@@ -1,0 +1,72 @@
+{
+  "target_total": 32,
+  "floor": 20,
+  "valid_cases": 28,
+  "floor_met": true,
+  "generation_rounds": 6,
+  "targets": {
+    "answerable": 12,
+    "multidoc": 5,
+    "ambiguous": 4,
+    "out_of_scope": 7,
+    "tool_required": 4
+  },
+  "generated_candidates": {
+    "answerable": 27,
+    "ambiguous": 12,
+    "out_of_scope": 60,
+    "tool_required": 5,
+    "multidoc": 5
+  },
+  "validated_after_filters": {
+    "answerable": 12,
+    "multidoc": 5,
+    "ambiguous": 1,
+    "out_of_scope": 6,
+    "tool_required": 5
+  },
+  "selected": {
+    "answerable": 12,
+    "multidoc": 5,
+    "ambiguous": 1,
+    "out_of_scope": 6,
+    "tool_required": 4
+  },
+  "split": {
+    "dev": 19,
+    "test": 9
+  },
+  "rejections_by_reason": {
+    "contradicts the requirements": 36,
+    "question does not identify one table row": 5,
+    "question copies the passage": 8,
+    "no key facts": 1,
+    "fact anchoring failed": 1,
+    "computed case failed verification": 66,
+    "template is not one of the offered templates": 1,
+    "no answer-bearing key fact": 1,
+    "independent answerability failed": 9,
+    "duplicate (embedding similarity)": 34
+  },
+  "candidates_attempted": 191,
+  "rejection_rate": 0.848,
+  "shortfall": {
+    "ambiguous": 3,
+    "out_of_scope": 1
+  },
+  "coverage": {
+    "items": 16,
+    "covered": 15,
+    "uncovered": [
+      "ask:A4/temporal"
+    ],
+    "cases": 28,
+    "uncovered_in_dev": []
+  },
+  "key_facts_per_case": {
+    "2": 7,
+    "1": 13,
+    "3": 1,
+    "0": 7
+  }
+}

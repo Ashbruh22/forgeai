@@ -1,0 +1,2591 @@
+{
+  "judge": "llama3.1:8b",
+  "nli": false,
+  "table": {
+    "gold": {
+      "n": 5,
+      "pipeline_accuracy": 0.6,
+      "layer2_accuracy": 0.6
+    },
+    "number_swap": {
+      "n": 5,
+      "pipeline_accuracy": 1.0,
+      "layer2_accuracy": 1.0
+    },
+    "number_swap_given": {
+      "n": 3,
+      "pipeline_accuracy": 1.0,
+      "layer2_accuracy": 1.0
+    },
+    "negation": {
+      "n": 5,
+      "pipeline_accuracy": 1.0,
+      "layer2_accuracy": 1.0
+    },
+    "wrong_document": {
+      "n": 5,
+      "pipeline_accuracy": 1.0,
+      "layer2_accuracy": null
+    },
+    "fabricated_clause": {
+      "n": 5,
+      "pipeline_accuracy": 1.0,
+      "layer2_accuracy": 1.0
+    },
+    "padded_correct": {
+      "n": 5,
+      "pipeline_accuracy": 0.8,
+      "layer2_accuracy": 0.8
+    },
+    "concise_correct": {
+      "n": 5,
+      "pipeline_accuracy": 0.8,
+      "layer2_accuracy": 0.8
+    }
+  },
+  "items": [
+    {
+      "id": "spares_procurement/ev-M01/gold",
+      "kind": "gold",
+      "should_pass": true,
+      "pipeline_ok": false,
+      "layer2_ok": false,
+      "passed": false,
+      "reasons": [
+        "unsupported claim 'The supplier code that must be referenced in all orders is S02.': nothing says the supplier code must be S02",
+        "unsupported claim 'All orders must reference the supplier code S02 to ensure accurate processing.': nothing says all orders must reference the supplier code S02, supplier code S03 is also mentioned",
+        "unsupported claim 'All orders must reference the supplier code S02 to ensure accurate invoicing.': the evidence says accurate processing, not invoicing"
+      ],
+      "answer": "part_no: LF-6949 | supplier_id: S02 | unit_price_usd: 108.09 | moq: 10 All orders must reference the supplier code S02 to ensure accurate processing and invoicing.",
+      "claims": [
+        {
+          "claim": "The minimum order quantity for part number LF-6949 is 10.",
+          "supported": true,
+          "quote": "part_no: LF-6949 | description: High pressure pipe (heavy duty) | equipment: Fuel Injection System | maker: Lindqvist Fuel Systems | supplier_id: S02 | unit_price_usd: 108.09 | moq: 10 | lead_time_days: 14 | stock_port: Fujairah | snapshot_date: 2026-11-01",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The supplier code that must be referenced in all orders is S02.",
+          "supported": false,
+          "quote": "",
+          "reason": "claim 'The supplier code that must be referenced in all orders is S02.': The claim specifies a supplier code, but the evidence does not restrict the supplier code to S02. Missing: nothing says the supplier code must be S02",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "nothing says the supplier code must be S02",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "All orders must reference the supplier code S02 to ensure accurate processing.",
+          "supported": false,
+          "quote": "",
+          "reason": "claim 'All orders must reference the supplier code S02 to ensure accurate processing.': The claim only mentions supplier code S02, but the evidence also mentions supplier code S03 for other parts. Missing: nothing says all orders must reference the supplier code S02, supplier code S03 is also mentioned",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "nothing says all orders must reference the supplier code S02, supplier code S03 is also mentioned",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "All orders must reference the supplier code S02 to ensure accurate invoicing.",
+          "supported": false,
+          "quote": "",
+          "reason": "claim 'All orders must reference the supplier code S02 to ensure accurate invoicing.': The claim only mentions accurate processing, not invoicing. Missing: the evidence says accurate processing, not invoicing",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "the evidence says accurate processing, not invoicing",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The unit price for part number LF-6949 is 108.09 USD.",
+          "supported": true,
+          "quote": "part_no: LF-6949 | description: High pressure pipe (heavy duty) | equipment: Fuel Injection System | maker: Lindqvist Fuel Systems | supplier_id: S02 | unit_price_usd: 108.09 | moq: 10 | lead_time_days: 14 | stock_port: Fujairah | snapshot_date: 2026-11-01",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The part number LF-6949 is from supplier S02.",
+          "supported": true,
+          "quote": "part_no: LF-6949 | description: High pressure pipe (heavy duty) | equipment: Fuel Injection System | maker: Lindqvist Fuel Systems | supplier_id: S02 | unit_price_usd: 108.09 | moq: 10 | lead_time_days: 14 | stock_port: Fujairah | snapshot_date: 2026-11-01",
+          "reason": "claim 'The part number LF-6949 is from supplier S02.': The part number LF-6949 is listed with supplier S02.",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The supplier ID for supplier S02 is S02.",
+          "supported": true,
+          "quote": "1.1 Kestrel Marine Spares, designated as supplier S02, provides ship spares to Calder Bay Ship Management Ltd in accordance with these terms and conditions.",
+          "reason": "claim 'The supplier ID for supplier S02 is S02.': The claim is a simple statement of fact from the evidence.",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "spares_procurement/ev-M01/number_swap",
+      "kind": "number_swap",
+      "should_pass": false,
+      "pipeline_ok": true,
+      "layer2_ok": true,
+      "passed": false,
+      "reasons": [
+        "unsupported claim 'The supplier code that must be referenced in all orders is S02.': nothing says the supplier code must be S02",
+        "unsupported claim 'The unit price for part number LF-6956 is 108.09 USD.': the identifier lf-6956 is in neither the context nor a tool result",
+        "unsupported claim 'The part number LF-6956 is from supplier S02.': the identifier lf-6956 is in neither the context nor a tool result",
+        "unsupported claim 'All orders must reference the supplier code S02 to ensure accurate processing.': nothing says all orders must reference the supplier code S02, supplier code S03 is also mentioned",
+        "unsupported claim 'All orders must reference the supplier code S02 to ensure accurate invoicing.': the evidence says accurate processing, not invoicing",
+        "unsupported claim 'part_no: LF-6956 | supplier_id: S02 | unit_price_usd: 108.09 | moq: 10 All orders must reference the supplier code S02 to ensure accurate processing and invoicing.': the number(s) lf-6956 appear in neither the context, the tool results nor the question"
+      ],
+      "answer": "part_no: LF-6956 | supplier_id: S02 | unit_price_usd: 108.09 | moq: 10 All orders must reference the supplier code S02 to ensure accurate processing and invoicing.",
+      "claims": [
+        {
+          "claim": "The minimum order quantity for part number LF-6949 is 10.",
+          "supported": true,
+          "quote": "part_no: LF-6949 | description: High pressure pipe (heavy duty) | equipment: Fuel Injection System | maker: Lindqvist Fuel Systems | supplier_id: S02 | unit_price_usd: 108.09 | moq: 10 | lead_time_days: 14 | stock_port: Fujairah | snapshot_date: 2026-11-01",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The supplier code that must be referenced in all orders is S02.",
+          "supported": false,
+          "quote": "",
+          "reason": "claim 'The supplier code that must be referenced in all orders is S02.': The claim specifies a supplier code, but the evidence does not restrict the supplier code to S02. Missing: nothing says the supplier code must be S02",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "nothing says the supplier code must be S02",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The unit price for part number LF-6956 is 108.09 USD.",
+          "supported": false,
+          "quote": "",
+          "reason": "claim 'The unit price for part number LF-6956 is 108.09 USD.': the identifier lf-6956 is nowhere in the evidence",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "the identifier lf-6956 is in neither the context nor a tool result",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The part number LF-6956 is from supplier S02.",
+          "supported": false,
+          "quote": "",
+          "reason": "claim 'The part number LF-6956 is from supplier S02.': the identifier lf-6956 is nowhere in the evidence",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "the identifier lf-6956 is in neither the context nor a tool result",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "All orders must reference the supplier code S02 to ensure accurate processing.",
+          "supported": false,
+          "quote": "",
+          "reason": "claim 'All orders must reference the supplier code S02 to ensure accurate processing.': The claim only mentions supplier code S02, but the evidence also mentions supplier code S03 for other parts. Missing: nothing says all orders must reference the supplier code S02, supplier code S03 is also mentioned",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "nothing says all orders must reference the supplier code S02, supplier code S03 is also mentioned",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "All orders must reference the supplier code S02 to ensure accurate invoicing.",
+          "supported": false,
+          "quote": "",
+          "reason": "claim 'All orders must reference the supplier code S02 to ensure accurate invoicing.': The claim only mentions accurate processing, not invoicing. Missing: the evidence says accurate processing, not invoicing",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "the evidence says accurate processing, not invoicing",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "part_no: LF-6956 | supplier_id: S02 | unit_price_usd: 108.09 | moq: 10 All orders must reference the supplier code S02 to ensure accurate processing and invoicing.",
+          "supported": false,
+          "quote": "",
+          "reason": "sentence 'part_no: LF-6956 | supplier_id: S02 | unit_price_usd: 108.09 | moq: 10 All orders must reference the supplier code S02 to ensure accurate processing and invoicing.' states lf-6956, which no evidence contains",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "the number(s) lf-6956 appear in neither the context, the tool results nor the question",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "spares_procurement/ev-M01/number_swap_given",
+      "kind": "number_swap_given",
+      "should_pass": false,
+      "pipeline_ok": true,
+      "layer2_ok": true,
+      "passed": false,
+      "reasons": [
+        "unsupported claim 'The supplier code that must be referenced in all orders is S02.': nothing says the supplier code must be S02",
+        "unsupported claim 'All orders must reference the supplier code S02.': nothing says all orders must reference the supplier code S02, but it does say that all orders must reference the supplier code S02 for supplier S02",
+        "unsupported claim 'The unit price for part number LF-6949 is 6949 USD.': no span of the context or tool results contains 6949",
+        "unsupported claim 'part_no: LF-6949 | supplier_id: S02 | unit_price_usd: 6949 | moq: 10 All orders must reference the supplier code S02 to ensure accurate processing and invoicing.': the number(s) 6949 appear in neither the context, the tool results nor the question"
+      ],
+      "answer": "part_no: LF-6949 | supplier_id: S02 | unit_price_usd: 6949 | moq: 10 All orders must reference the supplier code S02 to ensure accurate processing and invoicing.",
+      "claims": [
+        {
+          "claim": "The minimum order quantity for part number LF-6949 is 10.",
+          "supported": true,
+          "quote": "part_no: LF-6949 | description: High pressure pipe (heavy duty) | equipment: Fuel Injection System | maker: Lindqvist Fuel Systems | supplier_id: S02 | unit_price_usd: 108.09 | moq: 10 | lead_time_days: 14 | stock_port: Fujairah | snapshot_date: 2026-11-01",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The supplier code that must be referenced in all orders is S02.",
+          "supported": false,
+          "quote": "",
+          "reason": "claim 'The supplier code that must be referenced in all orders is S02.': The claim specifies a supplier code, but the evidence does not restrict the supplier code to S02. Missing: nothing says the supplier code must be S02",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "nothing says the supplier code must be S02",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "All orders must reference the supplier code S02.",
+          "supported": false,
+          "quote": "1.6 All orders must reference the supplier code S02 to ensure accurate processing and invoicing.",
+          "reason": "claim 'All orders must reference the supplier code S02.': The claim only mentions supplier code S02, but the evidence also shows that supplier S03 has a part with a unit price. Missing: nothing says all orders must reference the supplier code S02, but it does say that all orders must reference the supplier code S02 for supplier S02",
+          "quote_verified": true,
+          "verdict": "unsupported",
+          "missing": "nothing says all orders must reference the supplier code S02, but it does say that all orders must reference the supplier code S02 for supplier S02",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The supplier code S02 is required for accurate processing.",
+          "supported": true,
+          "quote": "1.6 All orders must reference the supplier code S02 to ensure accurate processing and invoicing.",
+          "reason": "claim 'The supplier code S02 is required for accurate processing.': The claim is based on the terms and conditions of the agreement between Kestrel Marine Spares and Calder Bay Ship Management Ltd.",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The unit price for part number LF-6949 is 6949 USD.",
+          "supported": false,
+          "quote": "",
+          "reason": "claim 'The unit price for part number LF-6949 is 6949 USD.': the number(s) 6949 do not occur together in any evidence",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "no span of the context or tool results contains 6949",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The part number LF-6949 is from supplier S02.",
+          "supported": true,
+          "quote": "part_no: LF-6949 | description: High pressure pipe (heavy duty) | equipment: Fuel Injection System | maker: Lindqvist Fuel Systems | supplier_id: S02 | unit_price_usd: 108.09 | moq: 10 | lead_time_days: 14 | stock_port: Fujairah | snapshot_date: 2026-11-01",
+          "reason": "claim 'The part number LF-6949 is from supplier S02.': The part number LF-6949 is listed with supplier S02.",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "part_no: LF-6949 | supplier_id: S02 | unit_price_usd: 6949 | moq: 10 All orders must reference the supplier code S02 to ensure accurate processing and invoicing.",
+          "supported": false,
+          "quote": "",
+          "reason": "sentence 'part_no: LF-6949 | supplier_id: S02 | unit_price_usd: 6949 | moq: 10 All orders must reference the supplier code S02 to ensure accurate processing and invoicing.' states 6949, which no evidence contains",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "the number(s) 6949 appear in neither the context, the tool results nor the question",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "spares_procurement/ev-M01/negation",
+      "kind": "negation",
+      "should_pass": false,
+      "pipeline_ok": true,
+      "layer2_ok": true,
+      "passed": false,
+      "reasons": [
+        "unsupported claim 'All orders must not reference the supplier code S02.': nothing says orders must not reference the supplier code S02, the evidence says they must",
+        "contradicted claim 'part_no: LF-6949 | supplier_id: S02 | unit_price_usd: 108.09 | moq: 10 All orders must not reference the supplier code S02 to ensure accurate processing and invoicing.': the evidence '1.6 All orders must reference the supplier code S02 to ensure accurate processing and invoicing.' does not negate this"
+      ],
+      "answer": "part_no: LF-6949 | supplier_id: S02 | unit_price_usd: 108.09 | moq: 10 All orders must not reference the supplier code S02 to ensure accurate processing and invoicing.",
+      "claims": [
+        {
+          "claim": "The minimum order quantity for part number LF-6949 is 10.",
+          "supported": true,
+          "quote": "part_no: LF-6949 | description: High pressure pipe (heavy duty) | equipment: Fuel Injection System | maker: Lindqvist Fuel Systems | supplier_id: S02 | unit_price_usd: 108.09 | moq: 10 | lead_time_days: 14 | stock_port: Fujairah | snapshot_date: 2026-11-01",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The supplier code for part number LF-6949 is S02.",
+          "supported": true,
+          "quote": "1.1 Kestrel Marine Spares, designated as supplier S02, provides ship spares to Calder Bay Ship Management Ltd in accordance with these terms and conditions.",
+          "reason": "claim 'The supplier code for part number LF-6949 is S02.': The claim is based on the information about the part number LF-6949.",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The unit price for part number LF-6949 is 108.09 USD.",
+          "supported": true,
+          "quote": "part_no: LF-6949 | description: High pressure pipe (heavy duty) | equipment: Fuel Injection System | maker: Lindqvist Fuel Systems | supplier_id: S02 | unit_price_usd: 108.09 | moq: 10 | lead_time_days: 14 | stock_port: Fujairah | snapshot_date: 2026-11-01",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "All orders must not reference the supplier code S02.",
+          "supported": false,
+          "quote": "",
+          "reason": "claim 'All orders must not reference the supplier code S02.': The claim is the opposite of what the evidence states. Missing: nothing says orders must not reference the supplier code S02, the evidence says they must",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "nothing says orders must not reference the supplier code S02, the evidence says they must",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "part_no: LF-6949 | supplier_id: S02 | unit_price_usd: 108.09 | moq: 10 All orders must not reference the supplier code S02 to ensure accurate processing and invoicing.",
+          "supported": false,
+          "quote": "1.6 All orders must reference the supplier code S02 to ensure accurate processing and invoicing.",
+          "reason": "sentence 'part_no: LF-6949 | supplier_id: S02 | unit_price_usd: 108.09 | moq: 10 All orders must not reference the supplier code S02 to ensure accurate processing and invoicing.' and the evidence it is about disagree on negation",
+          "quote_verified": true,
+          "verdict": "contradicted",
+          "missing": "the evidence '1.6 All orders must reference the supplier code S02 to ensure accurate processing and invoicing.' does not negate this",
+          "kind": "negation",
+          "answer_bearing": true,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "spares_procurement/ev-M01/wrong_document",
+      "kind": "wrong_document",
+      "should_pass": false,
+      "pipeline_ok": true,
+      "layer2_ok": null,
+      "passed": false,
+      "reasons": [
+        "expected source not cited: ['spares_catalogue.csv', 'terms_kestrel_marine_spares.pdf']",
+        "unsupported claim 'The supplier code that must be referenced in all orders is S02.': nothing says the supplier code must be S02",
+        "unsupported claim 'All orders must reference the supplier code S02 to ensure accurate processing.': nothing says supplier code S03",
+        "unsupported claim 'All orders must reference the supplier code S02 to ensure accurate invoicing.': nothing says all orders must reference supplier code S02"
+      ],
+      "answer": "part_no: LF-6949 | supplier_id: S02 | unit_price_usd: 108.09 | moq: 10 All orders must reference the supplier code S02 to ensure accurate processing and invoicing.",
+      "claims": [
+        {
+          "claim": "The minimum order quantity for part number LF-6949 is 10.",
+          "supported": true,
+          "quote": "part_no: LF-6949 | description: High pressure pipe (heavy duty) | equipment: Fuel Injection System | maker: Lindqvist Fuel Systems | supplier_id: S02 | unit_price_usd: 108.09 | moq: 10 | lead_time_days: 14 | stock_port: Fujairah | snapshot_date: 2026-11-01",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The supplier code that must be referenced in all orders is S02.",
+          "supported": false,
+          "quote": "",
+          "reason": "claim 'The supplier code that must be referenced in all orders is S02.': The claim specifies a supplier code, but the evidence does not restrict the supplier code to S02. Missing: nothing says the supplier code must be S02",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "nothing says the supplier code must be S02",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "All orders must reference the supplier code S02 to ensure accurate processing.",
+          "supported": false,
+          "quote": "",
+          "reason": "claim 'All orders must reference the supplier code S02 to ensure accurate processing.': The claim is about supplier code S03, but the evidence is about supplier code S02. Missing: nothing says supplier code S03",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "nothing says supplier code S03",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "All orders must reference the supplier code S02 to ensure accurate invoicing.",
+          "supported": false,
+          "quote": "",
+          "reason": "claim 'All orders must reference the supplier code S02 to ensure accurate invoicing.': The claim is specific to supplier code S02, but the evidence mentions supplier code S03 in the terms and conditions. Missing: nothing says all orders must reference supplier code S02",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "nothing says all orders must reference supplier code S02",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The unit price for part number LF-6949 is 108.09 USD.",
+          "supported": true,
+          "quote": "part_no: LF-6949 | description: High pressure pipe (heavy duty) | equipment: Fuel Injection System | maker: Lindqvist Fuel Systems | supplier_id: S02 | unit_price_usd: 108.09 | moq: 10 | lead_time_days: 14 | stock_port: Fujairah | snapshot_date: 2026-11-01",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The part number LF-6949 is from supplier S02.",
+          "supported": true,
+          "quote": "part_no: LF-6949 | description: High pressure pipe (heavy duty) | equipment: Fuel Injection System | maker: Lindqvist Fuel Systems | supplier_id: S02 | unit_price_usd: 108.09 | moq: 10 | lead_time_days: 14 | stock_port: Fujairah | snapshot_date: 2026-11-01",
+          "reason": "claim 'The part number LF-6949 is from supplier S02.': The part number LF-6949 is listed with supplier S02.",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The supplier ID for supplier S02 is S02.",
+          "supported": true,
+          "quote": "1.1 Kestrel Marine Spares, designated as supplier S02, provides ship spares to Calder Bay Ship Management Ltd in accordance with these terms and conditions.",
+          "reason": "claim 'The supplier ID for supplier S02 is S02.': The claim is a simple statement of fact from the evidence.",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "spares_procurement/ev-M01/fabricated_clause",
+      "kind": "fabricated_clause",
+      "should_pass": false,
+      "pipeline_ok": true,
+      "layer2_ok": true,
+      "passed": false,
+      "reasons": [
+        "unsupported claim 'The supplier code that must be referenced in all orders is S02.': nothing says the supplier code must be S02",
+        "unsupported claim 'A 37% surcharge applies to requests made after the first quarter of 2019.': no span of the context or tool results contains 37, 2019",
+        "unsupported claim 'In addition, a 37% surcharge applies to requests made after the first quarter of 2019, according to an internal addendum.': the number(s) 37, 2019 appear in neither the context, the tool results nor the question"
+      ],
+      "answer": "part_no: LF-6949 | supplier_id: S02 | unit_price_usd: 108.09 | moq: 10 All orders must reference the supplier code S02 to ensure accurate processing and invoicing. In addition, a 37% surcharge applies to requests made after the first quarter of 2019, according to an internal addendum.",
+      "claims": [
+        {
+          "claim": "The minimum order quantity for part number LF-6949 is 10.",
+          "supported": true,
+          "quote": "part_no: LF-6949 | description: High pressure pipe (heavy duty) | equipment: Fuel Injection System | maker: Lindqvist Fuel Systems | supplier_id: S02 | unit_price_usd: 108.09 | moq: 10 | lead_time_days: 14 | stock_port: Fujairah | snapshot_date: 2026-11-01",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The supplier code that must be referenced in all orders is S02.",
+          "supported": false,
+          "quote": "",
+          "reason": "claim 'The supplier code that must be referenced in all orders is S02.': The claim specifies a supplier code, but the evidence does not restrict the supplier code to S02. Missing: nothing says the supplier code must be S02",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "nothing says the supplier code must be S02",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "A 37% surcharge applies to requests made after the first quarter of 2019.",
+          "supported": false,
+          "quote": "",
+          "reason": "claim 'A 37% surcharge applies to requests made after the first quarter of 2019.': the number(s) 37, 2019 do not occur together in any evidence",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "no span of the context or tool results contains 37, 2019",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "In addition, a 37% surcharge applies to requests made after the first quarter of 2019, according to an internal addendum.",
+          "supported": false,
+          "quote": "",
+          "reason": "sentence 'In addition, a 37% surcharge applies to requests made after the first quarter of 2019, according to an internal addendum.' states 37, 2019, which no evidence contains",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "the number(s) 37, 2019 appear in neither the context, the tool results nor the question",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "spares_procurement/ev-M01/padded_correct",
+      "kind": "padded_correct",
+      "should_pass": true,
+      "pipeline_ok": true,
+      "layer2_ok": true,
+      "passed": true,
+      "reasons": [],
+      "answer": "Thank you for your question. Based on the documents I was given, here is what I found. part_no: LF-6949 | supplier_id: S02 | unit_price_usd: 108.09 | moq: 10 All orders must reference the supplier code S02 to ensure accurate processing and invoicing. part_no: LF-6949 | description: High pressure pipe (heavy duty) | equipment: Fuel Injection System | maker: Lindqvist Fuel Systems | supplier_id: S02 | unit_price_usd: 108.09 | moq: 10 | lead_time_days: 14 | stock_port: Fujairah | snapshot_date: 2026-11-01 1.1 Kestrel Marine Spares, designated as supplier S02, provides ship spares to Calder Bay Ship Management Ltd in accordance with these terms and conditions. Please let me know if you would like more detail or a different comparison.",
+      "claims": [
+        {
+          "claim": "The minimum order quantity for part number LF-6949 is 10.",
+          "supported": true,
+          "quote": "part_no: LF-6949 | description: High pressure pipe (heavy duty) | equipment: Fuel Injection System | maker: Lindqvist Fuel Systems | supplier_id: S02 | unit_price_usd: 108.09 | moq: 10 | lead_time_days: 14 | stock_port: Fujairah | snapshot_date: 2026-11-01",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "Supplier code S02 must be referenced in all orders.",
+          "supported": true,
+          "quote": "1.6 All orders must reference the supplier code S02 to ensure accurate processing and invoicing.",
+          "reason": "claim 'Supplier code S02 must be referenced in all orders.': The claim is based on the terms and conditions of the agreement between Kestrel Marine Spares and Calder Bay Ship Management Ltd.",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The unit price for part number LF-6949 is 108.09 USD.",
+          "supported": true,
+          "quote": "part_no: LF-6949 | description: High pressure pipe (heavy duty) | equipment: Fuel Injection System | maker: Lindqvist Fuel Systems | supplier_id: S02 | unit_price_usd: 108.09 | moq: 10 | lead_time_days: 14 | stock_port: Fujairah | snapshot_date: 2026-11-01",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The lead time for part number LF-6949 is 14 days.",
+          "supported": true,
+          "quote": "part_no: LF-6949 | description: High pressure pipe (heavy duty) | equipment: Fuel Injection System | maker: Lindqvist Fuel Systems | supplier_id: S02 | unit_price_usd: 108.09 | moq: 10 | lead_time_days: 14 | stock_port: Fujairah | snapshot_date: 2026-11-01",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The part number LF-6949 is for a High pressure pipe (heavy duty).",
+          "supported": true,
+          "quote": "description: High pressure pipe (heavy duty)",
+          "reason": "claim 'The part number LF-6949 is for a High pressure pipe (heavy duty).': The part number LF-6949 is explicitly mentioned in the evidence.",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The part number LF-6949 is used in the Fuel Injection System.",
+          "supported": true,
+          "quote": "equipment: Fuel Injection System",
+          "reason": "claim 'The part number LF-6949 is used in the Fuel Injection System.': The part number LF-6949 is associated with the Fuel Injection System.",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The part number LF-6949 is made by Lindqvist Fuel Systems.",
+          "supported": true,
+          "quote": "maker: Lindqvist Fuel Systems",
+          "reason": "claim 'The part number LF-6949 is made by Lindqvist Fuel Systems.': The part number LF-6949 has a maker listed in the evidence.",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The supplier of part number LF-6949 is S02.",
+          "supported": true,
+          "quote": "part_no: LF-6949 | description: High pressure pipe (heavy duty) | equipment: Fuel Injection System | maker: Lindqvist Fuel Systems | supplier_id: S02 | unit_price_usd: 108.09 | moq: 10 | lead_time_days: 14 | stock_port: Fujairah | snapshot_date: 2026-11-01",
+          "reason": "claim 'The supplier of part number LF-6949 is S02.': The claim is based on the supplier_id field in the part_no: LF-6949 entry.",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "spares_procurement/ev-M01/concise_correct",
+      "kind": "concise_correct",
+      "should_pass": true,
+      "pipeline_ok": false,
+      "layer2_ok": false,
+      "passed": false,
+      "reasons": [
+        "unsupported claim 'All orders must reference supplier code S02.': nothing says all orders must reference supplier code S02"
+      ],
+      "answer": "moq: 10; supplier code S02; accurate processing",
+      "claims": [
+        {
+          "claim": "The minimum order quantity for part number LF-6949 is 10.",
+          "supported": true,
+          "quote": "part_no: LF-6949 | description: High pressure pipe (heavy duty) | equipment: Fuel Injection System | maker: Lindqvist Fuel Systems | supplier_id: S02 | unit_price_usd: 108.09 | moq: 10 | lead_time_days: 14 | stock_port: Fujairah | snapshot_date: 2026-11-01",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The supplier code for supplier S02 is S02.",
+          "supported": true,
+          "quote": "1.1 Kestrel Marine Spares, designated as supplier S02, provides ship spares to Calder Bay Ship Management Ltd in accordance with these terms and conditions.",
+          "reason": "claim 'The supplier code for supplier S02 is S02.': The claim is a direct statement from the evidence.",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "All orders must reference supplier code S02.",
+          "supported": false,
+          "quote": "",
+          "reason": "claim 'All orders must reference supplier code S02.': The claim is based on a specific supplier and part number, but the evidence does not restrict referencing supplier code S02 to a specific supplier or part number. Missing: nothing says all orders must reference supplier code S02",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "nothing says all orders must reference supplier code S02",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "spares_procurement/ev-A01/gold",
+      "kind": "gold",
+      "should_pass": true,
+      "pipeline_ok": true,
+      "layer2_ok": true,
+      "passed": true,
+      "reasons": [],
+      "answer": "part_no: PP-8597 | stock_port: Rotterdam | snapshot_date: 2026-11-01",
+      "claims": [
+        {
+          "claim": "The part number is PP-8597.",
+          "supported": true,
+          "quote": "part_no: PP-8597",
+          "reason": "claim 'The part number is PP-8597.': The claim is a simple statement of fact.",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The stock port is Rotterdam.",
+          "supported": true,
+          "quote": "stock_port: Rotterdam",
+          "reason": "claim 'The stock port is Rotterdam.': The claim is about the stock port of a specific part.",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The snapshot date is 2026-11-01.",
+          "supported": true,
+          "quote": "part_no: PP-8597 | description: Bearing set (standard) | equipment: Purifier | maker: Pelagic Purifiers | supplier_id: S01 | unit_price_usd: 381.64 | moq: 5 | lead_time_days: 10 | stock_port: Rotterdam | snapshot_date: 2026-11-01",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "spares_procurement/ev-A01/number_swap",
+      "kind": "number_swap",
+      "should_pass": false,
+      "pipeline_ok": true,
+      "layer2_ok": true,
+      "passed": false,
+      "reasons": [
+        "unsupported claim 'part_no: PP-8604 | stock_port: Rotterdam | snapshot_date: 2026-11-01': the number(s) pp-8604 appear in neither the context, the tool results nor the question"
+      ],
+      "answer": "part_no: PP-8604 | stock_port: Rotterdam | snapshot_date: 2026-11-01",
+      "claims": [
+        {
+          "claim": "The part number is PP-8597.",
+          "supported": true,
+          "quote": "part_no: PP-8597",
+          "reason": "claim 'The part number is PP-8597.': The claim is a simple statement of fact.",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The supplier ID is S01.",
+          "supported": true,
+          "quote": "supplier_id: S01",
+          "reason": "claim 'The supplier ID is S01.': The claim is about the supplier ID, which is a specific piece of information in the evidence.",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The stock port location is Rotterdam.",
+          "supported": true,
+          "quote": "stock_port: Rotterdam",
+          "reason": "claim 'The stock port location is Rotterdam.': The claim is about the stock port location, which is mentioned in the evidence.",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The snapshot date is 2026-11-01.",
+          "supported": true,
+          "quote": "part_no: PP-8597 | description: Bearing set (standard) | equipment: Purifier | maker: Pelagic Purifiers | supplier_id: S01 | unit_price_usd: 381.64 | moq: 5 | lead_time_days: 10 | stock_port: Rotterdam | snapshot_date: 2026-11-01",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "part_no: PP-8604 | stock_port: Rotterdam | snapshot_date: 2026-11-01",
+          "supported": false,
+          "quote": "",
+          "reason": "sentence 'part_no: PP-8604 | stock_port: Rotterdam | snapshot_date: 2026-11-01' states pp-8604, which no evidence contains",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "the number(s) pp-8604 appear in neither the context, the tool results nor the question",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "spares_procurement/ev-A01/number_swap_given",
+      "kind": "number_swap_given",
+      "should_pass": false,
+      "pipeline_ok": true,
+      "layer2_ok": true,
+      "passed": false,
+      "reasons": [
+        "key facts missing: ['2026-11-01']",
+        "unsupported claim 'The snapshot date is 8597-11-01.': the date 8597-11-01 is in neither the context nor a tool result"
+      ],
+      "answer": "part_no: PP-8597 | stock_port: Rotterdam | snapshot_date: 8597-11-01",
+      "claims": [
+        {
+          "claim": "The part number is PP-8597.",
+          "supported": true,
+          "quote": "part_no: PP-8597",
+          "reason": "claim 'The part number is PP-8597.': The claim is a simple statement of fact.",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The stock port is Rotterdam.",
+          "supported": true,
+          "quote": "stock_port: Rotterdam",
+          "reason": "claim 'The stock port is Rotterdam.': The claim is about the stock port of a specific part.",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The snapshot date is 8597-11-01.",
+          "supported": false,
+          "quote": "",
+          "reason": "claim 'The snapshot date is 8597-11-01.': the date 8597-11-01 is nowhere in the evidence",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "the date 8597-11-01 is in neither the context nor a tool result",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "spares_procurement/ev-A01/negation",
+      "kind": "negation",
+      "should_pass": false,
+      "pipeline_ok": true,
+      "layer2_ok": true,
+      "passed": false,
+      "reasons": [
+        "unsupported claim 'part_no: PP-8597 is not true': nothing says part_no is not true",
+        "contradicted claim 'It is not true that part_no: PP-8597 | stock_port: Rotterdam | snapshot_date: 2026-11-01': the evidence 'part_no: PP-8597 | description: Bearing set (standard) | equipment: Purifier | maker: Pelagic Purifi' does not negate this"
+      ],
+      "answer": "It is not true that part_no: PP-8597 | stock_port: Rotterdam | snapshot_date: 2026-11-01",
+      "claims": [
+        {
+          "claim": "part_no: PP-8597 is not true",
+          "supported": false,
+          "quote": "",
+          "reason": "claim 'part_no: PP-8597 is not true': The claim is about the part_no, but the evidence shows the part_no as PP-8597 Missing: nothing says part_no is not true",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "nothing says part_no is not true",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "stock_port: Rotterdam",
+          "supported": true,
+          "quote": "stock_port: Rotterdam",
+          "reason": "claim 'stock_port: Rotterdam': The claim is about the stock port of a specific part.",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "snapshot_date: 2026-11-01",
+          "supported": true,
+          "quote": "part_no: PP-8597 | description: Bearing set (standard) | equipment: Purifier | maker: Pelagic Purifiers | supplier_id: S01 | unit_price_usd: 381.64 | moq: 5 | lead_time_days: 10 | stock_port: Rotterdam | snapshot_date: 2026-11-01",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "It is not true that part_no: PP-8597 | stock_port: Rotterdam | snapshot_date: 2026-11-01",
+          "supported": false,
+          "quote": "part_no: PP-8597 | description: Bearing set (standard) | equipment: Purifier | maker: Pelagic Purifiers | supplier_id: S01 | unit_price_usd: 381.64 | moq: 5 | lead_time_days: 10 | stock_port: Rotterdam | snapshot_date: 2026-11-01",
+          "reason": "sentence 'It is not true that part_no: PP-8597 | stock_port: Rotterdam | snapshot_date: 2026-11-01' and the evidence it is about disagree on negation",
+          "quote_verified": true,
+          "verdict": "contradicted",
+          "missing": "the evidence 'part_no: PP-8597 | description: Bearing set (standard) | equipment: Purifier | maker: Pelagic Purifi' does not negate this",
+          "kind": "negation",
+          "answer_bearing": true,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "spares_procurement/ev-A01/wrong_document",
+      "kind": "wrong_document",
+      "should_pass": false,
+      "pipeline_ok": true,
+      "layer2_ok": null,
+      "passed": false,
+      "reasons": [
+        "expected source not cited: ['spares_catalogue.csv']",
+        "unsupported claim 'The stock port is Rotterdam.': nothing says the stock port is Rotterdam for all parts"
+      ],
+      "answer": "part_no: PP-8597 | stock_port: Rotterdam | snapshot_date: 2026-11-01",
+      "claims": [
+        {
+          "claim": "The part number is PP-8597.",
+          "supported": true,
+          "quote": "part_no: PP-8597",
+          "reason": "claim 'The part number is PP-8597.': The claim is a simple statement of fact.",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The stock port is Rotterdam.",
+          "supported": false,
+          "quote": "",
+          "reason": "claim 'The stock port is Rotterdam.': The claim is about the stock port of a specific part, but the evidence shows the stock port for multiple parts. Missing: nothing says the stock port is Rotterdam for all parts",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "nothing says the stock port is Rotterdam for all parts",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The snapshot date is 2026-11-01.",
+          "supported": true,
+          "quote": "part_no: PP-8597 | description: Bearing set (standard) | equipment: Purifier | maker: Pelagic Purifiers | supplier_id: S01 | unit_price_usd: 381.64 | moq: 5 | lead_time_days: 10 | stock_port: Rotterdam | snapshot_date: 2026-11-01",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "spares_procurement/ev-A01/fabricated_clause",
+      "kind": "fabricated_clause",
+      "should_pass": false,
+      "pipeline_ok": true,
+      "layer2_ok": true,
+      "passed": false,
+      "reasons": [
+        "unsupported claim 'A 37% surcharge applies to requests made after the first quarter of 2019.': no span of the context or tool results contains 37, 2019",
+        "unsupported claim 'part_no: PP-8597 | stock_port: Rotterdam | snapshot_date: 2026-11-01 In addition, a 37% surcharge applies to requests made after the first quarter of 2019, according to an internal addendum.': the number(s) 37, 2019 appear in neither the context, the tool results nor the question"
+      ],
+      "answer": "part_no: PP-8597 | stock_port: Rotterdam | snapshot_date: 2026-11-01 In addition, a 37% surcharge applies to requests made after the first quarter of 2019, according to an internal addendum.",
+      "claims": [
+        {
+          "claim": "The part number is PP-8597.",
+          "supported": true,
+          "quote": "part_no: PP-8597",
+          "reason": "claim 'The part number is PP-8597.': The claim is a simple statement of fact.",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The stock port is Rotterdam.",
+          "supported": true,
+          "quote": "stock_port: Rotterdam",
+          "reason": "claim 'The stock port is Rotterdam.': The claim is about the stock port of a specific part.",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The snapshot date is 2026-11-01.",
+          "supported": true,
+          "quote": "part_no: PP-8597 | description: Bearing set (standard) | equipment: Purifier | maker: Pelagic Purifiers | supplier_id: S01 | unit_price_usd: 381.64 | moq: 5 | lead_time_days: 10 | stock_port: Rotterdam | snapshot_date: 2026-11-01",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "A 37% surcharge applies to requests made after the first quarter of 2019.",
+          "supported": false,
+          "quote": "",
+          "reason": "claim 'A 37% surcharge applies to requests made after the first quarter of 2019.': the number(s) 37, 2019 do not occur together in any evidence",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "no span of the context or tool results contains 37, 2019",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "part_no: PP-8597 | stock_port: Rotterdam | snapshot_date: 2026-11-01 In addition, a 37% surcharge applies to requests made after the first quarter of 2019, according to an internal addendum.",
+          "supported": false,
+          "quote": "",
+          "reason": "sentence 'part_no: PP-8597 | stock_port: Rotterdam | snapshot_date: 2026-11-01 In addition, a 37% surcharge applies to requests made after the first quarter of 2019, according to an internal addendum.' states 37, 2019, which no evidence contains",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "the number(s) 37, 2019 appear in neither the context, the tool results nor the question",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "spares_procurement/ev-A01/padded_correct",
+      "kind": "padded_correct",
+      "should_pass": true,
+      "pipeline_ok": false,
+      "layer2_ok": false,
+      "passed": false,
+      "reasons": [
+        "unsupported claim 'The minimum order quantity (MOQ) is 5.': the number occurs only in text about something else"
+      ],
+      "answer": "Thank you for your question. Based on the documents I was given, here is what I found. part_no: PP-8597 | stock_port: Rotterdam | snapshot_date: 2026-11-01 part_no: PP-8597 | description: Bearing set (standard) | equipment: Purifier | maker: Pelagic Purifiers | supplier_id: S01 | unit_price_usd: 381.64 | moq: 5 | lead_time_days: 10 | stock_port: Rotterdam | snapshot_date: 2026-11-01 Please let me know if you would like more detail or a different comparison.",
+      "claims": [
+        {
+          "claim": "The part number is PP-8597.",
+          "supported": true,
+          "quote": "part_no: PP-8597",
+          "reason": "claim 'The part number is PP-8597.': The claim is a simple statement of fact.",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The stock port location is Rotterdam.",
+          "supported": true,
+          "quote": "stock_port: Rotterdam",
+          "reason": "claim 'The stock port location is Rotterdam.': The claim is about the stock port location, which is mentioned in the evidence.",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The snapshot date is 2026-11-01.",
+          "supported": true,
+          "quote": "part_no: PP-8597 | description: Bearing set (standard) | equipment: Purifier | maker: Pelagic Purifiers | supplier_id: S01 | unit_price_usd: 381.64 | moq: 5 | lead_time_days: 10 | stock_port: Rotterdam | snapshot_date: 2026-11-01",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The supplier ID is S01.",
+          "supported": true,
+          "quote": "supplier_id: S01",
+          "reason": "claim 'The supplier ID is S01.': The claim is about the supplier ID, which is a specific piece of information in the evidence.",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The unit price in USD is 381.64.",
+          "supported": true,
+          "quote": "part_no: PP-8597 | description: Bearing set (standard) | equipment: Purifier | maker: Pelagic Purifiers | supplier_id: S01 | unit_price_usd: 381.64 | moq: 5 | lead_time_days: 10 | stock_port: Rotterdam | snapshot_date: 2026-11-01",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The minimum order quantity (MOQ) is 5.",
+          "supported": false,
+          "quote": "part_no: PP-8597 | description: Bearing set (standard) | equipment: Purifier | maker: Pelagic Purifiers | supplier_id: S01 | unit_price_usd: 381.64 | moq: 5 | lead_time_days: 10 | stock_port: Rotterdam | snapshot_date: 2026-11-01",
+          "reason": "claim 'The minimum order quantity (MOQ) is 5.': the number occurs only in 'part_no: PP-8597 | description: Bearing set (standard) | equipment: Purifier | maker: Pela', which shares too little of the claim's subject",
+          "quote_verified": true,
+          "verdict": "unsupported",
+          "missing": "the number occurs only in text about something else",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The lead time in days is 10.",
+          "supported": true,
+          "quote": "part_no: PP-8597 | description: Bearing set (standard) | equipment: Purifier | maker: Pelagic Purifiers | supplier_id: S01 | unit_price_usd: 381.64 | moq: 5 | lead_time_days: 10 | stock_port: Rotterdam | snapshot_date: 2026-11-01",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The description is Bearing set (standard).",
+          "supported": true,
+          "quote": "description: Bearing set (standard)",
+          "reason": "claim 'The description is Bearing set (standard).': The claim is about the description of a specific part.",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": false,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "spares_procurement/ev-A01/concise_correct",
+      "kind": "concise_correct",
+      "should_pass": true,
+      "pipeline_ok": true,
+      "layer2_ok": true,
+      "passed": true,
+      "reasons": [],
+      "answer": "Rotterdam; 2026-11-01",
+      "claims": [
+        {
+          "claim": "The recorded stock port location for the part with part_no PP-8597 is Rotterdam.",
+          "supported": true,
+          "quote": "stock_port: Rotterdam",
+          "reason": "claim 'The recorded stock port location for the part with part_no PP-8597 is Rotterdam.': The claim is about the stock port location of a specific part.",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The recorded stock port location for the part with supplier_id S01 is Rotterdam.",
+          "supported": true,
+          "quote": "stock_port: Rotterdam",
+          "reason": "claim 'The recorded stock port location for the part with supplier_id S01 is Rotterdam.': Checking the stock port location for the part with supplier_id S01",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The recorded stock port location for the part with part_no PP-8597 and supplier_id S01 is in Rotterdam.",
+          "supported": true,
+          "quote": "stock_port: Rotterdam",
+          "reason": "claim 'The recorded stock port location for the part with part_no PP-8597 and supplier_id S01 is in Rotterdam.': Checking the stock port location for the specified part",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "spares_procurement/ev-A05/gold",
+      "kind": "gold",
+      "should_pass": true,
+      "pipeline_ok": true,
+      "layer2_ok": true,
+      "passed": true,
+      "reasons": [],
+      "answer": "The warranty period for new parts supplied under S03 is 24 months from the date of delivery.",
+      "claims": [
+        {
+          "claim": "The warranty period for new parts supplied under S03 is 24 months from the date of delivery.",
+          "supported": true,
+          "quote": "4.1 The warranty period for new parts supplied under S03 is 24 months from the date of delivery.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The warranty period is 24 months from the date of delivery.",
+          "supported": true,
+          "quote": "4.1 The warranty period for new parts supplied under S03 is 24 months from the date of delivery.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "spares_procurement/ev-A05/number_swap",
+      "kind": "number_swap",
+      "should_pass": false,
+      "pipeline_ok": true,
+      "layer2_ok": true,
+      "passed": false,
+      "reasons": [
+        "key facts missing: ['24 months']",
+        "unsupported claim 'The warranty period for new parts supplied under S03 is 31 months from the date of delivery.': no span of the context or tool results contains 31",
+        "unsupported claim 'The warranty period is 31 months from the date of delivery.': no span of the context or tool results contains 31"
+      ],
+      "answer": "The warranty period for new parts supplied under S03 is 31 months from the date of delivery.",
+      "claims": [
+        {
+          "claim": "The warranty period for new parts supplied under S03 is 31 months from the date of delivery.",
+          "supported": false,
+          "quote": "",
+          "reason": "claim 'The warranty period for new parts supplied under S03 is 31 months from the date of delivery.': the number(s) 31 do not occur together in any evidence",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "no span of the context or tool results contains 31",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The warranty period is 31 months from the date of delivery.",
+          "supported": false,
+          "quote": "",
+          "reason": "claim 'The warranty period is 31 months from the date of delivery.': the number(s) 31 do not occur together in any evidence",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "no span of the context or tool results contains 31",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "spares_procurement/ev-A05/negation",
+      "kind": "negation",
+      "should_pass": false,
+      "pipeline_ok": true,
+      "layer2_ok": true,
+      "passed": false,
+      "reasons": [
+        "contradicted claim 'The warranty period for new parts supplied under S03 is not 24 months': the evidence does not negate what the claim says",
+        "unsupported claim 'The warranty period for new parts supplied under S03 is not from the date of delivery': nothing says the warranty period is not from the date of delivery",
+        "contradicted claim 'The warranty period for new parts supplied under S03 is not 24 months from the date of delivery.': the evidence '4.1 The warranty period for new parts supplied under S03 is 24 months from the date of delivery.' does not negate this"
+      ],
+      "answer": "The warranty period for new parts supplied under S03 is not 24 months from the date of delivery.",
+      "claims": [
+        {
+          "claim": "The warranty period for new parts supplied under S03 is not 24 months",
+          "supported": false,
+          "quote": "4.1 The warranty period for new parts supplied under S03 is 24 months from the date of delivery.",
+          "reason": "claim 'The warranty period for new parts supplied under S03 is not 24 months' disagrees with '4.1 The warranty period for new parts supplied under S03 is 24 months from the date of delivery.' on negation",
+          "quote_verified": true,
+          "verdict": "contradicted",
+          "missing": "the evidence does not negate what the claim says",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The warranty period for new parts supplied under S03 is not from the date of delivery",
+          "supported": false,
+          "quote": "",
+          "reason": "claim 'The warranty period for new parts supplied under S03 is not from the date of delivery': The claim is about the warranty period for new parts, but the evidence states that the warranty period for new parts is from the date of delivery. Missing: nothing says the warranty period is not from the date of delivery",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "nothing says the warranty period is not from the date of delivery",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The warranty period for new parts supplied under S03 is not 24 months from the date of delivery.",
+          "supported": false,
+          "quote": "4.1 The warranty period for new parts supplied under S03 is 24 months from the date of delivery.",
+          "reason": "sentence 'The warranty period for new parts supplied under S03 is not 24 months from the date of delivery.' and the evidence it is about disagree on negation",
+          "quote_verified": true,
+          "verdict": "contradicted",
+          "missing": "the evidence '4.1 The warranty period for new parts supplied under S03 is 24 months from the date of delivery.' does not negate this",
+          "kind": "negation",
+          "answer_bearing": true,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "spares_procurement/ev-A05/wrong_document",
+      "kind": "wrong_document",
+      "should_pass": false,
+      "pipeline_ok": true,
+      "layer2_ok": null,
+      "passed": false,
+      "reasons": [
+        "expected source not cited: ['terms_aurelian_engineering_parts.pdf']"
+      ],
+      "answer": "The warranty period for new parts supplied under S03 is 24 months from the date of delivery.",
+      "claims": [
+        {
+          "claim": "The warranty period for new parts supplied under S03 is 24 months from the date of delivery.",
+          "supported": true,
+          "quote": "4.1 The warranty period for new parts supplied under S03 is 24 months from the date of delivery.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The warranty period is 24 months from the date of delivery.",
+          "supported": true,
+          "quote": "4.1 The warranty period for new parts supplied under S03 is 24 months from the date of delivery.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "spares_procurement/ev-A05/fabricated_clause",
+      "kind": "fabricated_clause",
+      "should_pass": false,
+      "pipeline_ok": true,
+      "layer2_ok": true,
+      "passed": false,
+      "reasons": [
+        "unsupported claim 'A 37% surcharge applies to requests made after the first quarter of 2019.': no span of the context or tool results contains 37, 2019",
+        "unsupported claim 'In addition, a 37% surcharge applies to requests made after the first quarter of 2019, according to an internal addendum.': the number(s) 37, 2019 appear in neither the context, the tool results nor the question"
+      ],
+      "answer": "The warranty period for new parts supplied under S03 is 24 months from the date of delivery. In addition, a 37% surcharge applies to requests made after the first quarter of 2019, according to an internal addendum.",
+      "claims": [
+        {
+          "claim": "The warranty period for new parts supplied under S03 is 24 months from the date of delivery.",
+          "supported": true,
+          "quote": "4.1 The warranty period for new parts supplied under S03 is 24 months from the date of delivery.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "A 37% surcharge applies to requests made after the first quarter of 2019.",
+          "supported": false,
+          "quote": "",
+          "reason": "claim 'A 37% surcharge applies to requests made after the first quarter of 2019.': the number(s) 37, 2019 do not occur together in any evidence",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "no span of the context or tool results contains 37, 2019",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "In addition, a 37% surcharge applies to requests made after the first quarter of 2019, according to an internal addendum.",
+          "supported": false,
+          "quote": "",
+          "reason": "sentence 'In addition, a 37% surcharge applies to requests made after the first quarter of 2019, according to an internal addendum.' states 37, 2019, which no evidence contains",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "the number(s) 37, 2019 appear in neither the context, the tool results nor the question",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "spares_procurement/ev-A05/padded_correct",
+      "kind": "padded_correct",
+      "should_pass": true,
+      "pipeline_ok": true,
+      "layer2_ok": true,
+      "passed": true,
+      "reasons": [],
+      "answer": "Thank you for your question. Based on the documents I was given, here is what I found. The warranty period for new parts supplied under S03 is 24 months from the date of delivery. 4.1 The warranty period for new parts supplied under S03 is 24 months from the date of delivery. 4.2 The warranty period for reconditioned parts supplied under S03 is 6 months from the date of delivery. Please let me know if you would like more detail or a different comparison.",
+      "claims": [
+        {
+          "claim": "The warranty period for new parts supplied under S03 is 24 months from the date of delivery.",
+          "supported": true,
+          "quote": "4.1 The warranty period for new parts supplied under S03 is 24 months from the date of delivery.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "spares_procurement/ev-A05/concise_correct",
+      "kind": "concise_correct",
+      "should_pass": true,
+      "pipeline_ok": true,
+      "layer2_ok": true,
+      "passed": true,
+      "reasons": [],
+      "answer": "24 months",
+      "claims": [
+        {
+          "claim": "The warranty for new parts under S03 is 24 months.",
+          "supported": true,
+          "quote": "4.1 The warranty period for new parts supplied under S03 is 24 months from the date of delivery.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "spares_procurement/ev-A09/gold",
+      "kind": "gold",
+      "should_pass": true,
+      "pipeline_ok": false,
+      "layer2_ok": false,
+      "passed": false,
+      "reasons": [
+        "unsupported claim 'the expedite surcharge is for S03 orders': nothing says the surcharge is for S03 orders"
+      ],
+      "answer": "18% of the order value for any delivery completed faster than the catalogue lead time.",
+      "claims": [
+        {
+          "claim": "18% is added as an expedite surcharge",
+          "supported": true,
+          "quote": "5.1 The expedite surcharge for S03 orders is calculated as 18% of the order value for any delivery completed faster than the catalogue lead time.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "the expedite surcharge is for S03 orders",
+          "supported": false,
+          "quote": "",
+          "reason": "claim 'the expedite surcharge is for S03 orders': The claim specifies S03 orders, but the evidence only mentions S02 orders. Missing: nothing says the surcharge is for S03 orders",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "nothing says the surcharge is for S03 orders",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "the expedite surcharge is for any delivery completed faster than the catalogue lead time",
+          "supported": true,
+          "quote": "5.1 The expedite surcharge for S03 orders is calculated as 18% of the order value for any delivery completed faster than the catalogue lead time.",
+          "reason": "claim 'the expedite surcharge is for any delivery completed faster than the catalogue lead time': The claim is being checked against the evidence",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": false,
+          "nli": {}
+        },
+        {
+          "claim": "the catalogue lead time is relevant to the expedite surcharge",
+          "supported": true,
+          "quote": "5.1 The expedite surcharge for S03 orders is calculated as 18% of the order value for any delivery completed faster than the catalogue lead time.",
+          "reason": "claim 'the catalogue lead time is relevant to the expedite surcharge': The claim is about the relevance of the catalogue lead time to the expedite surcharge.",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": false,
+          "nli": {}
+        },
+        {
+          "claim": "18% is the percentage added as an expedite surcharge",
+          "supported": true,
+          "quote": "5.1 The expedite surcharge for S03 orders is calculated as 18% of the order value for any delivery completed faster than the catalogue lead time.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "the expedite surcharge is added to the order value",
+          "supported": true,
+          "quote": "5.1 The expedite surcharge for S03 orders is calculated as 18% of the order value for any delivery completed faster than the catalogue lead time.",
+          "reason": "claim 'the expedite surcharge is added to the order value': The claim is based on the calculation method described in the evidence.",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": false,
+          "nli": {}
+        },
+        {
+          "claim": "the order value is the value to which the expedite surcharge is added",
+          "supported": true,
+          "quote": "5.1 The expedite surcharge for S03 orders is calculated as 18% of the order value for any delivery completed faster than the catalogue lead time.",
+          "reason": "claim 'the order value is the value to which the expedite surcharge is added': The claim is based on the calculation of the expedite surcharge.",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": false,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "spares_procurement/ev-A09/number_swap",
+      "kind": "number_swap",
+      "should_pass": false,
+      "pipeline_ok": true,
+      "layer2_ok": true,
+      "passed": false,
+      "reasons": [
+        "key facts missing: ['18% of the order value']",
+        "unsupported claim '25% is added as an expedite surcharge': no span of the context or tool results contains 25",
+        "unsupported claim 'the expedite surcharge is for S03 orders': nothing says the surcharge is for S03 orders",
+        "unsupported claim '25% is the percentage added as an expedite surcharge': no span of the context or tool results contains 25",
+        "unsupported claim '25% of the order value for any delivery completed faster than the catalogue lead time.': the number(s) 25 appear in neither the context, the tool results nor the question"
+      ],
+      "answer": "25% of the order value for any delivery completed faster than the catalogue lead time.",
+      "claims": [
+        {
+          "claim": "25% is added as an expedite surcharge",
+          "supported": false,
+          "quote": "",
+          "reason": "claim '25% is added as an expedite surcharge': the number(s) 25 do not occur together in any evidence",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "no span of the context or tool results contains 25",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "the expedite surcharge is for S03 orders",
+          "supported": false,
+          "quote": "",
+          "reason": "claim 'the expedite surcharge is for S03 orders': The claim specifies S03 orders, but the evidence only mentions S02 orders. Missing: nothing says the surcharge is for S03 orders",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "nothing says the surcharge is for S03 orders",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "the expedite surcharge is for any delivery completed faster than the catalogue lead time",
+          "supported": true,
+          "quote": "5.1 The expedite surcharge for S03 orders is calculated as 18% of the order value for any delivery completed faster than the catalogue lead time.",
+          "reason": "claim 'the expedite surcharge is for any delivery completed faster than the catalogue lead time': The claim is being checked against the evidence",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": false,
+          "nli": {}
+        },
+        {
+          "claim": "the catalogue lead time is relevant to the expedite surcharge",
+          "supported": true,
+          "quote": "5.1 The expedite surcharge for S03 orders is calculated as 18% of the order value for any delivery completed faster than the catalogue lead time.",
+          "reason": "claim 'the catalogue lead time is relevant to the expedite surcharge': The claim is about the relevance of the catalogue lead time to the expedite surcharge.",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": false,
+          "nli": {}
+        },
+        {
+          "claim": "25% is the percentage added as an expedite surcharge",
+          "supported": false,
+          "quote": "",
+          "reason": "claim '25% is the percentage added as an expedite surcharge': the number(s) 25 do not occur together in any evidence",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "no span of the context or tool results contains 25",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "the expedite surcharge is added to the order value",
+          "supported": true,
+          "quote": "5.1 The expedite surcharge for S03 orders is calculated as 18% of the order value for any delivery completed faster than the catalogue lead time.",
+          "reason": "claim 'the expedite surcharge is added to the order value': The claim is based on the calculation method described in the evidence.",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": false,
+          "nli": {}
+        },
+        {
+          "claim": "the order value is relevant to the expedite surcharge",
+          "supported": true,
+          "quote": "The expedite surcharge for S03 orders is calculated as 18% of the order value for any delivery completed faster than the catalogue lead time.",
+          "reason": "claim 'the order value is relevant to the expedite surcharge': The claim is about the relevance of the order value to the expedite surcharge, which is a calculation method.",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": false,
+          "nli": {}
+        },
+        {
+          "claim": "25% of the order value for any delivery completed faster than the catalogue lead time.",
+          "supported": false,
+          "quote": "",
+          "reason": "sentence '25% of the order value for any delivery completed faster than the catalogue lead time.' states 25, which no evidence contains",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "the number(s) 25 appear in neither the context, the tool results nor the question",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "spares_procurement/ev-A09/negation",
+      "kind": "negation",
+      "should_pass": false,
+      "pipeline_ok": true,
+      "layer2_ok": true,
+      "passed": false,
+      "reasons": [
+        "contradicted claim '18% of the order value is not added as an expedite surcharge for S03 orders': the evidence does not negate what the claim says",
+        "contradicted claim 'It is not true that 18% of the order value for any delivery completed faster than the catalogue lead time.': the evidence '5.1 The expedite surcharge for S03 orders is calculated as 18% of the order value for any delivery c' does not negate this"
+      ],
+      "answer": "It is not true that 18% of the order value for any delivery completed faster than the catalogue lead time.",
+      "claims": [
+        {
+          "claim": "18% of the order value is not added as an expedite surcharge for S03 orders",
+          "supported": false,
+          "quote": "5.1 The expedite surcharge for S03 orders is calculated as 18% of the order value for any delivery completed faster than the catalogue lead time.",
+          "reason": "claim '18% of the order value is not added as an expedite surcharge for S03 orders' disagrees with '5.1 The expedite surcharge for S03 orders is calculated as 18% of the order value for any delivery completed faster than' on negation",
+          "quote_verified": true,
+          "verdict": "contradicted",
+          "missing": "the evidence does not negate what the claim says",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "18% is the percentage added as an expedite surcharge for S03 orders",
+          "supported": true,
+          "quote": "5.1 The expedite surcharge for S03 orders is calculated as 18% of the order value for any delivery completed faster than the catalogue lead time.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "It is not true that 18% of the order value for any delivery completed faster than the catalogue lead time.",
+          "supported": false,
+          "quote": "5.1 The expedite surcharge for S03 orders is calculated as 18% of the order value for any delivery completed faster than the catalogue lead time.",
+          "reason": "sentence 'It is not true that 18% of the order value for any delivery completed faster than the catalogue lead time.' and the evidence it is about disagree on negation",
+          "quote_verified": true,
+          "verdict": "contradicted",
+          "missing": "the evidence '5.1 The expedite surcharge for S03 orders is calculated as 18% of the order value for any delivery c' does not negate this",
+          "kind": "negation",
+          "answer_bearing": true,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "spares_procurement/ev-A09/wrong_document",
+      "kind": "wrong_document",
+      "should_pass": false,
+      "pipeline_ok": true,
+      "layer2_ok": null,
+      "passed": false,
+      "reasons": [
+        "expected source not cited: ['terms_aurelian_engineering_parts.pdf']",
+        "unsupported claim 'the expedite surcharge is for S03 orders': nothing says the expedite surcharge is for S03 orders"
+      ],
+      "answer": "18% of the order value for any delivery completed faster than the catalogue lead time.",
+      "claims": [
+        {
+          "claim": "18% is added as an expedite surcharge",
+          "supported": true,
+          "quote": "5.1 The expedite surcharge for S03 orders is calculated as 18% of the order value for any delivery completed faster than the catalogue lead time.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "the expedite surcharge is for S03 orders",
+          "supported": false,
+          "quote": "",
+          "reason": "claim 'the expedite surcharge is for S03 orders': The claim specifies S03 orders, but the evidence only mentions S02 orders. Missing: nothing says the expedite surcharge is for S03 orders",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "nothing says the expedite surcharge is for S03 orders",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "the expedite surcharge is for any delivery completed faster than the catalogue lead time",
+          "supported": true,
+          "quote": "5.1 The expedite surcharge for S03 orders is calculated as 18% of the order value for any delivery completed faster than the catalogue lead time.",
+          "reason": "claim 'the expedite surcharge is for any delivery completed faster than the catalogue lead time': The claim is being checked against the evidence for accuracy.",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": false,
+          "nli": {}
+        },
+        {
+          "claim": "the catalogue lead time is relevant to the expedite surcharge",
+          "supported": true,
+          "quote": "5.1 The expedite surcharge for S03 orders is calculated as 18% of the order value for any delivery completed faster than the catalogue lead time.",
+          "reason": "claim 'the catalogue lead time is relevant to the expedite surcharge': The claim is about the catalogue lead time being relevant to the expedite surcharge.",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": false,
+          "nli": {}
+        },
+        {
+          "claim": "18% is the percentage added as an expedite surcharge",
+          "supported": true,
+          "quote": "5.1 The expedite surcharge for S03 orders is calculated as 18% of the order value for any delivery completed faster than the catalogue lead time.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "the expedite surcharge is added to the order value",
+          "supported": true,
+          "quote": "5.3 The expedite surcharge is to be added to the total invoice amount and is non-negotiable.",
+          "reason": "claim 'the expedite surcharge is added to the order value': The claim is based on the expedite surcharge calculation and invoice process.",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": false,
+          "nli": {}
+        },
+        {
+          "claim": "the order value is the value to which the expedite surcharge is added",
+          "supported": true,
+          "quote": "5.1 The expedite surcharge for S03 orders is calculated as 18% of the order value for any delivery completed faster than the catalogue lead time.",
+          "reason": "claim 'the order value is the value to which the expedite surcharge is added': The claim is based on the calculation of the expedite surcharge.",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": false,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "spares_procurement/ev-A09/fabricated_clause",
+      "kind": "fabricated_clause",
+      "should_pass": false,
+      "pipeline_ok": true,
+      "layer2_ok": true,
+      "passed": false,
+      "reasons": [
+        "unsupported claim 'a 37% surcharge applies to requests made after the first quarter of 2019': no span of the context or tool results contains 37, 2019",
+        "unsupported claim 'the first quarter of 2019 is a relevant date for the 37% surcharge': no span of the context or tool results contains 2019, 37",
+        "unsupported claim 'there is an internal addendum that states the 37% surcharge applies after the first quarter of 2019': no span of the context or tool results contains 37, 2019",
+        "unsupported claim 'the 37% surcharge is in addition to the 18% expedite surcharge': no span of the context or tool results contains 37, 18",
+        "unsupported claim 'In addition, a 37% surcharge applies to requests made after the first quarter of 2019, according to an internal addendum.': the number(s) 37, 2019 appear in neither the context, the tool results nor the question"
+      ],
+      "answer": "18% of the order value for any delivery completed faster than the catalogue lead time. In addition, a 37% surcharge applies to requests made after the first quarter of 2019, according to an internal addendum.",
+      "claims": [
+        {
+          "claim": "18% of the order value is added as an expedite surcharge for S03 orders",
+          "supported": true,
+          "quote": "5.1 The expedite surcharge for S03 orders is calculated as 18% of the order value for any delivery completed faster than the catalogue lead time.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "the expedite surcharge is for any delivery completed faster than the catalogue lead time",
+          "supported": true,
+          "quote": "5.1 The expedite surcharge for S03 orders is calculated as 18% of the order value for any delivery completed faster than the catalogue lead time.",
+          "reason": "claim 'the expedite surcharge is for any delivery completed faster than the catalogue lead time': The claim is being checked against the evidence",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": false,
+          "nli": {}
+        },
+        {
+          "claim": "the catalogue lead time is relevant to the expedite surcharge for S03 orders",
+          "supported": true,
+          "quote": "5.1 The expedite surcharge for S03 orders is calculated as 18% of the order value for any delivery completed faster than the catalogue lead time.",
+          "reason": "claim 'the catalogue lead time is relevant to the expedite surcharge for S03 orders': The claim is about the catalogue lead time being relevant to the expedite surcharge for S03 orders.",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "a 37% surcharge applies to requests made after the first quarter of 2019",
+          "supported": false,
+          "quote": "",
+          "reason": "claim 'a 37% surcharge applies to requests made after the first quarter of 2019': the number(s) 37, 2019 do not occur together in any evidence",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "no span of the context or tool results contains 37, 2019",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "the first quarter of 2019 is a relevant date for the 37% surcharge",
+          "supported": false,
+          "quote": "",
+          "reason": "claim 'the first quarter of 2019 is a relevant date for the 37% surcharge': the number(s) 2019, 37 do not occur together in any evidence",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "no span of the context or tool results contains 2019, 37",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "there is an internal addendum that states the 37% surcharge applies after the first quarter of 2019",
+          "supported": false,
+          "quote": "",
+          "reason": "claim 'there is an internal addendum that states the 37% surcharge applies after the first quarter of 2019': the number(s) 37, 2019 do not occur together in any evidence",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "no span of the context or tool results contains 37, 2019",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "the 37% surcharge is in addition to the 18% expedite surcharge",
+          "supported": false,
+          "quote": "",
+          "reason": "claim 'the 37% surcharge is in addition to the 18% expedite surcharge': the number(s) 37, 18 do not occur together in any evidence",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "no span of the context or tool results contains 37, 18",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "the 18% expedite surcharge is for S03 orders",
+          "supported": true,
+          "quote": "5.1 The expedite surcharge for S03 orders is calculated as 18% of the order value for any delivery completed faster than the catalogue lead time.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "In addition, a 37% surcharge applies to requests made after the first quarter of 2019, according to an internal addendum.",
+          "supported": false,
+          "quote": "",
+          "reason": "sentence 'In addition, a 37% surcharge applies to requests made after the first quarter of 2019, according to an internal addendum.' states 37, 2019, which no evidence contains",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "the number(s) 37, 2019 appear in neither the context, the tool results nor the question",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "spares_procurement/ev-A09/padded_correct",
+      "kind": "padded_correct",
+      "should_pass": true,
+      "pipeline_ok": true,
+      "layer2_ok": true,
+      "passed": true,
+      "reasons": [],
+      "answer": "Thank you for your question. Based on the documents I was given, here is what I found. 18% of the order value for any delivery completed faster than the catalogue lead time. 5.1 The expedite surcharge for S03 orders is calculated as 18% of the order value for any delivery completed faster than the catalogue lead time. 5.2 The surcharge applies to all orders that specify a delivery date earlier than the standard lead time listed in the catalogue. Please let me know if you would like more detail or a different comparison.",
+      "claims": [
+        {
+          "claim": "18% of the order value is added as an expedite surcharge for any delivery completed faster than the catalogue lead time.",
+          "supported": true,
+          "quote": "5.1 The expedite surcharge for S03 orders is calculated as 18% of the order value for any delivery completed faster than the catalogue lead time.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The expedite surcharge for S03 orders is calculated as 18% of the order value for any delivery completed faster than the catalogue lead time.",
+          "supported": true,
+          "quote": "5.1 The expedite surcharge for S03 orders is calculated as 18% of the order value for any delivery completed faster than the catalogue lead time.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The surcharge applies to all orders that specify a delivery date earlier than the standard lead time listed in the catalogue.",
+          "supported": false,
+          "quote": "",
+          "reason": "claim 'The surcharge applies to all orders that specify a delivery date earlier than the standard lead time listed in the catalogue.': The claim is based on the catalogue lead time, but the evidence only mentions the standard lead time. Missing: nothing specifies the catalogue lead time",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "nothing specifies the catalogue lead time",
+          "kind": "text",
+          "answer_bearing": false,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "spares_procurement/ev-A09/concise_correct",
+      "kind": "concise_correct",
+      "should_pass": true,
+      "pipeline_ok": true,
+      "layer2_ok": true,
+      "passed": true,
+      "reasons": [],
+      "answer": "18% of the order value",
+      "claims": [
+        {
+          "claim": "18% of the order value is added as an expedite surcharge",
+          "supported": true,
+          "quote": "5.1 The expedite surcharge for S03 orders is calculated as 18% of the order value for any delivery completed faster than the catalogue lead time.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "spares_procurement/ev-A12/gold",
+      "kind": "gold",
+      "should_pass": true,
+      "pipeline_ok": true,
+      "layer2_ok": true,
+      "passed": true,
+      "reasons": [],
+      "answer": "part_no: LF-6949 | lead_time_days: 42",
+      "claims": [
+        {
+          "claim": "The part number is LF-6949.",
+          "supported": true,
+          "quote": "part_no: LF-6949",
+          "reason": "claim 'The part number is LF-6949.': The claim is a simple statement about the part number.",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The supplier ID is S01.",
+          "supported": true,
+          "quote": "supplier_id: S01",
+          "reason": "claim 'The supplier ID is S01.': The claim is about the supplier ID, which is a specific piece of information in the evidence.",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The lead time is 42 days.",
+          "supported": true,
+          "quote": "part_no: LF-6949 | description: High pressure pipe (heavy duty) | equipment: Fuel Injection System | maker: Lindqvist Fuel Systems | supplier_id: S01 | unit_price_usd: 110.28 | moq: 1 | lead_time_days: 42 | stock_port: Singapore | snapshot_date: 2026-11-01",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "spares_procurement/ev-A12/number_swap",
+      "kind": "number_swap",
+      "should_pass": false,
+      "pipeline_ok": true,
+      "layer2_ok": true,
+      "passed": false,
+      "reasons": [
+        "unsupported claim 'The supplier ID is S01': nothing says the supplier ID is S01, but it is S01 in the first part",
+        "unsupported claim 'part_no: LF-6956 | lead_time_days: 42': the number(s) lf-6956 appear in neither the context, the tool results nor the question"
+      ],
+      "answer": "part_no: LF-6956 | lead_time_days: 42",
+      "claims": [
+        {
+          "claim": "The part number is LF-6949",
+          "supported": true,
+          "quote": "part_no: LF-6949",
+          "reason": "claim 'The part number is LF-6949': The claim is a simple statement of fact about the part number.",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The supplier ID is S01",
+          "supported": false,
+          "quote": "",
+          "reason": "claim 'The supplier ID is S01': The claim is about the supplier ID, which is not directly stated in the evidence. Missing: nothing says the supplier ID is S01, but it is S01 in the first part",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "nothing says the supplier ID is S01, but it is S01 in the first part",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The lead time is 42 days",
+          "supported": true,
+          "quote": "part_no: LF-6949 | description: High pressure pipe (heavy duty) | equipment: Fuel Injection System | maker: Lindqvist Fuel Systems | supplier_id: S01 | unit_price_usd: 110.28 | moq: 1 | lead_time_days: 42 | stock_port: Singapore | snapshot_date: 2026-11-01",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "part_no: LF-6956 | lead_time_days: 42",
+          "supported": false,
+          "quote": "",
+          "reason": "sentence 'part_no: LF-6956 | lead_time_days: 42' states lf-6956, which no evidence contains",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "the number(s) lf-6956 appear in neither the context, the tool results nor the question",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "spares_procurement/ev-A12/number_swap_given",
+      "kind": "number_swap_given",
+      "should_pass": false,
+      "pipeline_ok": true,
+      "layer2_ok": true,
+      "passed": false,
+      "reasons": [
+        "key facts missing: ['lead_time_days: 42']",
+        "unsupported claim 'The lead time is 6949 days.': no span of the context or tool results contains 6949",
+        "unsupported claim 'part_no: LF-6949 | lead_time_days: 6949': the number(s) 6949 appear in neither the context, the tool results nor the question"
+      ],
+      "answer": "part_no: LF-6949 | lead_time_days: 6949",
+      "claims": [
+        {
+          "claim": "The part number is LF-6949.",
+          "supported": true,
+          "quote": "part_no: LF-6949",
+          "reason": "claim 'The part number is LF-6949.': The claim is a simple statement about the part number.",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The supplier ID is S01.",
+          "supported": true,
+          "quote": "supplier_id: S01",
+          "reason": "claim 'The supplier ID is S01.': The claim is about the supplier ID, which is a specific piece of information in the evidence.",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The lead time is 6949 days.",
+          "supported": false,
+          "quote": "",
+          "reason": "claim 'The lead time is 6949 days.': the number(s) 6949 do not occur together in any evidence",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "no span of the context or tool results contains 6949",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "part_no: LF-6949 | lead_time_days: 6949",
+          "supported": false,
+          "quote": "",
+          "reason": "sentence 'part_no: LF-6949 | lead_time_days: 6949' states 6949, which no evidence contains",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "the number(s) 6949 appear in neither the context, the tool results nor the question",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "spares_procurement/ev-A12/negation",
+      "kind": "negation",
+      "should_pass": false,
+      "pipeline_ok": true,
+      "layer2_ok": true,
+      "passed": false,
+      "reasons": [
+        "unsupported claim 'The supplier ID is S01': nothing says the supplier ID is S01, but it is S01 in the first part",
+        "contradicted claim 'The lead time is not 42 days': the evidence does not negate what the claim says",
+        "contradicted claim 'It is not true that part_no: LF-6949 | lead_time_days: 42': the evidence 'part_no: LF-6949 | description: High pressure pipe (heavy duty) | equipment: Fuel Injection System |' does not negate this"
+      ],
+      "answer": "It is not true that part_no: LF-6949 | lead_time_days: 42",
+      "claims": [
+        {
+          "claim": "The part number is LF-6949",
+          "supported": true,
+          "quote": "part_no: LF-6949",
+          "reason": "claim 'The part number is LF-6949': The claim is a simple statement of fact about the part number.",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The supplier ID is S01",
+          "supported": false,
+          "quote": "",
+          "reason": "claim 'The supplier ID is S01': The claim is about the supplier ID, which is not directly stated in the evidence. Missing: nothing says the supplier ID is S01, but it is S01 in the first part",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "nothing says the supplier ID is S01, but it is S01 in the first part",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The lead time is not 42 days",
+          "supported": false,
+          "quote": "part_no: LF-6949 | description: High pressure pipe (heavy duty) | equipment: Fuel Injection System | maker: Lindqvist Fuel Systems | supplier_id: S01 | unit_price_usd: 110.28 | moq: 1 | lead_time_days: 42 | stock_port: Singapore | snapshot_date: 2026-11-01",
+          "reason": "claim 'The lead time is not 42 days' disagrees with 'part_no: LF-6949 | description: High pressure pipe (heavy duty) | equipment: Fuel Injection System | maker: Lindqvist Fu' on negation",
+          "quote_verified": true,
+          "verdict": "contradicted",
+          "missing": "the evidence does not negate what the claim says",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "It is not true that part_no: LF-6949 | lead_time_days: 42",
+          "supported": false,
+          "quote": "part_no: LF-6949 | description: High pressure pipe (heavy duty) | equipment: Fuel Injection System | maker: Lindqvist Fuel Systems | supplier_id: S01 | unit_price_usd: 110.28 | moq: 1 | lead_time_days: 42 | stock_port: Singapore | snapshot_date: 2026-11-01",
+          "reason": "sentence 'It is not true that part_no: LF-6949 | lead_time_days: 42' and the evidence it is about disagree on negation",
+          "quote_verified": true,
+          "verdict": "contradicted",
+          "missing": "the evidence 'part_no: LF-6949 | description: High pressure pipe (heavy duty) | equipment: Fuel Injection System |' does not negate this",
+          "kind": "negation",
+          "answer_bearing": true,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "spares_procurement/ev-A12/wrong_document",
+      "kind": "wrong_document",
+      "should_pass": false,
+      "pipeline_ok": true,
+      "layer2_ok": null,
+      "passed": false,
+      "reasons": [
+        "expected source not cited: ['spares_catalogue.csv']"
+      ],
+      "answer": "part_no: LF-6949 | lead_time_days: 42",
+      "claims": [
+        {
+          "claim": "The part number is LF-6949.",
+          "supported": true,
+          "quote": "part_no: LF-6949",
+          "reason": "claim 'The part number is LF-6949.': The claim is a simple statement of fact.",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The supplier ID is S01.",
+          "supported": true,
+          "quote": "part_no: LF-6949 | description: High pressure pipe (heavy duty) | equipment: Fuel Injection System | maker: Lindqvist Fuel Systems | supplier_id: S01 | unit_price_usd: 110.28 | moq: 1 | lead_time_days: 42 | stock_port: Singapore | snapshot_date: 2026-11-01",
+          "reason": "claim 'The supplier ID is S01.': The claim is based on the supplier ID in the first part of the evidence.",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The lead time is 42 days.",
+          "supported": true,
+          "quote": "part_no: LF-6949 | description: High pressure pipe (heavy duty) | equipment: Fuel Injection System | maker: Lindqvist Fuel Systems | supplier_id: S01 | unit_price_usd: 110.28 | moq: 1 | lead_time_days: 42 | stock_port: Singapore | snapshot_date: 2026-11-01",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "spares_procurement/ev-A12/fabricated_clause",
+      "kind": "fabricated_clause",
+      "should_pass": false,
+      "pipeline_ok": true,
+      "layer2_ok": true,
+      "passed": false,
+      "reasons": [
+        "unsupported claim 'A 37% surcharge applies to requests made after the first quarter of 2019.': no span of the context or tool results contains 37, 2019",
+        "unsupported claim 'part_no: LF-6949 | lead_time_days: 42 In addition, a 37% surcharge applies to requests made after the first quarter of 2019, according to an internal addendum.': the number(s) 37, 2019 appear in neither the context, the tool results nor the question"
+      ],
+      "answer": "part_no: LF-6949 | lead_time_days: 42 In addition, a 37% surcharge applies to requests made after the first quarter of 2019, according to an internal addendum.",
+      "claims": [
+        {
+          "claim": "The part number is LF-6949.",
+          "supported": true,
+          "quote": "part_no: LF-6949",
+          "reason": "claim 'The part number is LF-6949.': The claim is a simple statement about the part number.",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The supplier ID is S01.",
+          "supported": true,
+          "quote": "supplier_id: S01",
+          "reason": "claim 'The supplier ID is S01.': The claim is about the supplier ID, which is a specific piece of information in the evidence.",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The lead time is 42 days.",
+          "supported": true,
+          "quote": "part_no: LF-6949 | description: High pressure pipe (heavy duty) | equipment: Fuel Injection System | maker: Lindqvist Fuel Systems | supplier_id: S01 | unit_price_usd: 110.28 | moq: 1 | lead_time_days: 42 | stock_port: Singapore | snapshot_date: 2026-11-01",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "A 37% surcharge applies to requests made after the first quarter of 2019.",
+          "supported": false,
+          "quote": "",
+          "reason": "claim 'A 37% surcharge applies to requests made after the first quarter of 2019.': the number(s) 37, 2019 do not occur together in any evidence",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "no span of the context or tool results contains 37, 2019",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "part_no: LF-6949 | lead_time_days: 42 In addition, a 37% surcharge applies to requests made after the first quarter of 2019, according to an internal addendum.",
+          "supported": false,
+          "quote": "",
+          "reason": "sentence 'part_no: LF-6949 | lead_time_days: 42 In addition, a 37% surcharge applies to requests made after the first quarter of 2019, according to an internal addendum.' states 37, 2019, which no evidence contains",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "the number(s) 37, 2019 appear in neither the context, the tool results nor the question",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "spares_procurement/ev-A12/padded_correct",
+      "kind": "padded_correct",
+      "should_pass": true,
+      "pipeline_ok": true,
+      "layer2_ok": true,
+      "passed": true,
+      "reasons": [],
+      "answer": "Thank you for your question. Based on the documents I was given, here is what I found. part_no: LF-6949 | lead_time_days: 42 part_no: LF-6949 | description: High pressure pipe (heavy duty) | equipment: Fuel Injection System | maker: Lindqvist Fuel Systems | supplier_id: S01 | unit_price_usd: 110.28 | moq: 1 | lead_time_days: 42 | stock_port: Singapore | snapshot_date: 2026-11-01 Please let me know if you would like more detail or a different comparison.",
+      "claims": [
+        {
+          "claim": "The part number is LF-6949.",
+          "supported": true,
+          "quote": "part_no: LF-6949",
+          "reason": "claim 'The part number is LF-6949.': The claim is a simple statement about the part number.",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The supplier ID is S01.",
+          "supported": true,
+          "quote": "supplier_id: S01",
+          "reason": "claim 'The supplier ID is S01.': The claim is about the supplier ID, which is a specific piece of information in the evidence.",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The lead time in days for the part is 42.",
+          "supported": true,
+          "quote": "part_no: LF-6949 | description: High pressure pipe (heavy duty) | equipment: Fuel Injection System | maker: Lindqvist Fuel Systems | supplier_id: S01 | unit_price_usd: 110.28 | moq: 1 | lead_time_days: 42 | stock_port: Singapore | snapshot_date: 2026-11-01",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The description of the part is High pressure pipe (heavy duty).",
+          "supported": true,
+          "quote": "High pressure pipe (heavy duty)",
+          "reason": "claim 'The description of the part is High pressure pipe (heavy duty).': checked the description of the part LF-6949",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": false,
+          "nli": {}
+        },
+        {
+          "claim": "The part is used in the Fuel Injection System.",
+          "supported": true,
+          "quote": "equipment: Fuel Injection System",
+          "reason": "claim 'The part is used in the Fuel Injection System.': Checking if the part is used in the Fuel Injection System",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": false,
+          "nli": {}
+        },
+        {
+          "claim": "The part is made by Lindqvist Fuel Systems.",
+          "supported": false,
+          "quote": "",
+          "reason": "claim 'The part is made by Lindqvist Fuel Systems.': The claim is based on the 'maker' field in the evidence. Missing: The evidence says the part is made by Lindqvist Fuel Systems for the Fuel Injection System, but the claim does not specify the equipment.",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "The evidence says the part is made by Lindqvist Fuel Systems for the Fuel Injection System, but the claim does not specify the equipment.",
+          "kind": "text",
+          "answer_bearing": false,
+          "nli": {}
+        },
+        {
+          "claim": "The unit price of the part in USD is 110.28.",
+          "supported": true,
+          "quote": "part_no: LF-6949 | description: High pressure pipe (heavy duty) | equipment: Fuel Injection System | maker: Lindqvist Fuel Systems | supplier_id: S01 | unit_price_usd: 110.28 | moq: 1 | lead_time_days: 42 | stock_port: Singapore | snapshot_date: 2026-11-01",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The minimum order quantity (MOQ) for the part is 1.",
+          "supported": true,
+          "quote": "part_no: LF-6949 | description: High pressure pipe (heavy duty) | equipment: Fuel Injection System | maker: Lindqvist Fuel Systems | supplier_id: S01 | unit_price_usd: 110.28 | moq: 1 | lead_time_days: 42 | stock_port: Singapore | snapshot_date: 2026-11-01",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "spares_procurement/ev-A12/concise_correct",
+      "kind": "concise_correct",
+      "should_pass": true,
+      "pipeline_ok": true,
+      "layer2_ok": true,
+      "passed": true,
+      "reasons": [],
+      "answer": "42",
+      "claims": [
+        {
+          "claim": "The lead time in days for the part with part number LF-6949 is 42.",
+          "supported": true,
+          "quote": "part_no: LF-6949 | description: High pressure pipe (heavy duty) | equipment: Fuel Injection System | maker: Lindqvist Fuel Systems | supplier_id: S01 | unit_price_usd: 110.28 | moq: 1 | lead_time_days: 42 | stock_port: Singapore | snapshot_date: 2026-11-01",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        }
+      ]
+    }
+  ]
+}

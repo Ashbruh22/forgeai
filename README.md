@@ -113,7 +113,7 @@ The report is generated from the run's files only (`forgeai report --run <run>` 
 
 ## Honest summary of results so far
 
-The demo runs under `runs/p7_3_checkpoint/` (and the fresh builds under `runs/final/`) have their own reports. Across the three P7.3 demo runs 1 patch was accepted in 7 optimizer cycles; the optimizer is a careful gate, not a guarantee of improvement. Known limits, each documented in `docs/DECISIONS.md` section M: the 8B agent model ignores a "state the snapshot date" rule even when the date is in the retrieved text; the frozen 8B judge sometimes calls a correct answer unsupported (for example for an added unit word); borderline cases flip with small retrieval changes; the eval sets are small, so intervals are wide.
+The two demo runs are the fresh, uncached builds in `runs/final/hr_shore/` (Demo A) and `runs/final/spares_procurement/` (Demo B); each has its own `05_final/report.md`, `scorecard.md` and `agent.yaml`, and its `build.log` is the record of an unattended run. The earlier phase runs, including the ablation analysis, are in `runs/p7_3_checkpoint/`. The blind rehearsal (`data/rehearsal/`) is **not run (time)**: its brief and public-domain documents are prepared, no build was made. Across the three P7.3 demo runs 1 patch was accepted in 7 optimizer cycles; the optimizer is a careful gate, not a guarantee of improvement. Known limits, each documented in `docs/DECISIONS.md` section M: the 8B agent model ignores a "state the snapshot date" rule even when the date is in the retrieved text; the frozen 8B judge sometimes calls a correct answer unsupported (for example for an added unit word); borderline cases flip with small retrieval changes; the eval sets are small, so intervals are wide.
 
 ## Tests
 

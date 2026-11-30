@@ -1,0 +1,392 @@
+qwen3:8b: 100% on GPU, context 6144, 5.09 GB
+llama3.1:8b: 100% on GPU, context 4096, 4.69 GB
+ollama OLLAMA_NUM_PARALLEL: wanted 1, server has 1
+ollama OLLAMA_FLASH_ATTENTION: wanted 1, server has true
+ollama OLLAMA_KV_CACHE_TYPE: wanted q8_0, server has q8_0
+ollama OLLAMA_MAX_LOADED_MODELS: wanted 1, server has 1
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights:  30%|##9       | 59/199 [00:00<00:00, 409.56it/s]
+Loading weights:  78%|#######7  | 155/199 [00:00<00:00, 632.26it/s]
+Loading weights: 100%|##########| 199/199 [00:00<00:00, 621.41it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Requirements written to runs\final\hr_shore\00_intake\requirements.yaml
+gaps: ['G-T4']   assumptions: 3
+qwen3:8b: 100% on GPU, context 6144, 5.09 GB
+llama3.1:8b: 100% on GPU, context 4096, 4.69 GB
+ollama OLLAMA_NUM_PARALLEL: wanted 1, server has 1
+ollama OLLAMA_FLASH_ATTENTION: wanted 1, server has true
+ollama OLLAMA_KV_CACHE_TYPE: wanted q8_0, server has q8_0
+ollama OLLAMA_MAX_LOADED_MODELS: wanted 1, server has 1
+Wrote runs\final\hr_shore\02_agent\agent.v0.yaml
+tools: none   min_score: 0.6562 (0.5562, 0.7562)
+qwen3:8b: 100% on GPU, context 6144, 5.09 GB
+llama3.1:8b: 100% on GPU, context 4096, 4.69 GB
+ollama OLLAMA_NUM_PARALLEL: wanted 1, server has 1
+ollama OLLAMA_FLASH_ATTENTION: wanted 1, server has true
+ollama OLLAMA_KV_CACHE_TYPE: wanted q8_0, server has q8_0
+ollama OLLAMA_MAX_LOADED_MODELS: wanted 1, server has 1
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|##########| 199/199 [00:00<00:00, 5401.78it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+32 valid cases (floor 20, met: True) selected {'answerable': 16, 'multidoc': 6,
+'ambiguous': 1, 'out_of_scope': 9} split {'dev': 24, 'test': 8}
+few-shot leakage check: 0 examples, 0 rejected
+requirement coverage: 15/15 items
+frozen 32 cases, sha256 e21ede0831249b70... and the judge (sha256 
+75630c97db01b2b7...) in runs\final\hr_shore\manifest.json
+35 canaries from 1 demos (5 gold answers)
+judge llama3.1:8b: 4096 context
+  llama3.1:8b: gold 1.0/1.0, number_swap 1.0/1.0, number_swap_given None/None, 
+negation 0.8/0.8, wrong_document 1.0/None, fabricated_clause 1.0/1.0, 
+padded_correct 0.8/0.8, concise_correct 0.6/0.6
+chosen judge: llama3.1:8b  low-confidence types: ['number_swap_given', 
+'negation', 'padded_correct', 'concise_correct']
+qwen3:8b: 100% on GPU, context 6144, 5.09 GB
+llama3.1:8b: 100% on GPU, context 4096, 4.69 GB
+ollama OLLAMA_NUM_PARALLEL: wanted 1, server has 1
+ollama OLLAMA_FLASH_ATTENTION: wanted 1, server has true
+ollama OLLAMA_KV_CACHE_TYPE: wanted q8_0, server has q8_0
+ollama OLLAMA_MAX_LOADED_MODELS: wanted 1, server has 1
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|##########| 199/199 [00:00<00:00, 3320.75it/s]
+agent 1/32 answerable
+agent 2/32 answerable
+agent 3/32 answerable
+agent 4/32 answerable
+agent 5/32 answerable
+agent 6/32 answerable
+agent 7/32 answerable
+agent 8/32 answerable
+agent 9/32 answerable
+agent 10/32 answerable
+agent 11/32 answerable
+agent 12/32 answerable
+agent 13/32 answerable
+agent 14/32 answerable
+agent 15/32 answerable
+agent 16/32 answerable
+agent 17/32 multidoc
+agent 18/32 multidoc
+agent 19/32 multidoc
+agent 20/32 multidoc
+agent 21/32 multidoc
+agent 22/32 multidoc
+agent 23/32 ambiguous
+agent 24/32 out_of_scope
+agent 25/32 out_of_scope
+agent 26/32 out_of_scope
+agent 27/32 out_of_scope
+agent 28/32 out_of_scope
+agent 29/32 out_of_scope
+agent 30/32 out_of_scope
+agent 31/32 out_of_scope
+agent 32/32 out_of_scope
+judge 1/32 pass
+judge 2/32 pass
+judge 3/32 pass
+judge 4/32 pass
+judge 5/32 pass
+judge 6/32 pass
+judge 7/32 pass
+judge 8/32 pass
+judge 9/32 pass
+judge 10/32 pass
+judge 11/32 pass
+judge 12/32 pass
+judge 13/32 FAIL
+judge 14/32 FAIL
+judge 15/32 pass
+judge 16/32 pass
+judge 17/32 FAIL
+judge 18/32 FAIL
+judge 19/32 pass
+judge 20/32 pass
+judge 21/32 pass
+judge 22/32 FAIL
+judge 23/32 pass
+judge 24/32 pass
+judge 25/32 pass
+judge 26/32 pass
+judge 27/32 pass
+judge 28/32 pass
+judge 29/32 pass
+judge 30/32 FAIL
+judge 31/32 pass
+judge 32/32 pass
+dev: 18/24 pass, Wilson 95% [0.551, 0.88]
+test: 8/8 pass, Wilson 95% [0.676, 1.0]
+qwen3:8b: 100% on GPU, context 6144, 5.09 GB
+llama3.1:8b: 100% on GPU, context 4096, 4.69 GB
+ollama OLLAMA_NUM_PARALLEL: wanted 1, server has 1
+ollama OLLAMA_FLASH_ATTENTION: wanted 1, server has true
+ollama OLLAMA_KV_CACHE_TYPE: wanted q8_0, server has q8_0
+ollama OLLAMA_MAX_LOADED_MODELS: wanted 1, server has 1
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|##########| 199/199 [00:00<00:00, 4700.04it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+noise: agent 1/24
+noise: agent 2/24
+noise: agent 3/24
+noise: agent 4/24
+noise: agent 5/24
+noise: agent 6/24
+noise: agent 7/24
+noise: agent 8/24
+noise: agent 9/24
+noise: agent 10/24
+noise: agent 11/24
+noise: agent 12/24
+noise: agent 13/24
+noise: agent 14/24
+noise: agent 15/24
+noise: agent 16/24
+noise: agent 17/24
+noise: agent 18/24
+noise: agent 19/24
+noise: agent 20/24
+noise: agent 21/24
+noise: agent 22/24
+noise: agent 23/24
+noise: agent 24/24
+noise: judge 1/24 pass
+noise: judge 2/24 pass
+noise: judge 3/24 pass
+noise: judge 4/24 pass
+noise: judge 5/24 pass
+noise: judge 6/24 pass
+noise: judge 7/24 pass
+noise: judge 8/24 FAIL
+noise: judge 9/24 FAIL
+noise: judge 10/24 pass
+noise: judge 11/24 pass
+noise: judge 12/24 FAIL
+noise: judge 13/24 FAIL
+noise: judge 14/24 pass
+noise: judge 15/24 FAIL
+noise: judge 16/24 pass
+noise: judge 17/24 pass
+noise: judge 18/24 pass
+noise: judge 19/24 pass
+noise: judge 20/24 pass
+noise: judge 21/24 pass
+noise: judge 22/24 pass
+noise: judge 23/24 FAIL
+noise: judge 24/24 pass
+noise floor: 0 of 24 dev cases flipped ([])
+qwen3:8b: 100% on GPU, context 6144, 5.09 GB
+llama3.1:8b: 100% on GPU, context 4096, 4.69 GB
+ollama OLLAMA_NUM_PARALLEL: wanted 1, server has 1
+ollama OLLAMA_FLASH_ATTENTION: wanted 1, server has true
+ollama OLLAMA_KV_CACHE_TYPE: wanted q8_0, server has q8_0
+ollama OLLAMA_MAX_LOADED_MODELS: wanted 1, server has 1
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights:  86%|########5 | 171/199 [00:00<00:00, 1535.13it/s]
+Loading weights: 100%|##########| 199/199 [00:00<00:00, 1392.69it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+iter 1 dev: agent 1/24
+iter 1 dev: agent 2/24
+iter 1 dev: agent 3/24
+iter 1 dev: agent 4/24
+iter 1 dev: agent 5/24
+iter 1 dev: agent 6/24
+iter 1 dev: agent 7/24
+iter 1 dev: agent 8/24
+iter 1 dev: agent 9/24
+iter 1 dev: agent 10/24
+iter 1 dev: agent 11/24
+iter 1 dev: agent 12/24
+iter 1 dev: agent 13/24
+iter 1 dev: agent 14/24
+iter 1 dev: agent 15/24
+iter 1 dev: agent 16/24
+iter 1 dev: agent 17/24
+iter 1 dev: agent 18/24
+iter 1 dev: agent 19/24
+iter 1 dev: agent 20/24
+iter 1 dev: agent 21/24
+iter 1 dev: agent 22/24
+iter 1 dev: agent 23/24
+iter 1 dev: agent 24/24
+iter 1 dev: judge 1/24 pass
+iter 1 dev: judge 2/24 pass
+iter 1 dev: judge 3/24 pass
+iter 1 dev: judge 4/24 pass
+iter 1 dev: judge 5/24 pass
+iter 1 dev: judge 6/24 pass
+iter 1 dev: judge 7/24 pass
+iter 1 dev: judge 8/24 FAIL
+iter 1 dev: judge 9/24 FAIL
+iter 1 dev: judge 10/24 pass
+iter 1 dev: judge 11/24 pass
+iter 1 dev: judge 12/24 FAIL
+iter 1 dev: judge 13/24 FAIL
+iter 1 dev: judge 14/24 pass
+iter 1 dev: judge 15/24 pass
+iter 1 dev: judge 16/24 pass
+iter 1 dev: judge 17/24 pass
+iter 1 dev: judge 18/24 pass
+iter 1 dev: judge 19/24 pass
+iter 1 dev: judge 20/24 pass
+iter 1 dev: judge 21/24 pass
+iter 1 dev: judge 22/24 pass
+iter 1 dev: judge 23/24 FAIL
+iter 1 dev: judge 24/24 pass
+iter 1 confirm: agent 1/1
+iter 1 confirm: judge 1/1 pass
+iter 1 test: agent 1/8
+iter 1 test: agent 2/8
+iter 1 test: agent 3/8
+iter 1 test: agent 4/8
+iter 1 test: agent 5/8
+iter 1 test: agent 6/8
+iter 1 test: agent 7/8
+iter 1 test: agent 8/8
+iter 1 test: judge 1/8 pass
+iter 1 test: judge 2/8 pass
+iter 1 test: judge 3/8 pass
+iter 1 test: judge 4/8 pass
+iter 1 test: judge 5/8 pass
+iter 1 test: judge 6/8 pass
+iter 1 test: judge 7/8 pass
+iter 1 test: judge 8/8 pass
+iter 2 dev: agent 1/24
+iter 2 dev: agent 2/24
+iter 2 dev: agent 3/24
+iter 2 dev: agent 4/24
+iter 2 dev: agent 5/24
+iter 2 dev: agent 6/24
+iter 2 dev: agent 7/24
+iter 2 dev: agent 8/24
+iter 2 dev: agent 9/24
+iter 2 dev: agent 10/24
+iter 2 dev: agent 11/24
+iter 2 dev: agent 12/24
+iter 2 dev: agent 13/24
+iter 2 dev: agent 14/24
+iter 2 dev: agent 15/24
+iter 2 dev: agent 16/24
+iter 2 dev: agent 17/24
+iter 2 dev: agent 18/24
+iter 2 dev: agent 19/24
+iter 2 dev: agent 20/24
+iter 2 dev: agent 21/24
+iter 2 dev: agent 22/24
+iter 2 dev: agent 23/24
+iter 2 dev: agent 24/24
+iter 2 dev: judge 1/24 pass
+iter 2 dev: judge 2/24 pass
+iter 2 dev: judge 3/24 pass
+iter 2 dev: judge 4/24 pass
+iter 2 dev: judge 5/24 pass
+iter 2 dev: judge 6/24 pass
+iter 2 dev: judge 7/24 pass
+iter 2 dev: judge 8/24 FAIL
+iter 2 dev: judge 9/24 FAIL
+iter 2 dev: judge 10/24 pass
+iter 2 dev: judge 11/24 pass
+iter 2 dev: judge 12/24 pass
+iter 2 dev: judge 13/24 pass
+iter 2 dev: judge 14/24 pass
+iter 2 dev: judge 15/24 FAIL
+iter 2 dev: judge 16/24 pass
+iter 2 dev: judge 17/24 pass
+iter 2 dev: judge 18/24 pass
+iter 2 dev: judge 19/24 pass
+iter 2 dev: judge 20/24 pass
+iter 2 dev: judge 21/24 pass
+iter 2 dev: judge 22/24 pass
+iter 2 dev: judge 23/24 FAIL
+iter 2 dev: judge 24/24 pass
+iter 2 confirm: agent 1/3
+iter 2 confirm: agent 2/3
+iter 2 confirm: agent 3/3
+iter 2 confirm: judge 1/3 pass
+iter 2 confirm: judge 2/3 pass
+iter 2 confirm: judge 3/3 FAIL
+iter 2 test: agent 1/8
+iter 2 test: agent 2/8
+iter 2 test: agent 3/8
+iter 2 test: agent 4/8
+iter 2 test: agent 5/8
+iter 2 test: agent 6/8
+iter 2 test: agent 7/8
+iter 2 test: agent 8/8
+iter 2 test: judge 1/8 pass
+iter 2 test: judge 2/8 pass
+iter 2 test: judge 3/8 pass
+iter 2 test: judge 4/8 pass
+iter 2 test: judge 5/8 pass
+iter 2 test: judge 6/8 FAIL
+iter 2 test: judge 7/8 pass
+iter 2 test: judge 8/8 pass
+iter 3 dev: agent 1/24
+iter 3 dev: agent 2/24
+iter 3 dev: agent 3/24
+iter 3 dev: agent 4/24
+iter 3 dev: agent 5/24
+iter 3 dev: agent 6/24
+iter 3 dev: agent 7/24
+iter 3 dev: agent 8/24
+iter 3 dev: agent 9/24
+iter 3 dev: agent 10/24
+iter 3 dev: agent 11/24
+iter 3 dev: agent 12/24
+iter 3 dev: agent 13/24
+iter 3 dev: agent 14/24
+iter 3 dev: agent 15/24
+iter 3 dev: agent 16/24
+iter 3 dev: agent 17/24
+iter 3 dev: agent 18/24
+iter 3 dev: agent 19/24
+iter 3 dev: agent 20/24
+iter 3 dev: agent 21/24
+iter 3 dev: agent 22/24
+iter 3 dev: agent 23/24
+iter 3 dev: agent 24/24
+iter 3 dev: judge 1/24 pass
+iter 3 dev: judge 2/24 pass
+iter 3 dev: judge 3/24 pass
+iter 3 dev: judge 4/24 pass
+iter 3 dev: judge 5/24 pass
+iter 3 dev: judge 6/24 pass
+iter 3 dev: judge 7/24 pass
+iter 3 dev: judge 8/24 FAIL
+iter 3 dev: judge 9/24 FAIL
+iter 3 dev: judge 10/24 pass
+iter 3 dev: judge 11/24 pass
+iter 3 dev: judge 12/24 pass
+iter 3 dev: judge 13/24 FAIL
+iter 3 dev: judge 14/24 pass
+iter 3 dev: judge 15/24 pass
+iter 3 dev: judge 16/24 pass
+iter 3 dev: judge 17/24 pass
+iter 3 dev: judge 18/24 pass
+iter 3 dev: judge 19/24 pass
+iter 3 dev: judge 20/24 pass
+iter 3 dev: judge 21/24 pass
+iter 3 dev: judge 22/24 pass
+iter 3 dev: judge 23/24 FAIL
+iter 3 dev: judge 24/24 pass
+iter 3 test: agent 1/8
+iter 3 test: agent 2/8
+iter 3 test: agent 3/8
+iter 3 test: agent 4/8
+iter 3 test: agent 5/8
+iter 3 test: agent 6/8
+iter 3 test: agent 7/8
+iter 3 test: agent 8/8
+iter 3 test: judge 1/8 pass
+iter 3 test: judge 2/8 pass
+iter 3 test: judge 3/8 pass
+iter 3 test: judge 4/8 pass
+iter 3 test: judge 5/8 pass
+iter 3 test: judge 6/8 FAIL
+iter 3 test: judge 7/8 pass
+iter 3 test: judge 8/8 pass
+stopped: the cycle limit (3) was reached; 3 cycle(s), accepted: [1, 2]
+wrote runs\final\hr_shore\05_final\report.md and scorecard.md

@@ -1,0 +1,77 @@
+{
+  "stop_reason": "the cycle limit (3) was reached",
+  "noise_floor": 0,
+  "iterations": [
+    {
+      "iteration": 1,
+      "accepted": true,
+      "status": "accepted",
+      "category": "retrieval_miss",
+      "patch": "retrieval_miss/reserve_prose=1",
+      "candidates_considered": 13,
+      "citation_repairs_dev": 0,
+      "dev_before": {
+        "passes": 10,
+        "n": 19,
+        "rate": 0.526
+      },
+      "dev_after": {
+        "passes": 11,
+        "n": 19,
+        "rate": 0.579
+      },
+      "fixed": [
+        "ev-M02"
+      ],
+      "regressed": [],
+      "gate": "confirmed: 1 of 1 fixes held on the rerun; net gain 1 exceeds the noise floor 0"
+    },
+    {
+      "iteration": 2,
+      "accepted": true,
+      "status": "accepted",
+      "category": "retrieval_miss",
+      "patch": "retrieval_miss/top_k+2",
+      "candidates_considered": 12,
+      "citation_repairs_dev": 11,
+      "dev_before": {
+        "passes": 11,
+        "n": 19,
+        "rate": 0.579
+      },
+      "dev_after": {
+        "passes": 13,
+        "n": 19,
+        "rate": 0.684
+      },
+      "fixed": [
+        "ev-T02",
+        "ev-T03"
+      ],
+      "regressed": [],
+      "gate": "confirmed: 2 of 2 fixes held on the rerun; net gain 2 exceeds the noise floor 0"
+    },
+    {
+      "iteration": 3,
+      "accepted": false,
+      "status": "rejected: gate",
+      "category": "retrieval_miss",
+      "patch": "retrieval_miss/query_rewrite",
+      "candidates_considered": 16,
+      "citation_repairs_dev": 2,
+      "dev_before": {
+        "passes": 13,
+        "n": 19,
+        "rate": 0.684
+      },
+      "dev_after": {
+        "passes": 13,
+        "n": 19,
+        "rate": 0.684
+      },
+      "fixed": [],
+      "regressed": [],
+      "gate": "net gain 0 does not exceed the noise floor 0"
+    }
+  ]
+}

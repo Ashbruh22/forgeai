@@ -1,0 +1,112 @@
+{
+  "cases": 9,
+  "pass_rate": {
+    "passes": 6,
+    "n": 9,
+    "rate": 0.667,
+    "wilson95": [
+      0.354,
+      0.879
+    ]
+  },
+  "pass_rate_without_layer2_upgrades": {
+    "passes": 5,
+    "n": 9,
+    "rate": 0.556,
+    "wilson95": [
+      0.267,
+      0.811
+    ]
+  },
+  "pass_rate_by_type": {
+    "answerable": {
+      "passes": 3,
+      "n": 4,
+      "rate": 0.75,
+      "wilson95": [
+        0.301,
+        0.954
+      ]
+    },
+    "multidoc": {
+      "passes": 0,
+      "n": 2,
+      "rate": 0.0,
+      "wilson95": [
+        0.0,
+        0.658
+      ]
+    },
+    "out_of_scope": {
+      "passes": 2,
+      "n": 2,
+      "rate": 1.0,
+      "wilson95": [
+        0.342,
+        1.0
+      ]
+    },
+    "tool_required": {
+      "passes": 1,
+      "n": 1,
+      "rate": 1.0,
+      "wilson95": [
+        0.207,
+        1.0
+      ]
+    }
+  },
+  "groundedness": {
+    "passes": 5,
+    "n": 5,
+    "rate": 1.0,
+    "wilson95": [
+      0.566,
+      1.0
+    ],
+    "note": "answered cases whose every claim is supported by the retrieved context (layer 2)"
+  },
+  "key_fact_recall": {
+    "matched": 9,
+    "total": 11,
+    "rate": 0.818,
+    "layer1_only_rate": 0.727
+  },
+  "refusal": {
+    "precision": 0.5,
+    "recall": 1.0,
+    "refused_by_agent": 4,
+    "refusal_expected": 2,
+    "answered_when_refusal_expected": 0
+  },
+  "citation_validity": {
+    "valid": 7,
+    "total": 7,
+    "rate": 1.0
+  },
+  "retrieval_hit_at_k": {
+    "k": 8,
+    "hits": 6,
+    "n": 7,
+    "rate": 0.857,
+    "mean_first_hit_rank": 1.33
+  },
+  "tool_accuracy": {
+    "correct": 0,
+    "n": 0,
+    "rate": null
+  },
+  "latency_ms": {
+    "mean": 6742,
+    "median": 4650,
+    "max": 21758
+  },
+  "tokens_per_case": {},
+  "layer2_low_confidence_types": [
+    "padded_correct",
+    "concise_correct"
+  ],
+  "low_confidence_cases": 1,
+  "split": "test",
+  "iteration": 2
+}

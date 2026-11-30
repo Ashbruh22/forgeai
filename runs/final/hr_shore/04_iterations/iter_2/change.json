@@ -1,0 +1,214 @@
+{
+  "iteration": 2,
+  "category": "prompt_defect",
+  "category_counts": {
+    "prompt_defect": 4
+  },
+  "target_cases": [
+    "ev-A14",
+    "ev-M01",
+    "ev-M02",
+    "ev-O07"
+  ],
+  "failures": {
+    "ev-A13": {
+      "category": "hallucination",
+      "section": "grounding_rules",
+      "low_confidence": true,
+      "tags": [],
+      "reason": "the evidence '3.2 Employees must provide detailed information about the source, value, and nature of any gift exce' does not negate this"
+    },
+    "ev-A14": {
+      "category": "prompt_defect",
+      "section": "citation_rules",
+      "low_confidence": false,
+      "tags": [
+        "citation_source"
+      ],
+      "reason": "wrong or invalid citation: the expected source was not cited"
+    },
+    "ev-M01": {
+      "category": "prompt_defect",
+      "section": "citation_rules",
+      "low_confidence": false,
+      "tags": [
+        "citation_source"
+      ],
+      "reason": "wrong or invalid citation: the expected source was not cited"
+    },
+    "ev-M02": {
+      "category": "prompt_defect",
+      "section": "citation_rules",
+      "low_confidence": false,
+      "tags": [
+        "citation_source"
+      ],
+      "reason": "wrong or invalid citation: the expected source was not cited"
+    },
+    "ev-O07": {
+      "category": "prompt_defect",
+      "section": "scope",
+      "low_confidence": false,
+      "tags": [
+        "expected_refused"
+      ],
+      "reason": "answered (or asked to clarify) where the question is out of scope and should be refused"
+    }
+  },
+  "patch_id": "prompt_defect/scope",
+  "family": "section:scope",
+  "patch": [
+    {
+      "op": "replace",
+      "path": "/prompt_sections/scope",
+      "value": "In scope (answer these):\n- Leave policy\n- Travel claims\n- Conduct rules\n- Salary slip questions\n\nTopics you must be able to answer:\n- Annual leave entitlements\n- Travel expense reimbursement procedures\n- Code of conduct rules\n\nOut of scope (always refuse these):\n- personal financial advice\n- legal advice\n- ethical dilemmas\n\nAnswer only questions about: Leave policy; Travel claims; Conduct rules; Salary slip questions. A question about any of these is out of scope: personal financial advice; legal advice; ethical dilemmas; personal data requests; sensitive information. Refuse it with status refused even when a retrieved passage mentions it, and never answer it partly. When you do answer, give the specific value asked for together with the context the data carries for it that a reader needs."
+    }
+  ],
+  "rationale": "1 failing case(s) point at the scope section",
+  "noise_floor": 0,
+  "candidates_considered": 6,
+  "candidates": [
+    {
+      "patch": "prompt_defect/citation_format",
+      "category": "prompt_defect",
+      "family": "section:citation_rules",
+      "rationale": "3 failing case(s) point at the citation_rules section: citations name the wrong chunk or source",
+      "targets_high_confidence": [
+        "ev-A14",
+        "ev-M01",
+        "ev-M02"
+      ],
+      "targets_low_confidence": [],
+      "demoted": false,
+      "status": "skipped: same family as the previous cycle's patch (never the same family twice in a row)"
+    },
+    {
+      "patch": "prompt_defect/citation_rules",
+      "category": "prompt_defect",
+      "family": "section:citation_rules",
+      "rationale": "3 failing case(s) point at the citation_rules section",
+      "targets_high_confidence": [
+        "ev-A14",
+        "ev-M01",
+        "ev-M02"
+      ],
+      "targets_low_confidence": [],
+      "demoted": false,
+      "status": "skipped: same family as the previous cycle's patch (never the same family twice in a row)"
+    },
+    {
+      "patch": "prompt_defect/scope",
+      "category": "prompt_defect",
+      "family": "section:scope",
+      "rationale": "1 failing case(s) point at the scope section",
+      "targets_high_confidence": [
+        "ev-O07"
+      ],
+      "targets_low_confidence": [],
+      "demoted": false,
+      "draft_source": "template patches/scope v1",
+      "status": "chosen"
+    },
+    {
+      "patch": "hallucination/grounding_rules",
+      "category": "hallucination",
+      "family": "section:grounding_rules",
+      "rationale": "strengthen the grounding rules: quote before you claim",
+      "targets_high_confidence": [],
+      "targets_low_confidence": [
+        "ev-A13"
+      ],
+      "demoted": false,
+      "status": "not reached: a better-ranked candidate was chosen"
+    },
+    {
+      "patch": "hallucination/min_score+0.05",
+      "category": "hallucination",
+      "family": "min_score",
+      "rationale": "raise the evidence threshold so weakly related chunks are not treated as evidence",
+      "targets_high_confidence": [],
+      "targets_low_confidence": [
+        "ev-A13"
+      ],
+      "demoted": false,
+      "status": "not reached: a better-ranked candidate was chosen"
+    },
+    {
+      "patch": "hallucination/temperature=0",
+      "category": "hallucination",
+      "family": "temperature",
+      "rationale": "sample deterministically",
+      "targets_high_confidence": [],
+      "targets_low_confidence": [
+        "ev-A13"
+      ],
+      "demoted": false,
+      "status": "not reached: a better-ranked candidate was chosen"
+    }
+  ],
+  "score_before": {
+    "dev": {
+      "passes": 19,
+      "n": 24,
+      "rate": 0.792
+    }
+  },
+  "score_after": {
+    "dev": {
+      "passes": 20,
+      "n": 24,
+      "rate": 0.833
+    }
+  },
+  "fixed": [
+    "ev-M01",
+    "ev-M02"
+  ],
+  "regressed": [
+    "ev-M06"
+  ],
+  "still_failing": [
+    "ev-A13",
+    "ev-A14",
+    "ev-O07"
+  ],
+  "net_gain": 1,
+  "accepted": true,
+  "gate_reason": "confirmed: 2 of 2 fixes held on the rerun; net gain 1 exceeds the noise floor 0",
+  "confirmation": {
+    "rerun_cases": [
+      "ev-M01",
+      "ev-M02",
+      "ev-M06"
+    ],
+    "fixes_first_run": [
+      "ev-M01",
+      "ev-M02"
+    ],
+    "fixes_held": [
+      "ev-M01",
+      "ev-M02"
+    ],
+    "fixes_dropped": [],
+    "regressed_still_failing": [
+      "ev-M06"
+    ],
+    "regressed_passed_on_rerun": [],
+    "first_run_gate": "net gain 1 exceeds the noise floor 0 with 1 regression(s)"
+  },
+  "status": "accepted",
+  "rejected_drafts": 0,
+  "dev_scorecard": {
+    "pass_rate": {
+      "passes": 20,
+      "n": 24,
+      "rate": 0.833,
+      "wilson95": [
+        0.641,
+        0.933
+      ]
+    },
+    "groundedness": 0.882
+  },
+  "citation_repairs_dev": 0
+}

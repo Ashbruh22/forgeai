@@ -1,0 +1,1 @@
+{"case_id": "ev-A03", "kind": "fact_upgraded", "layer1": "key fact not matched", "layer2": "stated in the answer", "fact": "moq: 10", "judge_says_expressed": true, "quote": "10 units.", "reason": "The answer states the exact same number as the required fact.", "upgraded": true}

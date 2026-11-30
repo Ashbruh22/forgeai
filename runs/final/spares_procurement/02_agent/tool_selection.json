@@ -1,0 +1,32 @@
+{
+  "attached": [
+    {
+      "tool": "csv_lookup",
+      "attached": true,
+      "reason": "needed and verified",
+      "requirement_id": "T1",
+      "justification": "Current stock availability at ports requires looking up the CSV file to find what is in stock at each port.",
+      "necessity_quote": "Current stock availability at ports"
+    },
+    {
+      "tool": "calculator",
+      "attached": true,
+      "reason": "needed and verified",
+      "requirement_id": "T3",
+      "justification": "Order cost with discounts requires arithmetic calculations to compute the final price after applying discounts.",
+      "necessity_quote": "Order cost with discounts"
+    },
+    {
+      "tool": "current_date",
+      "attached": true,
+      "reason": "needed and verified",
+      "requirement_id": "T4",
+      "justification": "Estimated arrival times for parts require knowing today's date to calculate arrival dates based on transit times.",
+      "necessity_quote": "Estimated arrival times for parts"
+    }
+  ],
+  "rejected": [],
+  "unattached_tools": [
+    "weather"
+  ]
+}

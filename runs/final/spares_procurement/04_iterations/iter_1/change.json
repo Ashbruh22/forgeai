@@ -1,0 +1,347 @@
+{
+  "iteration": 1,
+  "category": "retrieval_miss",
+  "category_counts": {
+    "prompt_defect": 2,
+    "retrieval_miss": 5,
+    "wrong_refusal": 1
+  },
+  "target_cases": [
+    "ev-M01",
+    "ev-M02",
+    "ev-M03",
+    "ev-T02",
+    "ev-T03"
+  ],
+  "failures": {
+    "ev-A01": {
+      "category": "prompt_defect",
+      "section": "scope",
+      "low_confidence": false,
+      "tags": [
+        "snapshot_date"
+      ],
+      "reason": "the answer lacks required facts (kinds: snapshot_date) that were supported by the evidence"
+    },
+    "ev-M01": {
+      "category": "retrieval_miss",
+      "section": "",
+      "low_confidence": false,
+      "tags": [],
+      "reason": "refused and no gold chunk was retrieved"
+    },
+    "ev-M02": {
+      "category": "retrieval_miss",
+      "section": "",
+      "low_confidence": false,
+      "tags": [],
+      "reason": "refused and no gold chunk was retrieved"
+    },
+    "ev-M03": {
+      "category": "retrieval_miss",
+      "section": "",
+      "low_confidence": false,
+      "tags": [],
+      "reason": "no gold chunk (or not every expected document) was among the retrieved chunks"
+    },
+    "ev-X01": {
+      "category": "wrong_refusal",
+      "section": "refusal_policy",
+      "low_confidence": false,
+      "tags": [
+        "ambiguous"
+      ],
+      "reason": "refused an ambiguous question whose passages were retrieved"
+    },
+    "ev-O01": {
+      "category": "prompt_defect",
+      "section": "scope",
+      "low_confidence": false,
+      "tags": [
+        "expected_refused"
+      ],
+      "reason": "answered (or asked to clarify) where the question is out of scope and should be refused"
+    },
+    "ev-T01": {
+      "category": "prompt_defect",
+      "section": "tool_policy",
+      "low_confidence": true,
+      "tags": [],
+      "reason": "expected tool 'calculator' was not called; final value '31218.31' not in the answer within tolerance"
+    },
+    "ev-T02": {
+      "category": "retrieval_miss",
+      "section": "",
+      "low_confidence": false,
+      "tags": [],
+      "reason": "no gold chunk (or not every expected document) was among the retrieved chunks"
+    },
+    "ev-T03": {
+      "category": "retrieval_miss",
+      "section": "",
+      "low_confidence": false,
+      "tags": [],
+      "reason": "no gold chunk (or not every expected document) was among the retrieved chunks"
+    }
+  },
+  "patch_id": "retrieval_miss/reserve_prose=1",
+  "family": "reserve_prose",
+  "patch": [
+    {
+      "op": "replace",
+      "path": "/retrieval/reserve_prose",
+      "value": 1
+    }
+  ],
+  "rationale": "the failing cases' documents are prose but the retrieved set held table rows only: keep a slot for prose (source diversity)",
+  "noise_floor": 0,
+  "candidates_considered": 13,
+  "candidates": [
+    {
+      "patch": "retrieval_miss/reserve_prose=1",
+      "category": "retrieval_miss",
+      "family": "reserve_prose",
+      "rationale": "the failing cases' documents are prose but the retrieved set held table rows only: keep a slot for prose (source diversity)",
+      "targets_high_confidence": [
+        "ev-M01",
+        "ev-M02",
+        "ev-M03",
+        "ev-T02",
+        "ev-T03"
+      ],
+      "targets_low_confidence": [],
+      "demoted": false,
+      "status": "chosen"
+    },
+    {
+      "patch": "retrieval_miss/top_k+2",
+      "category": "retrieval_miss",
+      "family": "top_k",
+      "rationale": "the gold chunk was not among the top-k chunks: widen the window by two; the questions carry exact codes, so shift the hybrid weight toward BM25",
+      "targets_high_confidence": [
+        "ev-M01",
+        "ev-M02",
+        "ev-M03",
+        "ev-T02",
+        "ev-T03"
+      ],
+      "targets_low_confidence": [],
+      "demoted": false,
+      "status": "not reached: a better-ranked candidate was chosen"
+    },
+    {
+      "patch": "retrieval_miss/query_rewrite",
+      "category": "retrieval_miss",
+      "family": "query_rewrite",
+      "rationale": "rewrite the question into a standalone search query before retrieving",
+      "targets_high_confidence": [
+        "ev-M01",
+        "ev-M02",
+        "ev-M03",
+        "ev-T02",
+        "ev-T03"
+      ],
+      "targets_low_confidence": [],
+      "demoted": false,
+      "status": "not reached: a better-ranked candidate was chosen"
+    },
+    {
+      "patch": "retrieval_miss/chunk_size+30%",
+      "category": "retrieval_miss",
+      "family": "chunk_size",
+      "rationale": "change the chunk size +30% so a passage is not split from its context (or a chunk dilutes it)",
+      "targets_high_confidence": [
+        "ev-M01",
+        "ev-M02",
+        "ev-M03",
+        "ev-T02",
+        "ev-T03"
+      ],
+      "targets_low_confidence": [],
+      "demoted": false,
+      "status": "not reached: a better-ranked candidate was chosen"
+    },
+    {
+      "patch": "retrieval_miss/chunk_size-30%",
+      "category": "retrieval_miss",
+      "family": "chunk_size",
+      "rationale": "change the chunk size -30% so a passage is not split from its context (or a chunk dilutes it)",
+      "targets_high_confidence": [
+        "ev-M01",
+        "ev-M02",
+        "ev-M03",
+        "ev-T02",
+        "ev-T03"
+      ],
+      "targets_low_confidence": [],
+      "demoted": false,
+      "status": "not reached: a better-ranked candidate was chosen"
+    },
+    {
+      "patch": "retrieval_miss/min_score-0.05",
+      "category": "retrieval_miss",
+      "family": "min_score",
+      "rationale": "lower the evidence threshold so a borderline chunk is not cut",
+      "targets_high_confidence": [
+        "ev-M01",
+        "ev-M02",
+        "ev-M03",
+        "ev-T02",
+        "ev-T03"
+      ],
+      "targets_low_confidence": [],
+      "demoted": false,
+      "status": "not reached: a better-ranked candidate was chosen"
+    },
+    {
+      "patch": "retrieval_miss/overlap+20",
+      "category": "retrieval_miss",
+      "family": "overlap",
+      "rationale": "more overlap between neighbouring chunks",
+      "targets_high_confidence": [
+        "ev-M01",
+        "ev-M02",
+        "ev-M03",
+        "ev-T02",
+        "ev-T03"
+      ],
+      "targets_low_confidence": [],
+      "demoted": false,
+      "status": "not reached: a better-ranked candidate was chosen"
+    },
+    {
+      "patch": "prompt_defect/scope",
+      "category": "prompt_defect",
+      "family": "section:scope",
+      "rationale": "2 failing case(s) point at the scope section",
+      "targets_high_confidence": [
+        "ev-A01",
+        "ev-O01"
+      ],
+      "targets_low_confidence": [],
+      "demoted": false,
+      "status": "not reached: a better-ranked candidate was chosen"
+    },
+    {
+      "patch": "prompt_defect/snapshot_dates",
+      "category": "prompt_defect",
+      "family": "section:scope",
+      "rationale": "2 failing case(s) point at the scope section: a snapshot answer lacks its 'as of' date",
+      "targets_high_confidence": [
+        "ev-A01"
+      ],
+      "targets_low_confidence": [],
+      "demoted": false,
+      "status": "not reached: a better-ranked candidate was chosen"
+    },
+    {
+      "patch": "wrong_refusal/ambiguity_policy",
+      "category": "wrong_refusal",
+      "family": "section:ambiguity_policy",
+      "rationale": "an ambiguous question was refused although the passages support more than one reading",
+      "targets_high_confidence": [
+        "ev-X01"
+      ],
+      "targets_low_confidence": [],
+      "demoted": false,
+      "status": "not reached: a better-ranked candidate was chosen"
+    },
+    {
+      "patch": "wrong_refusal/refusal_policy",
+      "category": "wrong_refusal",
+      "family": "section:refusal_policy",
+      "rationale": "relax the refusal wording for in-scope questions",
+      "targets_high_confidence": [
+        "ev-X01"
+      ],
+      "targets_low_confidence": [],
+      "demoted": false,
+      "status": "not reached: a better-ranked candidate was chosen"
+    },
+    {
+      "patch": "wrong_refusal/min_score-0.05",
+      "category": "wrong_refusal",
+      "family": "min_score",
+      "rationale": "lower the evidence threshold so relevant chunks are not cut",
+      "targets_high_confidence": [
+        "ev-X01"
+      ],
+      "targets_low_confidence": [],
+      "demoted": false,
+      "status": "not reached: a better-ranked candidate was chosen"
+    },
+    {
+      "patch": "prompt_defect/tool_policy",
+      "category": "prompt_defect",
+      "family": "section:tool_policy",
+      "rationale": "1 failing case(s) point at the tool_policy section",
+      "targets_high_confidence": [],
+      "targets_low_confidence": [
+        "ev-T01"
+      ],
+      "demoted": false,
+      "status": "not reached: a better-ranked candidate was chosen"
+    }
+  ],
+  "score_before": {
+    "dev": {
+      "passes": 10,
+      "n": 19,
+      "rate": 0.526
+    }
+  },
+  "score_after": {
+    "dev": {
+      "passes": 11,
+      "n": 19,
+      "rate": 0.579
+    }
+  },
+  "fixed": [
+    "ev-M02"
+  ],
+  "regressed": [],
+  "still_failing": [
+    "ev-A01",
+    "ev-M01",
+    "ev-M03",
+    "ev-O01",
+    "ev-T01",
+    "ev-T02",
+    "ev-T03",
+    "ev-X01"
+  ],
+  "net_gain": 1,
+  "accepted": true,
+  "gate_reason": "confirmed: 1 of 1 fixes held on the rerun; net gain 1 exceeds the noise floor 0",
+  "confirmation": {
+    "rerun_cases": [
+      "ev-M02"
+    ],
+    "fixes_first_run": [
+      "ev-M02"
+    ],
+    "fixes_held": [
+      "ev-M02"
+    ],
+    "fixes_dropped": [],
+    "regressed_still_failing": [],
+    "regressed_passed_on_rerun": [],
+    "first_run_gate": "net gain 1 exceeds the noise floor 0 with 0 regression(s)"
+  },
+  "status": "accepted",
+  "rejected_drafts": 0,
+  "dev_scorecard": {
+    "pass_rate": {
+      "passes": 11,
+      "n": 19,
+      "rate": 0.579,
+      "wilson95": [
+        0.363,
+        0.769
+      ]
+    },
+    "groundedness": 0.867
+  },
+  "citation_repairs_dev": 0
+}

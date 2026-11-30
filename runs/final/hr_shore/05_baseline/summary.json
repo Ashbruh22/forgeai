@@ -1,0 +1,25 @@
+{
+  "judge": "llama3.1:8b",
+  "scored_on": "2026-11-30",
+  "top_k": 5,
+  "layer2_low_confidence_types": [
+    "number_swap_given",
+    "negation",
+    "padded_correct",
+    "concise_correct"
+  ],
+  "dev": {
+    "cases": 24,
+    "pass_rate": {
+      "passes": 18,
+      "n": 24,
+      "rate": 0.75,
+      "wilson95": [
+        0.551,
+        0.88
+      ]
+    }
+  },
+  "citation_repairs": 5,
+  "mean_agent_latency_ms": 5400
+}

@@ -1,0 +1,116 @@
+{
+  "cases": 19,
+  "pass_rate": {
+    "passes": 11,
+    "n": 19,
+    "rate": 0.579,
+    "wilson95": [
+      0.363,
+      0.769
+    ]
+  },
+  "pass_rate_without_layer2_upgrades": {
+    "passes": 11,
+    "n": 19,
+    "rate": 0.579,
+    "wilson95": [
+      0.363,
+      0.769
+    ]
+  },
+  "pass_rate_by_type": {
+    "ambiguous": {
+      "passes": 0,
+      "n": 1,
+      "rate": 0.0,
+      "wilson95": [
+        0.0,
+        0.793
+      ]
+    },
+    "answerable": {
+      "passes": 7,
+      "n": 8,
+      "rate": 0.875,
+      "wilson95": [
+        0.529,
+        0.978
+      ]
+    },
+    "multidoc": {
+      "passes": 1,
+      "n": 3,
+      "rate": 0.333,
+      "wilson95": [
+        0.061,
+        0.792
+      ]
+    },
+    "out_of_scope": {
+      "passes": 3,
+      "n": 4,
+      "rate": 0.75,
+      "wilson95": [
+        0.301,
+        0.954
+      ]
+    },
+    "tool_required": {
+      "passes": 0,
+      "n": 3,
+      "rate": 0.0,
+      "wilson95": [
+        0.0,
+        0.562
+      ]
+    }
+  },
+  "groundedness": {
+    "passes": 13,
+    "n": 15,
+    "rate": 0.867,
+    "wilson95": [
+      0.621,
+      0.963
+    ],
+    "note": "answered cases whose every claim is supported by the retrieved context (layer 2)"
+  },
+  "key_fact_recall": {
+    "matched": 15,
+    "total": 19,
+    "rate": 0.789,
+    "layer1_only_rate": 0.684
+  },
+  "refusal": {
+    "precision": 0.75,
+    "recall": 0.75,
+    "refused_by_agent": 4,
+    "refusal_expected": 4,
+    "answered_when_refusal_expected": 1
+  },
+  "citation_validity": {
+    "valid": 22,
+    "total": 23,
+    "rate": 0.957
+  },
+  "retrieval_hit_at_k": {
+    "k": 6,
+    "hits": 11,
+    "n": 15,
+    "rate": 0.733,
+    "mean_first_hit_rank": 1.09
+  },
+  "tool_accuracy": {
+    "correct": 0,
+    "n": 1,
+    "rate": 0.0
+  },
+  "latency_ms": {
+    "mean": 4837,
+    "median": 209,
+    "max": 19309
+  },
+  "tokens_per_case": {},
+  "layer2_low_confidence_types": [],
+  "low_confidence_cases": 4
+}

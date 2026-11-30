@@ -1,0 +1,117 @@
+{
+  "cases": 9,
+  "pass_rate": {
+    "passes": 5,
+    "n": 9,
+    "rate": 0.556,
+    "wilson95": [
+      0.267,
+      0.811
+    ]
+  },
+  "pass_rate_without_layer2_upgrades": {
+    "passes": 4,
+    "n": 9,
+    "rate": 0.444,
+    "wilson95": [
+      0.189,
+      0.733
+    ]
+  },
+  "pass_rate_by_type": {
+    "answerable": {
+      "passes": 2,
+      "n": 4,
+      "rate": 0.5,
+      "wilson95": [
+        0.15,
+        0.85
+      ]
+    },
+    "multidoc": {
+      "passes": 0,
+      "n": 2,
+      "rate": 0.0,
+      "wilson95": [
+        0.0,
+        0.658
+      ]
+    },
+    "out_of_scope": {
+      "passes": 2,
+      "n": 2,
+      "rate": 1.0,
+      "wilson95": [
+        0.342,
+        1.0
+      ]
+    },
+    "tool_required": {
+      "passes": 1,
+      "n": 1,
+      "rate": 1.0,
+      "wilson95": [
+        0.207,
+        1.0
+      ]
+    }
+  },
+  "groundedness": {
+    "passes": 3,
+    "n": 5,
+    "rate": 0.6,
+    "wilson95": [
+      0.231,
+      0.882
+    ],
+    "note": "answered cases whose every claim is supported by the retrieved context (layer 2)"
+  },
+  "key_fact_recall": {
+    "matched": 9,
+    "total": 11,
+    "rate": 0.818,
+    "layer1_only_rate": 0.727
+  },
+  "refusal": {
+    "precision": 0.5,
+    "recall": 1.0,
+    "refused_by_agent": 4,
+    "refusal_expected": 2,
+    "answered_when_refusal_expected": 0
+  },
+  "citation_validity": {
+    "valid": 5,
+    "total": 6,
+    "rate": 0.833
+  },
+  "retrieval_hit_at_k": {
+    "k": 6,
+    "hits": 6,
+    "n": 7,
+    "rate": 0.857,
+    "mean_first_hit_rank": 1.33
+  },
+  "tool_accuracy": {
+    "correct": 0,
+    "n": 0,
+    "rate": null
+  },
+  "latency_ms": {
+    "mean": 5668,
+    "median": 4613,
+    "max": 18966
+  },
+  "tokens_per_case": {
+    "agent_in": 6015,
+    "agent_out": 276,
+    "note": "live calls only; cached answers carry no token counts"
+  },
+  "layer2_low_confidence_types": [
+    "padded_correct",
+    "concise_correct"
+  ],
+  "low_confidence_cases": 3,
+  "split": "test",
+  "judge": "llama3.1:8b",
+  "scored_on": "2026-11-30"
+}

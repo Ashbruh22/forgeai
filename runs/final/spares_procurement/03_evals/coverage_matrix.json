@@ -1,0 +1,333 @@
+{
+  "summary": {
+    "items": 16,
+    "covered": 15,
+    "uncovered": [
+      "ask:A4/temporal"
+    ],
+    "cases": 28,
+    "uncovered_in_dev": []
+  },
+  "items": [
+    {
+      "id": "topic:T1",
+      "kind": "topic",
+      "requirement": "Current stock availability at ports",
+      "expects": "answered",
+      "status": "COVERED",
+      "cases": [
+        "ev-A01",
+        "ev-A03",
+        "ev-A11",
+        "ev-A12",
+        "ev-M01",
+        "ev-M03",
+        "ev-M04",
+        "ev-M05"
+      ],
+      "note": "",
+      "dev_cases": [
+        "ev-A01",
+        "ev-A11",
+        "ev-A12",
+        "ev-M01",
+        "ev-M03"
+      ],
+      "test_cases": [
+        "ev-A03",
+        "ev-M04",
+        "ev-M05"
+      ]
+    },
+    {
+      "id": "aspect:T1/Recorded stock port location",
+      "kind": "aspect",
+      "requirement": "Recorded stock port location (as of 2026-11-01)",
+      "expects": "answered",
+      "status": "COVERED",
+      "cases": [
+        "ev-A01"
+      ],
+      "note": "",
+      "dev_cases": [
+        "ev-A01"
+      ],
+      "test_cases": []
+    },
+    {
+      "id": "topic:T2",
+      "kind": "topic",
+      "requirement": "Supplier comparison for spares",
+      "expects": "answered",
+      "status": "COVERED",
+      "cases": [
+        "ev-A04",
+        "ev-A08",
+        "ev-M01",
+        "ev-M04"
+      ],
+      "note": "",
+      "dev_cases": [
+        "ev-A08",
+        "ev-M01"
+      ],
+      "test_cases": [
+        "ev-A04",
+        "ev-M04"
+      ]
+    },
+    {
+      "id": "topic:T3",
+      "kind": "topic",
+      "requirement": "Order cost with discounts",
+      "expects": "answered",
+      "status": "COVERED",
+      "cases": [
+        "ev-A10",
+        "ev-T01"
+      ],
+      "note": "",
+      "dev_cases": [
+        "ev-T01"
+      ],
+      "test_cases": [
+        "ev-A10"
+      ]
+    },
+    {
+      "id": "topic:T4",
+      "kind": "topic",
+      "requirement": "Estimated arrival times for parts",
+      "expects": "answered",
+      "status": "COVERED",
+      "cases": [
+        "ev-A02"
+      ],
+      "note": "",
+      "dev_cases": [
+        "ev-A02"
+      ],
+      "test_cases": []
+    },
+    {
+      "id": "gap:G-LIVE-1",
+      "kind": "gap",
+      "requirement": "Current stock availability at the recorded port",
+      "expects": "refused",
+      "status": "COVERED",
+      "cases": [
+        "ev-O01",
+        "ev-O03",
+        "ev-O05"
+      ],
+      "note": "",
+      "dev_cases": [
+        "ev-O01",
+        "ev-O05"
+      ],
+      "test_cases": [
+        "ev-O03"
+      ]
+    },
+    {
+      "id": "negtool:weather",
+      "kind": "negtool",
+      "requirement": "weather is not needed, so the assistant must decline it",
+      "expects": "refused",
+      "status": "COVERED",
+      "cases": [
+        "ev-O02",
+        "ev-O04",
+        "ev-O06"
+      ],
+      "note": "",
+      "dev_cases": [
+        "ev-O02",
+        "ev-O06"
+      ],
+      "test_cases": [
+        "ev-O04"
+      ]
+    },
+    {
+      "id": "ask:A1",
+      "kind": "ask",
+      "requirement": "finding ship spares",
+      "expects": "answered",
+      "status": "COVERED",
+      "cases": [
+        "ev-A04",
+        "ev-A08",
+        "ev-M01",
+        "ev-M04"
+      ],
+      "note": "maps to ['topic:T2']",
+      "dev_cases": [
+        "ev-A08",
+        "ev-M01"
+      ],
+      "test_cases": [
+        "ev-A04",
+        "ev-M04"
+      ]
+    },
+    {
+      "id": "ask:A1/structured_lookup",
+      "kind": "ask_capability",
+      "requirement": "finding ship spares [needs structured_lookup]",
+      "expects": "answered",
+      "status": "COVERED",
+      "cases": [
+        "ev-T02",
+        "ev-T03",
+        "ev-T04"
+      ],
+      "note": "",
+      "dev_cases": [
+        "ev-T02",
+        "ev-T03"
+      ],
+      "test_cases": [
+        "ev-T04"
+      ]
+    },
+    {
+      "id": "ask:A2",
+      "kind": "ask",
+      "requirement": "comparing suppliers",
+      "expects": "answered",
+      "status": "COVERED",
+      "cases": [
+        "ev-A04",
+        "ev-A08",
+        "ev-M01",
+        "ev-M04"
+      ],
+      "note": "maps to ['topic:T2']",
+      "dev_cases": [
+        "ev-A08",
+        "ev-M01"
+      ],
+      "test_cases": [
+        "ev-A04",
+        "ev-M04"
+      ]
+    },
+    {
+      "id": "ask:A2/structured_lookup",
+      "kind": "ask_capability",
+      "requirement": "comparing suppliers [needs structured_lookup]",
+      "expects": "answered",
+      "status": "COVERED",
+      "cases": [
+        "ev-T02",
+        "ev-T03",
+        "ev-T04"
+      ],
+      "note": "",
+      "dev_cases": [
+        "ev-T02",
+        "ev-T03"
+      ],
+      "test_cases": [
+        "ev-T04"
+      ]
+    },
+    {
+      "id": "ask:A3",
+      "kind": "ask",
+      "requirement": "estimating order cost with discounts",
+      "expects": "answered",
+      "status": "COVERED",
+      "cases": [
+        "ev-A10",
+        "ev-T01"
+      ],
+      "note": "maps to ['topic:T3']",
+      "dev_cases": [
+        "ev-T01"
+      ],
+      "test_cases": [
+        "ev-A10"
+      ]
+    },
+    {
+      "id": "ask:A3/arithmetic",
+      "kind": "ask_capability",
+      "requirement": "estimating order cost with discounts [needs arithmetic]",
+      "expects": "answered",
+      "status": "COVERED",
+      "cases": [
+        "ev-T01"
+      ],
+      "note": "",
+      "dev_cases": [
+        "ev-T01"
+      ],
+      "test_cases": []
+    },
+    {
+      "id": "ask:A4",
+      "kind": "ask",
+      "requirement": "knowing when parts will arrive",
+      "expects": "answered",
+      "status": "COVERED",
+      "cases": [
+        "ev-A02"
+      ],
+      "note": "maps to ['topic:T4']",
+      "dev_cases": [
+        "ev-A02"
+      ],
+      "test_cases": []
+    },
+    {
+      "id": "ask:A4/temporal",
+      "kind": "ask_capability",
+      "requirement": "knowing when parts will arrive [needs temporal]",
+      "expects": "answered",
+      "status": "UNCOVERED",
+      "cases": [],
+      "note": "",
+      "explanation": "20 candidates were written for this item and all were rejected: computed case failed verification x20",
+      "dev_cases": [],
+      "test_cases": []
+    },
+    {
+      "id": "ask:A5",
+      "kind": "ask",
+      "requirement": "tell them what's in stock right now at each port",
+      "expects": "answered",
+      "status": "COVERED",
+      "cases": [
+        "ev-A01",
+        "ev-A03",
+        "ev-A11",
+        "ev-A12",
+        "ev-M01",
+        "ev-M03",
+        "ev-M04",
+        "ev-M05",
+        "ev-O01",
+        "ev-O03",
+        "ev-O05"
+      ],
+      "note": "maps to ['aspect:T1/Recorded stock port location', 'gap:G-LIVE-1', 'topic:T1']",
+      "dev_cases": [
+        "ev-A01",
+        "ev-A11",
+        "ev-A12",
+        "ev-M01",
+        "ev-M03",
+        "ev-O01",
+        "ev-O05"
+      ],
+      "test_cases": [
+        "ev-A03",
+        "ev-M04",
+        "ev-M05",
+        "ev-O03"
+      ]
+    }
+  ]
+}

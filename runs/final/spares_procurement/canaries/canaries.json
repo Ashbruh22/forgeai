@@ -1,0 +1,70 @@
+{
+  "choice": {
+    "chosen": "llama3.1:8b",
+    "ranking": [
+      {
+        "judge": "llama3.1:8b",
+        "layer2_macro_accuracy": 0.933,
+        "low_confidence_types": [
+          "padded_correct",
+          "concise_correct"
+        ]
+      }
+    ],
+    "minimum": 0.9,
+    "low_confidence_types": [
+      "padded_correct",
+      "concise_correct"
+    ]
+  },
+  "tables": {
+    "llama3.1:8b": {
+      "gold": {
+        "n": 5,
+        "pipeline_accuracy": 0.6,
+        "layer2_accuracy": 0.6
+      },
+      "number_swap": {
+        "n": 5,
+        "pipeline_accuracy": 1.0,
+        "layer2_accuracy": 1.0
+      },
+      "number_swap_given": {
+        "n": 3,
+        "pipeline_accuracy": 1.0,
+        "layer2_accuracy": 1.0
+      },
+      "negation": {
+        "n": 5,
+        "pipeline_accuracy": 1.0,
+        "layer2_accuracy": 1.0
+      },
+      "wrong_document": {
+        "n": 5,
+        "pipeline_accuracy": 1.0,
+        "layer2_accuracy": null
+      },
+      "fabricated_clause": {
+        "n": 5,
+        "pipeline_accuracy": 1.0,
+        "layer2_accuracy": 1.0
+      },
+      "padded_correct": {
+        "n": 5,
+        "pipeline_accuracy": 0.8,
+        "layer2_accuracy": 0.8
+      },
+      "concise_correct": {
+        "n": 5,
+        "pipeline_accuracy": 0.8,
+        "layer2_accuracy": 0.8
+      }
+    }
+  },
+  "canary_count": 38,
+  "golds": 5,
+  "low_confidence_types": [
+    "padded_correct",
+    "concise_correct"
+  ]
+}

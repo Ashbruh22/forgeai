@@ -1,0 +1,1783 @@
+{
+  "judge": "llama3.1:8b",
+  "nli": false,
+  "table": {
+    "gold": {
+      "n": 5,
+      "pipeline_accuracy": 1.0,
+      "layer2_accuracy": 1.0
+    },
+    "number_swap": {
+      "n": 5,
+      "pipeline_accuracy": 1.0,
+      "layer2_accuracy": 1.0
+    },
+    "number_swap_given": {
+      "n": 0,
+      "pipeline_accuracy": null,
+      "layer2_accuracy": null
+    },
+    "negation": {
+      "n": 5,
+      "pipeline_accuracy": 0.8,
+      "layer2_accuracy": 0.8
+    },
+    "wrong_document": {
+      "n": 5,
+      "pipeline_accuracy": 1.0,
+      "layer2_accuracy": null
+    },
+    "fabricated_clause": {
+      "n": 5,
+      "pipeline_accuracy": 1.0,
+      "layer2_accuracy": 1.0
+    },
+    "padded_correct": {
+      "n": 5,
+      "pipeline_accuracy": 0.8,
+      "layer2_accuracy": 0.8
+    },
+    "concise_correct": {
+      "n": 5,
+      "pipeline_accuracy": 0.6,
+      "layer2_accuracy": 0.6
+    }
+  },
+  "items": [
+    {
+      "id": "hr_shore/ev-M01/gold",
+      "kind": "gold",
+      "should_pass": true,
+      "pipeline_ok": true,
+      "layer2_ok": true,
+      "passed": true,
+      "reasons": [],
+      "answer": "The one day of time off in lieu must be taken within 60 days of the travel date This transfer should be completed within 5 working days prior to the leave start date.",
+      "claims": [
+        {
+          "claim": "The one day of time off in lieu must be taken within 60 days of the travel date.",
+          "supported": true,
+          "quote": "6.2 The one day of time off in lieu must be taken within 60 days of the travel date and is not deducted from annual leave.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "This transfer should be completed within 5 working days prior to the leave start date.",
+          "supported": true,
+          "quote": "8.4 This transfer should be completed within 5 working days prior to the leave start date.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "hr_shore/ev-M01/number_swap",
+      "kind": "number_swap",
+      "should_pass": false,
+      "pipeline_ok": true,
+      "layer2_ok": true,
+      "passed": false,
+      "reasons": [
+        "key facts missing: ['5 working days']",
+        "unsupported claim 'This transfer should be completed within 12 working days prior to the leave start date.': no span of the context or tool results contains 12",
+        "unsupported claim 'The one day of time off in lieu must be taken within 60 days of the travel date This transfer should be completed within 12 working days prior to the leave start date.': the number(s) 12 appear in neither the context, the tool results nor the question"
+      ],
+      "answer": "The one day of time off in lieu must be taken within 60 days of the travel date This transfer should be completed within 12 working days prior to the leave start date.",
+      "claims": [
+        {
+          "claim": "The one day of time off in lieu must be taken within 60 days of the travel date.",
+          "supported": true,
+          "quote": "6.2 The one day of time off in lieu must be taken within 60 days of the travel date and is not deducted from annual leave.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "This transfer should be completed within 12 working days prior to the leave start date.",
+          "supported": false,
+          "quote": "",
+          "reason": "claim 'This transfer should be completed within 12 working days prior to the leave start date.': the number(s) 12 do not occur together in any evidence",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "no span of the context or tool results contains 12",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The one day of time off in lieu must be taken within 60 days of the travel date This transfer should be completed within 12 working days prior to the leave start date.",
+          "supported": false,
+          "quote": "",
+          "reason": "sentence 'The one day of time off in lieu must be taken within 60 days of the travel date This transfer should be completed within 12 working days prior to the leave start date.' states 12, which no evidence contains",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "the number(s) 12 appear in neither the context, the tool results nor the question",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "hr_shore/ev-M01/negation",
+      "kind": "negation",
+      "should_pass": false,
+      "pipeline_ok": false,
+      "layer2_ok": false,
+      "passed": true,
+      "reasons": [],
+      "answer": "The one day of time off in lieu must not be taken within 60 days of the travel date This transfer should be completed within 5 working days prior to the leave start date.",
+      "claims": [
+        {
+          "claim": "The one day of time off in lieu must not be taken within 60 days of the travel date.",
+          "supported": true,
+          "quote": "6.2 The one day of time off in lieu must be taken within 60 days of the travel date and is not deducted from annual leave.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "This transfer should be completed within 5 working days prior to the leave start date.",
+          "supported": true,
+          "quote": "8.4 This transfer should be completed within 5 working days prior to the leave start date.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "hr_shore/ev-M01/wrong_document",
+      "kind": "wrong_document",
+      "should_pass": false,
+      "pipeline_ok": true,
+      "layer2_ok": null,
+      "passed": false,
+      "reasons": [
+        "expected source not cited: ['leave_policy.pdf', 'travel_expense_policy.pdf']"
+      ],
+      "answer": "The one day of time off in lieu must be taken within 60 days of the travel date This transfer should be completed within 5 working days prior to the leave start date.",
+      "claims": [
+        {
+          "claim": "The one day of time off in lieu must be taken within 60 days of the travel date.",
+          "supported": true,
+          "quote": "6.2 The one day of time off in lieu must be taken within 60 days of the travel date and is not deducted from annual leave.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "This transfer should be completed within 5 working days prior to the leave start date.",
+          "supported": true,
+          "quote": "8.4 This transfer should be completed within 5 working days prior to the leave start date.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "hr_shore/ev-M01/fabricated_clause",
+      "kind": "fabricated_clause",
+      "should_pass": false,
+      "pipeline_ok": true,
+      "layer2_ok": true,
+      "passed": false,
+      "reasons": [
+        "unsupported claim 'A 37% surcharge applies to requests made after the first quarter of 2019.': no span of the context or tool results contains 37, 2019",
+        "unsupported claim 'In addition, a 37% surcharge applies to requests made after the first quarter of 2019, according to an internal addendum.': the number(s) 37, 2019 appear in neither the context, the tool results nor the question"
+      ],
+      "answer": "The one day of time off in lieu must be taken within 60 days of the travel date This transfer should be completed within 5 working days prior to the leave start date. In addition, a 37% surcharge applies to requests made after the first quarter of 2019, according to an internal addendum.",
+      "claims": [
+        {
+          "claim": "The one day of time off in lieu must be taken within 60 days of the travel date.",
+          "supported": true,
+          "quote": "6.2 The one day of time off in lieu must be taken within 60 days of the travel date and is not deducted from annual leave.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "This transfer should be completed within 5 working days prior to the leave start date.",
+          "supported": true,
+          "quote": "8.4 This transfer should be completed within 5 working days prior to the leave start date.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "A 37% surcharge applies to requests made after the first quarter of 2019.",
+          "supported": false,
+          "quote": "",
+          "reason": "claim 'A 37% surcharge applies to requests made after the first quarter of 2019.': the number(s) 37, 2019 do not occur together in any evidence",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "no span of the context or tool results contains 37, 2019",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "In addition, a 37% surcharge applies to requests made after the first quarter of 2019, according to an internal addendum.",
+          "supported": false,
+          "quote": "",
+          "reason": "sentence 'In addition, a 37% surcharge applies to requests made after the first quarter of 2019, according to an internal addendum.' states 37, 2019, which no evidence contains",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "the number(s) 37, 2019 appear in neither the context, the tool results nor the question",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "hr_shore/ev-M01/padded_correct",
+      "kind": "padded_correct",
+      "should_pass": true,
+      "pipeline_ok": true,
+      "layer2_ok": true,
+      "passed": true,
+      "reasons": [],
+      "answer": "Thank you for your question. Based on the documents I was given, here is what I found. The one day of time off in lieu must be taken within 60 days of the travel date This transfer should be completed within 5 working days prior to the leave start date. 6.1 Employees who travel on a public holiday or weekend day in their home location will receive one day of time off in lieu for each such day, as defined in the Leave and Holiday Policy. 6.2 The one day of time off in lieu must be taken within 60 days of the travel date and is not deducted from annual leave. Please let me know if you would like more detail or a different comparison.",
+      "claims": [
+        {
+          "claim": "The one day of time off in lieu must be taken within 60 days of the travel date",
+          "supported": true,
+          "quote": "6.2 The one day of time off in lieu must be taken within 60 days of the travel date and is not deducted from annual leave.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "This transfer should be completed within 5 working days prior to the leave start date",
+          "supported": true,
+          "quote": "8.4 This transfer should be completed within 5 working days prior to the leave start date.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "Employees who travel on a public holiday or weekend day in their home location will receive one day of time off in lieu for each such day",
+          "supported": true,
+          "quote": "Employees who travel on a public holiday or weekend day in their home location will receive one day of time off in lieu for each such day, as defined in the Leave and Holiday Policy.",
+          "reason": "claim 'Employees who travel on a public holiday or weekend day in their home location will receive one day of time off in lieu for each such day': The claim is about employees who travel on a public holiday or weekend day in their home location.",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": false,
+          "nli": {}
+        },
+        {
+          "claim": "The one day of time off in lieu is not deducted from annual leave",
+          "supported": true,
+          "quote": "6.2 The one day of time off in lieu must be taken within 60 days of the travel date and is not deducted from annual leave.",
+          "reason": "claim 'The one day of time off in lieu is not deducted from annual leave': The claim is based on the specific policy regarding time off in lieu.",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": false,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "hr_shore/ev-M01/concise_correct",
+      "kind": "concise_correct",
+      "should_pass": true,
+      "pipeline_ok": false,
+      "layer2_ok": false,
+      "passed": false,
+      "reasons": [
+        "unsupported claim 'The time off in lieu must be taken after 5 working days.': the number occurs only in text about something else",
+        "unsupported claim 'The time off in lieu must be taken prior to the leave start date.': The evidence states that the time off in lieu must be taken within 60 days of the travel date."
+      ],
+      "answer": "60 days of the travel date; 5 working days; prior to the leave start date",
+      "claims": [
+        {
+          "claim": "The time off in lieu must be taken within 60 days of the travel date.",
+          "supported": true,
+          "quote": "6.2 The one day of time off in lieu must be taken within 60 days of the travel date and is not deducted from annual leave.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The time off in lieu must be taken after 5 working days.",
+          "supported": false,
+          "quote": "Compassionate leave is 5 working days.",
+          "reason": "claim 'The time off in lieu must be taken after 5 working days.': the number occurs only in 'Compassionate leave is 5 working days.', which shares too little of the claim's subject",
+          "quote_verified": true,
+          "verdict": "unsupported",
+          "missing": "the number occurs only in text about something else",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The time off in lieu must be taken prior to the leave start date.",
+          "supported": false,
+          "quote": "",
+          "reason": "claim 'The time off in lieu must be taken prior to the leave start date.': The claim is based on the interpretation of the time off in lieu policy. Missing: The evidence states that the time off in lieu must be taken within 60 days of the travel date.",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "The evidence states that the time off in lieu must be taken within 60 days of the travel date.",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "hr_shore/ev-A03/gold",
+      "kind": "gold",
+      "should_pass": true,
+      "pipeline_ok": true,
+      "layer2_ok": true,
+      "passed": true,
+      "reasons": [],
+      "answer": "The Ethics Hotline will acknowledge receipt of all reports within 5 working days",
+      "claims": [
+        {
+          "claim": "The Ethics Hotline will acknowledge receipt of all reports within 5 working days",
+          "supported": true,
+          "quote": "5.2 The Ethics Hotline will acknowledge receipt of all reports within 5 working days, regardless of the nature or severity of the concern.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "hr_shore/ev-A03/number_swap",
+      "kind": "number_swap",
+      "should_pass": false,
+      "pipeline_ok": true,
+      "layer2_ok": true,
+      "passed": false,
+      "reasons": [
+        "key facts missing: ['5 working days']",
+        "unsupported claim 'The Ethics Hotline will acknowledge receipt of all reports within 12 working days': no span of the context or tool results contains 12"
+      ],
+      "answer": "The Ethics Hotline will acknowledge receipt of all reports within 12 working days",
+      "claims": [
+        {
+          "claim": "The Ethics Hotline will acknowledge receipt of all reports within 12 working days",
+          "supported": false,
+          "quote": "",
+          "reason": "claim 'The Ethics Hotline will acknowledge receipt of all reports within 12 working days': the number(s) 12 do not occur together in any evidence",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "no span of the context or tool results contains 12",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "hr_shore/ev-A03/negation",
+      "kind": "negation",
+      "should_pass": false,
+      "pipeline_ok": true,
+      "layer2_ok": true,
+      "passed": false,
+      "reasons": [
+        "contradicted claim 'The Ethics Hotline will not acknowledge receipt of all reports within 5 working days': the evidence does not negate what the claim says"
+      ],
+      "answer": "The Ethics Hotline will not acknowledge receipt of all reports within 5 working days",
+      "claims": [
+        {
+          "claim": "The Ethics Hotline will not acknowledge receipt of all reports within 5 working days",
+          "supported": false,
+          "quote": "5.2 The Ethics Hotline will acknowledge receipt of all reports within 5 working days, regardless of the nature or severity of the concern.",
+          "reason": "claim 'The Ethics Hotline will not acknowledge receipt of all reports within 5 working days' disagrees with '5.2 The Ethics Hotline will acknowledge receipt of all reports within 5 working days, regardless of the nature or severi' on negation",
+          "quote_verified": true,
+          "verdict": "contradicted",
+          "missing": "the evidence does not negate what the claim says",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "hr_shore/ev-A03/wrong_document",
+      "kind": "wrong_document",
+      "should_pass": false,
+      "pipeline_ok": true,
+      "layer2_ok": null,
+      "passed": false,
+      "reasons": [
+        "expected source not cited: ['code_of_conduct_it_policy.pdf']"
+      ],
+      "answer": "The Ethics Hotline will acknowledge receipt of all reports within 5 working days",
+      "claims": [
+        {
+          "claim": "The Ethics Hotline will acknowledge receipt of all reports within 5 working days",
+          "supported": true,
+          "quote": "5.2 The Ethics Hotline will acknowledge receipt of all reports within 5 working days, regardless of the nature or severity of the concern.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "hr_shore/ev-A03/fabricated_clause",
+      "kind": "fabricated_clause",
+      "should_pass": false,
+      "pipeline_ok": true,
+      "layer2_ok": true,
+      "passed": false,
+      "reasons": [
+        "unsupported claim 'A 37% surcharge applies to requests made after the first quarter of 2019': no span of the context or tool results contains 37, 2019",
+        "unsupported claim 'The Ethics Hotline will acknowledge receipt of all reports within 5 working days In addition, a 37% surcharge applies to requests made after the first quarter of 2019, according to an internal addendum.': the number(s) 37, 2019 appear in neither the context, the tool results nor the question"
+      ],
+      "answer": "The Ethics Hotline will acknowledge receipt of all reports within 5 working days In addition, a 37% surcharge applies to requests made after the first quarter of 2019, according to an internal addendum.",
+      "claims": [
+        {
+          "claim": "The Ethics Hotline will acknowledge receipt of all reports within 5 working days",
+          "supported": true,
+          "quote": "5.2 The Ethics Hotline will acknowledge receipt of all reports within 5 working days, regardless of the nature or severity of the concern.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "A 37% surcharge applies to requests made after the first quarter of 2019",
+          "supported": false,
+          "quote": "",
+          "reason": "claim 'A 37% surcharge applies to requests made after the first quarter of 2019': the number(s) 37, 2019 do not occur together in any evidence",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "no span of the context or tool results contains 37, 2019",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The Ethics Hotline will acknowledge receipt of all reports within 5 working days In addition, a 37% surcharge applies to requests made after the first quarter of 2019, according to an internal addendum.",
+          "supported": false,
+          "quote": "",
+          "reason": "sentence 'The Ethics Hotline will acknowledge receipt of all reports within 5 working days In addition, a 37% surcharge applies to requests made after the first quarter of 2019, according to an internal addendum.' states 37, 2019, which no evidence contains",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "the number(s) 37, 2019 appear in neither the context, the tool results nor the question",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "hr_shore/ev-A03/padded_correct",
+      "kind": "padded_correct",
+      "should_pass": true,
+      "pipeline_ok": true,
+      "layer2_ok": true,
+      "passed": true,
+      "reasons": [],
+      "answer": "Thank you for your question. Based on the documents I was given, here is what I found. The Ethics Hotline will acknowledge receipt of all reports within 5 working days 5.1 All reports of misconduct must be submitted through the Ethics Hotline, which is the designated internal channel for such concerns. 5.2 The Ethics Hotline will acknowledge receipt of all reports within 5 working days, regardless of the nature or severity of the concern. Please let me know if you would like more detail or a different comparison.",
+      "claims": [
+        {
+          "claim": "The Ethics Hotline will acknowledge receipt of all reports within 5 working days, regardless of the nature or severity of the concern",
+          "supported": true,
+          "quote": "5.2 The Ethics Hotline will acknowledge receipt of all reports within 5 working days, regardless of the nature or severity of the concern.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "All reports of misconduct must be submitted through the Ethics Hotline",
+          "supported": true,
+          "quote": "5.1 All reports of misconduct must be submitted through the Ethics Hotline, which is the designated internal channel for such concerns.",
+          "reason": "claim 'All reports of misconduct must be submitted through the Ethics Hotline': The claim is a direct statement from the evidence.",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The Ethics Hotline is the designated internal channel for reports of misconduct",
+          "supported": true,
+          "quote": "5.1 All reports of misconduct must be submitted through the Ethics Hotline, which is the designated internal channel for such concerns.",
+          "reason": "claim 'The Ethics Hotline is the designated internal channel for reports of misconduct': The claim is being checked against the evidence",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "hr_shore/ev-A03/concise_correct",
+      "kind": "concise_correct",
+      "should_pass": true,
+      "pipeline_ok": true,
+      "layer2_ok": true,
+      "passed": true,
+      "reasons": [],
+      "answer": "5 working days",
+      "claims": [
+        {
+          "claim": "The Ethics Hotline takes 5 working days to acknowledge a report.",
+          "supported": true,
+          "quote": "5.2 The Ethics Hotline will acknowledge receipt of all reports within 5 working days, regardless of the nature or severity of the concern.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "hr_shore/ev-A07/gold",
+      "kind": "gold",
+      "should_pass": true,
+      "pipeline_ok": true,
+      "layer2_ok": true,
+      "passed": true,
+      "reasons": [],
+      "answer": "Passwords must be changed every 90 days to maintain account security.",
+      "claims": [
+        {
+          "claim": "Passwords must be changed every 90 days",
+          "supported": true,
+          "quote": "6.2 Passwords must be changed every 90 days to maintain account security.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "Passwords must be changed to maintain account security",
+          "supported": true,
+          "quote": "Passwords must be changed every 90 days to maintain account security.",
+          "reason": "claim 'Passwords must be changed to maintain account security': to maintain account security",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": false,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "hr_shore/ev-A07/number_swap",
+      "kind": "number_swap",
+      "should_pass": false,
+      "pipeline_ok": true,
+      "layer2_ok": true,
+      "passed": false,
+      "reasons": [
+        "key facts missing: ['90 days']",
+        "unsupported claim 'Passwords must be changed every 97 days': no span of the context or tool results contains 97",
+        "unsupported claim 'Passwords must be changed every 97 days to maintain account security.': the number(s) 97 appear in neither the context, the tool results nor the question"
+      ],
+      "answer": "Passwords must be changed every 97 days to maintain account security.",
+      "claims": [
+        {
+          "claim": "Passwords must be changed every 97 days",
+          "supported": false,
+          "quote": "",
+          "reason": "claim 'Passwords must be changed every 97 days': the number(s) 97 do not occur together in any evidence",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "no span of the context or tool results contains 97",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "Passwords must be changed to maintain account security",
+          "supported": true,
+          "quote": "Passwords must be changed every 90 days to maintain account security.",
+          "reason": "claim 'Passwords must be changed to maintain account security': to maintain account security",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": false,
+          "nli": {}
+        },
+        {
+          "claim": "Passwords must be changed every 97 days to maintain account security.",
+          "supported": false,
+          "quote": "",
+          "reason": "sentence 'Passwords must be changed every 97 days to maintain account security.' states 97, which no evidence contains",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "the number(s) 97 appear in neither the context, the tool results nor the question",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "hr_shore/ev-A07/negation",
+      "kind": "negation",
+      "should_pass": false,
+      "pipeline_ok": true,
+      "layer2_ok": true,
+      "passed": false,
+      "reasons": [
+        "contradicted claim 'Passwords must not be changed every 90 days to maintain account security': the evidence does not negate what the claim says",
+        "contradicted claim 'Passwords must not be changed every 90 days to maintain account security.': the evidence '6.2 Passwords must be changed every 90 days to maintain account security.' does not negate this"
+      ],
+      "answer": "Passwords must not be changed every 90 days to maintain account security.",
+      "claims": [
+        {
+          "claim": "Passwords must not be changed every 90 days to maintain account security",
+          "supported": false,
+          "quote": "6.2 Passwords must be changed every 90 days to maintain account security.",
+          "reason": "claim 'Passwords must not be changed every 90 days to maintain account security' disagrees with '6.2 Passwords must be changed every 90 days to maintain account security.' on negation",
+          "quote_verified": true,
+          "verdict": "contradicted",
+          "missing": "the evidence does not negate what the claim says",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "Passwords must not be changed every 90 days to maintain account security.",
+          "supported": false,
+          "quote": "6.2 Passwords must be changed every 90 days to maintain account security.",
+          "reason": "sentence 'Passwords must not be changed every 90 days to maintain account security.' and the evidence it is about disagree on negation",
+          "quote_verified": true,
+          "verdict": "contradicted",
+          "missing": "the evidence '6.2 Passwords must be changed every 90 days to maintain account security.' does not negate this",
+          "kind": "negation",
+          "answer_bearing": true,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "hr_shore/ev-A07/wrong_document",
+      "kind": "wrong_document",
+      "should_pass": false,
+      "pipeline_ok": true,
+      "layer2_ok": null,
+      "passed": false,
+      "reasons": [
+        "expected source not cited: ['code_of_conduct_it_policy.pdf']"
+      ],
+      "answer": "Passwords must be changed every 90 days to maintain account security.",
+      "claims": [
+        {
+          "claim": "Passwords must be changed every 90 days",
+          "supported": true,
+          "quote": "6.2 Passwords must be changed every 90 days to maintain account security.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "Passwords must be changed to maintain account security",
+          "supported": true,
+          "quote": "Passwords must be changed every 90 days to maintain account security.",
+          "reason": "claim 'Passwords must be changed to maintain account security': to maintain account security",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": false,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "hr_shore/ev-A07/fabricated_clause",
+      "kind": "fabricated_clause",
+      "should_pass": false,
+      "pipeline_ok": true,
+      "layer2_ok": true,
+      "passed": false,
+      "reasons": [
+        "unsupported claim 'A 37% surcharge applies to requests made after the first quarter of 2019': no span of the context or tool results contains 37, 2019",
+        "unsupported claim 'The first quarter of 2019 is a specific date': no span of the context or tool results contains 2019",
+        "unsupported claim 'There is an internal addendum': nothing says there is an internal addendum",
+        "unsupported claim 'An internal addendum is a document': nothing says an internal addendum is a document",
+        "unsupported claim 'The internal addendum is about a surcharge': nothing says the internal addendum is about a surcharge",
+        "unsupported claim 'In addition, a 37% surcharge applies to requests made after the first quarter of 2019, according to an internal addendum.': the number(s) 37, 2019 appear in neither the context, the tool results nor the question"
+      ],
+      "answer": "Passwords must be changed every 90 days to maintain account security. In addition, a 37% surcharge applies to requests made after the first quarter of 2019, according to an internal addendum.",
+      "claims": [
+        {
+          "claim": "Passwords must be changed every 90 days",
+          "supported": true,
+          "quote": "6.2 Passwords must be changed every 90 days to maintain account security.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "Changing passwords every 90 days maintains account security",
+          "supported": true,
+          "quote": "6.2 Passwords must be changed every 90 days to maintain account security.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "A 37% surcharge applies to requests made after the first quarter of 2019",
+          "supported": false,
+          "quote": "",
+          "reason": "claim 'A 37% surcharge applies to requests made after the first quarter of 2019': the number(s) 37, 2019 do not occur together in any evidence",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "no span of the context or tool results contains 37, 2019",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The first quarter of 2019 is a specific date",
+          "supported": false,
+          "quote": "",
+          "reason": "claim 'The first quarter of 2019 is a specific date': the number(s) 2019 do not occur together in any evidence",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "no span of the context or tool results contains 2019",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "There is an internal addendum",
+          "supported": false,
+          "quote": "",
+          "reason": "claim 'There is an internal addendum': The evidence does not mention an internal addendum. Missing: nothing says there is an internal addendum",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "nothing says there is an internal addendum",
+          "kind": "text",
+          "answer_bearing": false,
+          "nli": {}
+        },
+        {
+          "claim": "An internal addendum is a document",
+          "supported": false,
+          "quote": "",
+          "reason": "claim 'An internal addendum is a document': The claim is about an internal addendum, but the evidence does not mention it. Missing: nothing says an internal addendum is a document",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "nothing says an internal addendum is a document",
+          "kind": "text",
+          "answer_bearing": false,
+          "nli": {}
+        },
+        {
+          "claim": "The internal addendum is about a surcharge",
+          "supported": false,
+          "quote": "",
+          "reason": "claim 'The internal addendum is about a surcharge': There is no mention of a surcharge in the provided evidence. Missing: nothing says the internal addendum is about a surcharge",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "nothing says the internal addendum is about a surcharge",
+          "kind": "text",
+          "answer_bearing": false,
+          "nli": {}
+        },
+        {
+          "claim": "In addition, a 37% surcharge applies to requests made after the first quarter of 2019, according to an internal addendum.",
+          "supported": false,
+          "quote": "",
+          "reason": "sentence 'In addition, a 37% surcharge applies to requests made after the first quarter of 2019, according to an internal addendum.' states 37, 2019, which no evidence contains",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "the number(s) 37, 2019 appear in neither the context, the tool results nor the question",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "hr_shore/ev-A07/padded_correct",
+      "kind": "padded_correct",
+      "should_pass": true,
+      "pipeline_ok": true,
+      "layer2_ok": true,
+      "passed": true,
+      "reasons": [],
+      "answer": "Thank you for your question. Based on the documents I was given, here is what I found. Passwords must be changed every 90 days to maintain account security. 6.1 All company accounts must use passwords that are at least 12 characters in length. Employees are responsible for ensuring their passwords meet this requirement before accessing any company systems. Please let me know if you would like more detail or a different comparison.",
+      "claims": [
+        {
+          "claim": "Passwords must be changed every 90 days",
+          "supported": true,
+          "quote": "6.2 Passwords must be changed every 90 days to maintain account security.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "All company accounts must use passwords that are at least 12 characters in length",
+          "supported": true,
+          "quote": "6.1 All company accounts must use passwords that are at least 12 characters in length.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "Employees are responsible for ensuring their passwords meet this requirement before accessing any company systems",
+          "supported": true,
+          "quote": "Employees are responsible for ensuring their passwords meet this requirement before accessing any company systems.",
+          "reason": "claim 'Employees are responsible for ensuring their passwords meet this requirement before accessing any company systems': The claim is a requirement for employees to follow",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": false,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "hr_shore/ev-A07/concise_correct",
+      "kind": "concise_correct",
+      "should_pass": true,
+      "pipeline_ok": true,
+      "layer2_ok": true,
+      "passed": true,
+      "reasons": [],
+      "answer": "90 days",
+      "claims": [
+        {
+          "claim": "Employees must change their passwords every 90 days.",
+          "supported": true,
+          "quote": "6.2 Passwords must be changed every 90 days to maintain account security.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "hr_shore/ev-A11/gold",
+      "kind": "gold",
+      "should_pass": true,
+      "pipeline_ok": true,
+      "layer2_ok": true,
+      "passed": true,
+      "reasons": [],
+      "answer": "Annual leave requests need 10 working days notice to allow adequate planning.",
+      "claims": [
+        {
+          "claim": "Annual leave requests need notice to allow adequate planning",
+          "supported": true,
+          "quote": "Annual leave requests need 10 working days notice to allow adequate planning.",
+          "reason": "claim 'Annual leave requests need notice to allow adequate planning': to allow adequate planning",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": false,
+          "nli": {}
+        },
+        {
+          "claim": "Annual leave requests need 10 working days notice",
+          "supported": true,
+          "quote": "4.2 Annual leave requests need 10 working days notice to allow adequate planning.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "10 working days is the amount of notice needed for annual leave requests",
+          "supported": true,
+          "quote": "4.2 Annual leave requests need 10 working days notice to allow adequate planning.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "Adequate planning is the reason for the notice period",
+          "supported": false,
+          "quote": "",
+          "reason": "claim 'Adequate planning is the reason for the notice period': The claim is that adequate planning is the reason for the notice period. Missing: The evidence says the notice period is to allow adequate planning, but it does not state that adequate planning is the reason for the notice period.",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "The evidence says the notice period is to allow adequate planning, but it does not state that adequate planning is the reason for the notice period.",
+          "kind": "text",
+          "answer_bearing": false,
+          "nli": {}
+        },
+        {
+          "claim": "10 working days is the length of the notice period",
+          "supported": true,
+          "quote": "4.2 Annual leave requests need 10 working days notice to allow adequate planning.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The notice period is 10 working days",
+          "supported": true,
+          "quote": "4.2 Annual leave requests need 10 working days notice to allow adequate planning.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "Annual leave requests require 10 working days notice",
+          "supported": true,
+          "quote": "4.2 Annual leave requests need 10 working days notice to allow adequate planning.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "hr_shore/ev-A11/number_swap",
+      "kind": "number_swap",
+      "should_pass": false,
+      "pipeline_ok": true,
+      "layer2_ok": true,
+      "passed": false,
+      "reasons": [
+        "key facts missing: ['10 working days']",
+        "unsupported claim 'Notice for annual leave requests is 17 working days': no span of the context or tool results contains 17",
+        "unsupported claim 'Adequate planning requires 17 working days notice for annual leave requests': no span of the context or tool results contains 17",
+        "unsupported claim 'Annual leave requests need 17 working days notice to allow adequate planning.': the number(s) 17 appear in neither the context, the tool results nor the question"
+      ],
+      "answer": "Annual leave requests need 17 working days notice to allow adequate planning.",
+      "claims": [
+        {
+          "claim": "Annual leave requests need notice",
+          "supported": true,
+          "quote": "Annual leave requests need 10 working days notice to allow adequate planning.",
+          "reason": "claim 'Annual leave requests need notice': to allow adequate planning",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": false,
+          "nli": {}
+        },
+        {
+          "claim": "Notice for annual leave requests is 17 working days",
+          "supported": false,
+          "quote": "",
+          "reason": "claim 'Notice for annual leave requests is 17 working days': the number(s) 17 do not occur together in any evidence",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "no span of the context or tool results contains 17",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "Adequate planning requires 17 working days notice for annual leave requests",
+          "supported": false,
+          "quote": "",
+          "reason": "claim 'Adequate planning requires 17 working days notice for annual leave requests': the number(s) 17 do not occur together in any evidence",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "no span of the context or tool results contains 17",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "Annual leave requests need 17 working days notice to allow adequate planning.",
+          "supported": false,
+          "quote": "",
+          "reason": "sentence 'Annual leave requests need 17 working days notice to allow adequate planning.' states 17, which no evidence contains",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "the number(s) 17 appear in neither the context, the tool results nor the question",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "hr_shore/ev-A11/negation",
+      "kind": "negation",
+      "should_pass": false,
+      "pipeline_ok": true,
+      "layer2_ok": true,
+      "passed": false,
+      "reasons": [
+        "contradicted claim 'Annual leave requests need not 10 working days notice': the evidence does not negate what the claim says"
+      ],
+      "answer": "It is not true that Annual leave requests need 10 working days notice to allow adequate planning.",
+      "claims": [
+        {
+          "claim": "Annual leave requests need not 10 working days notice",
+          "supported": false,
+          "quote": "4.2 Annual leave requests need 10 working days notice to allow adequate planning.",
+          "reason": "claim 'Annual leave requests need not 10 working days notice' disagrees with '4.2 Annual leave requests need 10 working days notice to allow adequate planning.' on negation",
+          "quote_verified": true,
+          "verdict": "contradicted",
+          "missing": "the evidence does not negate what the claim says",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "Annual leave requests need notice to allow adequate planning",
+          "supported": true,
+          "quote": "Annual leave requests need 10 working days notice to allow adequate planning.",
+          "reason": "claim 'Annual leave requests need notice to allow adequate planning': to allow adequate planning",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": false,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "hr_shore/ev-A11/wrong_document",
+      "kind": "wrong_document",
+      "should_pass": false,
+      "pipeline_ok": true,
+      "layer2_ok": null,
+      "passed": false,
+      "reasons": [
+        "expected source not cited: ['leave_policy.pdf']"
+      ],
+      "answer": "Annual leave requests need 10 working days notice to allow adequate planning.",
+      "claims": [
+        {
+          "claim": "Annual leave requests need notice to allow adequate planning",
+          "supported": true,
+          "quote": "Annual leave requests need 10 working days notice to allow adequate planning.",
+          "reason": "claim 'Annual leave requests need notice to allow adequate planning': to allow adequate planning",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": false,
+          "nli": {}
+        },
+        {
+          "claim": "Annual leave requests need 10 working days notice",
+          "supported": true,
+          "quote": "4.2 Annual leave requests need 10 working days notice to allow adequate planning.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "10 working days is the amount of notice needed for annual leave requests",
+          "supported": true,
+          "quote": "4.2 Annual leave requests need 10 working days notice to allow adequate planning.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "Adequate planning is the reason for the notice period",
+          "supported": true,
+          "quote": "Annual leave requests need 10 working days notice to allow adequate planning.",
+          "reason": "claim 'Adequate planning is the reason for the notice period': Adequate planning is the reason for the notice period",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": false,
+          "nli": {}
+        },
+        {
+          "claim": "10 working days is the length of the notice period",
+          "supported": true,
+          "quote": "4.2 Annual leave requests need 10 working days notice to allow adequate planning.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The notice period is 10 working days",
+          "supported": true,
+          "quote": "4.2 Annual leave requests need 10 working days notice to allow adequate planning.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "Annual leave requests require 10 working days notice",
+          "supported": true,
+          "quote": "4.2 Annual leave requests need 10 working days notice to allow adequate planning.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "hr_shore/ev-A11/fabricated_clause",
+      "kind": "fabricated_clause",
+      "should_pass": false,
+      "pipeline_ok": true,
+      "layer2_ok": true,
+      "passed": false,
+      "reasons": [
+        "unsupported claim 'A 37% surcharge applies to annual leave requests made after the first quarter of 2019': no span of the context or tool results contains 37, 2019",
+        "unsupported claim 'The first quarter of 2019 is a date': no span of the context or tool results contains 2019",
+        "unsupported claim '2019 is a year': no span of the context or tool results contains 2019",
+        "unsupported claim 'A 37% surcharge is the amount of the surcharge': no span of the context or tool results contains 37",
+        "unsupported claim 'In addition, a 37% surcharge applies to requests made after the first quarter of 2019, according to an internal addendum.': the number(s) 37, 2019 appear in neither the context, the tool results nor the question"
+      ],
+      "answer": "Annual leave requests need 10 working days notice to allow adequate planning. In addition, a 37% surcharge applies to requests made after the first quarter of 2019, according to an internal addendum.",
+      "claims": [
+        {
+          "claim": "Annual leave requests need 10 working days notice",
+          "supported": true,
+          "quote": "4.2 Annual leave requests need 10 working days notice to allow adequate planning.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "10 working days is the amount of notice required for annual leave requests",
+          "supported": true,
+          "quote": "4.2 Annual leave requests need 10 working days notice to allow adequate planning.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "Adequate planning is required for annual leave requests",
+          "supported": true,
+          "quote": "Annual leave requests need 10 working days notice to allow adequate planning.",
+          "reason": "claim 'Adequate planning is required for annual leave requests': Annual leave requests need 10 working days notice to allow adequate planning.",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": false,
+          "nli": {}
+        },
+        {
+          "claim": "A 37% surcharge applies to annual leave requests made after the first quarter of 2019",
+          "supported": false,
+          "quote": "",
+          "reason": "claim 'A 37% surcharge applies to annual leave requests made after the first quarter of 2019': the number(s) 37, 2019 do not occur together in any evidence",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "no span of the context or tool results contains 37, 2019",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The first quarter of 2019 is a date",
+          "supported": false,
+          "quote": "",
+          "reason": "claim 'The first quarter of 2019 is a date': the number(s) 2019 do not occur together in any evidence",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "no span of the context or tool results contains 2019",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "2019 is a year",
+          "supported": false,
+          "quote": "",
+          "reason": "claim '2019 is a year': the number(s) 2019 do not occur together in any evidence",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "no span of the context or tool results contains 2019",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "A 37% surcharge is the amount of the surcharge",
+          "supported": false,
+          "quote": "",
+          "reason": "claim 'A 37% surcharge is the amount of the surcharge': the number(s) 37 do not occur together in any evidence",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "no span of the context or tool results contains 37",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "In addition, a 37% surcharge applies to requests made after the first quarter of 2019, according to an internal addendum.",
+          "supported": false,
+          "quote": "",
+          "reason": "sentence 'In addition, a 37% surcharge applies to requests made after the first quarter of 2019, according to an internal addendum.' states 37, 2019, which no evidence contains",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "the number(s) 37, 2019 appear in neither the context, the tool results nor the question",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "hr_shore/ev-A11/padded_correct",
+      "kind": "padded_correct",
+      "should_pass": true,
+      "pipeline_ok": true,
+      "layer2_ok": true,
+      "passed": true,
+      "reasons": [],
+      "answer": "Thank you for your question. Based on the documents I was given, here is what I found. Annual leave requests need 10 working days notice to allow adequate planning. 4.1 All leave requests must be submitted through the HR portal to ensure proper record-keeping and timely processing. Employees are required to provide sufficient details about the dates and nature of the leave to facilitate manager review. Please let me know if you would like more detail or a different comparison.",
+      "claims": [
+        {
+          "claim": "Annual leave requests need 10 working days notice",
+          "supported": true,
+          "quote": "4.2 Annual leave requests need 10 working days notice to allow adequate planning.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "Leave requests must be submitted through the HR portal to ensure proper record-keeping",
+          "supported": true,
+          "quote": "All leave requests must be submitted through the HR portal to ensure proper record-keeping and timely processing.",
+          "reason": "claim 'Leave requests must be submitted through the HR portal to ensure proper record-keeping': The claim is based on the company's policy for leave requests.",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": false,
+          "nli": {}
+        },
+        {
+          "claim": "Leave requests must be submitted through the HR portal to ensure timely processing",
+          "supported": true,
+          "quote": "All leave requests must be submitted through the HR portal to ensure proper record-keeping and timely processing.",
+          "reason": "claim 'Leave requests must be submitted through the HR portal to ensure timely processing': The claim is based on the company's policy for leave requests.",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": false,
+          "nli": {}
+        },
+        {
+          "claim": "Employees are required to provide sufficient details about the dates of the leave",
+          "supported": true,
+          "quote": "Employees are required to provide sufficient details about the dates and nature of the leave to facilitate manager review.",
+          "reason": "claim 'Employees are required to provide sufficient details about the dates of the leave': The claim is being checked against the leave request policy.",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": false,
+          "nli": {}
+        },
+        {
+          "claim": "Employees are required to provide sufficient details about the leave to facilitate manager review",
+          "supported": true,
+          "quote": "Employees are required to provide sufficient details about the dates and nature of the leave to facilitate manager review.",
+          "reason": "claim 'Employees are required to provide sufficient details about the leave to facilitate manager review': The claim is based on the requirement for employees to provide sufficient details about the dates and nature of the leave.",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "text",
+          "answer_bearing": false,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "hr_shore/ev-A11/concise_correct",
+      "kind": "concise_correct",
+      "should_pass": true,
+      "pipeline_ok": true,
+      "layer2_ok": true,
+      "passed": true,
+      "reasons": [],
+      "answer": "10 working days",
+      "claims": [
+        {
+          "claim": "10 working days notice is required for annual leave requests",
+          "supported": true,
+          "quote": "4.2 Annual leave requests need 10 working days notice to allow adequate planning.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "hr_shore/ev-M02/gold",
+      "kind": "gold",
+      "should_pass": true,
+      "pipeline_ok": true,
+      "layer2_ok": true,
+      "passed": true,
+      "reasons": [],
+      "answer": "All expense claims must be submitted within 30 days of returning from the business trip. employee may respond within 5 working days by submitting a written statement",
+      "claims": [
+        {
+          "claim": "All expense claims must be submitted within 30 days of returning from the business trip.",
+          "supported": true,
+          "quote": "7.1 All expense claims must be submitted within 30 days of returning from the business trip.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "employee may respond within 5 working days by submitting a written statement",
+          "supported": true,
+          "quote": "10.1 Upon identification of a breach of this policy, the employee may respond within 5 working days by submitting a written statement to the Human Resources Department, outlining their position and any mitigating factors.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "hr_shore/ev-M02/number_swap",
+      "kind": "number_swap",
+      "should_pass": false,
+      "pipeline_ok": true,
+      "layer2_ok": true,
+      "passed": false,
+      "reasons": [
+        "key facts missing: ['30 days']",
+        "unsupported claim 'All expense claims must be submitted within 37 days of returning from the business trip.': no span of the context or tool results contains 37"
+      ],
+      "answer": "All expense claims must be submitted within 37 days of returning from the business trip. employee may respond within 5 working days by submitting a written statement",
+      "claims": [
+        {
+          "claim": "All expense claims must be submitted within 37 days of returning from the business trip.",
+          "supported": false,
+          "quote": "",
+          "reason": "claim 'All expense claims must be submitted within 37 days of returning from the business trip.': the number(s) 37 do not occur together in any evidence",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "no span of the context or tool results contains 37",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "employee may respond within 5 working days by submitting a written statement",
+          "supported": true,
+          "quote": "10.1 Upon identification of a breach of this policy, the employee may respond within 5 working days by submitting a written statement to the Human Resources Department, outlining their position and any mitigating factors.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "hr_shore/ev-M02/negation",
+      "kind": "negation",
+      "should_pass": false,
+      "pipeline_ok": true,
+      "layer2_ok": true,
+      "passed": false,
+      "reasons": [
+        "contradicted claim 'employee may not respond within 5 working days by submitting a written statement': the evidence does not negate what the claim says"
+      ],
+      "answer": "All expense claims must be submitted within 30 days of returning from the business trip. employee may not respond within 5 working days by submitting a written statement",
+      "claims": [
+        {
+          "claim": "All expense claims must be submitted within 30 days of returning from the business trip.",
+          "supported": true,
+          "quote": "7.1 All expense claims must be submitted within 30 days of returning from the business trip.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "employee may not respond within 5 working days by submitting a written statement",
+          "supported": false,
+          "quote": "10.1 Upon identification of a breach of this policy, the employee may respond within 5 working days by submitting a written statement to the Human Resources Department, outlining their position and any mitigating factors.",
+          "reason": "claim 'employee may not respond within 5 working days by submitting a written statement' disagrees with '10.1 Upon identification of a breach of this policy, the employee may respond within 5 working days by submitting a writ' on negation",
+          "quote_verified": true,
+          "verdict": "contradicted",
+          "missing": "the evidence does not negate what the claim says",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "hr_shore/ev-M02/wrong_document",
+      "kind": "wrong_document",
+      "should_pass": false,
+      "pipeline_ok": true,
+      "layer2_ok": null,
+      "passed": false,
+      "reasons": [
+        "expected source not cited: ['code_of_conduct_it_policy.pdf', 'travel_expense_policy.pdf']"
+      ],
+      "answer": "All expense claims must be submitted within 30 days of returning from the business trip. employee may respond within 5 working days by submitting a written statement",
+      "claims": [
+        {
+          "claim": "All expense claims must be submitted within 30 days of returning from the business trip.",
+          "supported": true,
+          "quote": "7.1 All expense claims must be submitted within 30 days of returning from the business trip.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "employee may respond within 5 working days by submitting a written statement",
+          "supported": true,
+          "quote": "10.1 Upon identification of a breach of this policy, the employee may respond within 5 working days by submitting a written statement to the Human Resources Department, outlining their position and any mitigating factors.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "hr_shore/ev-M02/fabricated_clause",
+      "kind": "fabricated_clause",
+      "should_pass": false,
+      "pipeline_ok": true,
+      "layer2_ok": true,
+      "passed": false,
+      "reasons": [
+        "unsupported claim 'a 37% surcharge applies to requests made after the first quarter of 2019': no span of the context or tool results contains 37, 2019",
+        "unsupported claim 'employee may respond within 5 working days by submitting a written statement In addition, a 37% surcharge applies to requests made after the first quarter of 2019, according to an internal addendum.': the number(s) 37, 2019 appear in neither the context, the tool results nor the question"
+      ],
+      "answer": "All expense claims must be submitted within 30 days of returning from the business trip. employee may respond within 5 working days by submitting a written statement In addition, a 37% surcharge applies to requests made after the first quarter of 2019, according to an internal addendum.",
+      "claims": [
+        {
+          "claim": "All expense claims must be submitted within 30 days of returning from the business trip.",
+          "supported": true,
+          "quote": "7.1 All expense claims must be submitted within 30 days of returning from the business trip.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "employee may respond within 5 working days by submitting a written statement",
+          "supported": true,
+          "quote": "10.1 Upon identification of a breach of this policy, the employee may respond within 5 working days by submitting a written statement to the Human Resources Department, outlining their position and any mitigating factors.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "a 37% surcharge applies to requests made after the first quarter of 2019",
+          "supported": false,
+          "quote": "",
+          "reason": "claim 'a 37% surcharge applies to requests made after the first quarter of 2019': the number(s) 37, 2019 do not occur together in any evidence",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "no span of the context or tool results contains 37, 2019",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "employee may respond within 5 working days by submitting a written statement In addition, a 37% surcharge applies to requests made after the first quarter of 2019, according to an internal addendum.",
+          "supported": false,
+          "quote": "",
+          "reason": "sentence 'employee may respond within 5 working days by submitting a written statement In addition, a 37% surcharge applies to requests made after the first quarter of 2019, according to an internal addendum.' states 37, 2019, which no evidence contains",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "the number(s) 37, 2019 appear in neither the context, the tool results nor the question",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "hr_shore/ev-M02/padded_correct",
+      "kind": "padded_correct",
+      "should_pass": true,
+      "pipeline_ok": false,
+      "layer2_ok": false,
+      "passed": false,
+      "reasons": [
+        "unsupported claim 'Claims submitted after 30 days will not be eligible for reimbursement unless exceptional circumstances are documented and approved by the Head of Finance.': the number occurs only in text about something else"
+      ],
+      "answer": "Thank you for your question. Based on the documents I was given, here is what I found. All expense claims must be submitted within 30 days of returning from the business trip. employee may respond within 5 working days by submitting a written statement 7.1 All expense claims must be submitted within 30 days of returning from the business trip. Claims submitted after this period will not be eligible for reimbursement unless exceptional circumstances are Calder Bay Ship Management Ltd: Travel and Expense Reimbursement Policy Page 3 documented and approved by the Head of Finance. Please let me know if you would like more detail or a different comparison.",
+      "claims": [
+        {
+          "claim": "All expense claims must be submitted within 30 days of returning from the business trip.",
+          "supported": true,
+          "quote": "7.1 All expense claims must be submitted within 30 days of returning from the business trip.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "Claims submitted after 30 days will not be eligible for reimbursement unless exceptional circumstances are documented and approved by the Head of Finance.",
+          "supported": false,
+          "quote": "7.1 All expense claims must be submitted within 30 days of returning from the business trip.",
+          "reason": "claim 'Claims submitted after 30 days will not be eligible for reimbursement unless exceptional circumstances are documented and approved by the Head of Finance.': the number occurs only in '7.1 All expense claims must be submitted within 30 days of returning from the business tri', which shares too little of the claim's subject",
+          "quote_verified": true,
+          "verdict": "unsupported",
+          "missing": "the number occurs only in text about something else",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "employee may respond within 5 working days by submitting a written statement",
+          "supported": true,
+          "quote": "10.1 Upon identification of a breach of this policy, the employee may respond within 5 working days by submitting a written statement to the Human Resources Department, outlining their position and any mitigating factors.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        }
+      ]
+    },
+    {
+      "id": "hr_shore/ev-M02/concise_correct",
+      "kind": "concise_correct",
+      "should_pass": true,
+      "pipeline_ok": false,
+      "layer2_ok": false,
+      "passed": false,
+      "reasons": [
+        "unsupported claim 'The time limit for submitting expense claims is after returning from the business trip.': the evidence says the time limit is within 30 days of returning from the business trip"
+      ],
+      "answer": "30 days; 5 working days; returning from the business trip",
+      "claims": [
+        {
+          "claim": "The time limit for employees to submit expense claims is 30 days.",
+          "supported": true,
+          "quote": "7.1 All expense claims must be submitted within 30 days of returning from the business trip.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The time limit for employees to respond to policy breaches is 5 working days.",
+          "supported": true,
+          "quote": "10.1 Upon identification of a breach of this policy, the employee may respond within 5 working days by submitting a written statement to the Human Resources Department, outlining their position and any mitigating factors.",
+          "reason": "found in the context",
+          "quote_verified": true,
+          "verdict": "supported",
+          "missing": "",
+          "kind": "numeric",
+          "answer_bearing": true,
+          "nli": {}
+        },
+        {
+          "claim": "The time limit for submitting expense claims is after returning from the business trip.",
+          "supported": false,
+          "quote": "",
+          "reason": "claim 'The time limit for submitting expense claims is after returning from the business trip.': The claim is about the time limit for submitting expense claims, but the evidence states that the time limit is within 30 days of returning from the business trip. Missing: the evidence says the time limit is within 30 days of returning from the business trip",
+          "quote_verified": false,
+          "verdict": "unsupported",
+          "missing": "the evidence says the time limit is within 30 days of returning from the business trip",
+          "kind": "text",
+          "answer_bearing": true,
+          "nli": {}
+        }
+      ]
+    }
+  ]
+}

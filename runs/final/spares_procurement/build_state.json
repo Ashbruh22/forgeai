@@ -1,0 +1,56 @@
+{
+  "intake": {
+    "exit": 0,
+    "done": true,
+    "seconds": 295.8,
+    "finished": "2026-11-30T06:44:34"
+  },
+  "generate": {
+    "exit": 0,
+    "done": true,
+    "seconds": 86.0,
+    "finished": "2026-11-30T06:46:00"
+  },
+  "evals": {
+    "exit": 3,
+    "done": true,
+    "seconds": 526.2,
+    "finished": "2026-11-30T06:54:46"
+  },
+  "freeze": {
+    "exit": 0,
+    "done": true,
+    "seconds": 7.3,
+    "finished": "2026-11-30T06:54:53"
+  },
+  "canaries": {
+    "exit": 0,
+    "done": true,
+    "seconds": 158.8,
+    "finished": "2026-11-30T06:57:32"
+  },
+  "baseline": {
+    "exit": 0,
+    "done": true,
+    "seconds": 344.7,
+    "finished": "2026-11-30T07:03:17"
+  },
+  "noise": {
+    "exit": 0,
+    "done": true,
+    "seconds": 298.4,
+    "finished": "2026-11-30T07:08:15"
+  },
+  "optimize": {
+    "exit": 0,
+    "done": true,
+    "seconds": 5608.9,
+    "finished": "2026-11-30T08:41:44"
+  },
+  "report": {
+    "exit": 0,
+    "done": true,
+    "seconds": 20.8,
+    "finished": "2026-11-30T08:42:05"
+  }
+}

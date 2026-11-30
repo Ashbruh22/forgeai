@@ -1,0 +1,83 @@
+{
+  "stop_reason": "the cycle limit (3) was reached",
+  "noise_floor": 0,
+  "iterations": [
+    {
+      "iteration": 1,
+      "accepted": true,
+      "status": "accepted",
+      "category": "prompt_defect",
+      "patch": "prompt_defect/citation_format",
+      "candidates_considered": 6,
+      "citation_repairs_dev": 1,
+      "dev_before": {
+        "passes": 18,
+        "n": 24,
+        "rate": 0.75
+      },
+      "dev_after": {
+        "passes": 19,
+        "n": 24,
+        "rate": 0.792
+      },
+      "fixed": [
+        "ev-M06"
+      ],
+      "regressed": [],
+      "gate": "confirmed: 1 of 1 fixes held on the rerun; net gain 1 exceeds the noise floor 0"
+    },
+    {
+      "iteration": 2,
+      "accepted": true,
+      "status": "accepted",
+      "category": "prompt_defect",
+      "patch": "prompt_defect/scope",
+      "candidates_considered": 6,
+      "citation_repairs_dev": 0,
+      "dev_before": {
+        "passes": 19,
+        "n": 24,
+        "rate": 0.792
+      },
+      "dev_after": {
+        "passes": 20,
+        "n": 24,
+        "rate": 0.833
+      },
+      "fixed": [
+        "ev-M01",
+        "ev-M02"
+      ],
+      "regressed": [
+        "ev-M06"
+      ],
+      "gate": "confirmed: 2 of 2 fixes held on the rerun; net gain 1 exceeds the noise floor 0"
+    },
+    {
+      "iteration": 3,
+      "accepted": false,
+      "status": "rejected: gate",
+      "category": "prompt_defect",
+      "patch": "prompt_defect/citation_rules",
+      "candidates_considered": 6,
+      "citation_repairs_dev": 3,
+      "dev_before": {
+        "passes": 20,
+        "n": 24,
+        "rate": 0.833
+      },
+      "dev_after": {
+        "passes": 20,
+        "n": 24,
+        "rate": 0.833
+      },
+      "fixed": [
+        "ev-M06"
+      ],
+      "regressed": [
+        "ev-M02"
+      ],
+      "gate": "net gain 0 does not exceed the noise floor 0"
+    }
+  ]
+}

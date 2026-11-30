@@ -1,0 +1,131 @@
+{
+  "canaries": {
+    "wall_seconds": 74.4,
+    "llm_calls": 59,
+    "cache_hits": 7,
+    "live_llm_seconds": 73.6,
+    "model_load_seconds": 1.2,
+    "model_swaps": 0,
+    "fallbacks": 0,
+    "by_model": {
+      "llama3.1:8b": 52
+    },
+    "ram": {
+      "system_ram_total_gb": 15.7,
+      "peak_system_ram_used_gb": 8.6,
+      "min_free_ram_gb": 7.1,
+      "min_free_ram_pct": 45.3,
+      "low_memory_warnings": 0,
+      "forgeai_process_peak_gb": 0.0,
+      "top_processes_at_peak": {
+        "captured_at": "06:12:03",
+        "sum_of_process_rss_gb": 10.01,
+        "top_processes": [
+          {
+            "name": "llama-server.exe",
+            "pid": 26992,
+            "rss_gb": 0.87
+          },
+          {
+            "name": "MemCompression",
+            "pid": 4304,
+            "rss_gb": 0.74
+          },
+          {
+            "name": "TiWorker.exe",
+            "pid": 20124,
+            "rss_gb": 0.52
+          },
+          {
+            "name": "MsMpEng.exe",
+            "pid": 7084,
+            "rss_gb": 0.28
+          },
+          {
+            "name": "explorer.exe",
+            "pid": 41804,
+            "rss_gb": 0.21
+          },
+          {
+            "name": "chrome.exe",
+            "pid": 45256,
+            "rss_gb": 0.2
+          },
+          {
+            "name": "StartMenuExperienceHost.exe",
+            "pid": 13956,
+            "rss_gb": 0.14
+          },
+          {
+            "name": "OmenCommandCenterBackground.exe",
+            "pid": 16136,
+            "rss_gb": 0.14
+          },
+          {
+            "name": "python3.11.exe",
+            "pid": 37480,
+            "rss_gb": 0.12
+          },
+          {
+            "name": "WhatsApp.Root.exe",
+            "pid": 8696,
+            "rss_gb": 0.12
+          }
+        ],
+        "top_programs": [
+          {
+            "program": "svchost.exe",
+            "processes": 96,
+            "rss_gb": 1.71
+          },
+          {
+            "program": "llama-server.exe",
+            "processes": 1,
+            "rss_gb": 0.87
+          },
+          {
+            "program": "MemCompression",
+            "processes": 1,
+            "rss_gb": 0.74
+          },
+          {
+            "program": "chrome.exe",
+            "processes": 10,
+            "rss_gb": 0.54
+          },
+          {
+            "program": "TiWorker.exe",
+            "processes": 1,
+            "rss_gb": 0.52
+          },
+          {
+            "program": "msedgewebview2.exe",
+            "processes": 6,
+            "rss_gb": 0.29
+          },
+          {
+            "program": "MsMpEng.exe",
+            "processes": 1,
+            "rss_gb": 0.28
+          },
+          {
+            "program": "explorer.exe",
+            "processes": 1,
+            "rss_gb": 0.21
+          },
+          {
+            "program": "python3.11.exe",
+            "processes": 2,
+            "rss_gb": 0.18
+          },
+          {
+            "program": "RuntimeBroker.exe",
+            "processes": 6,
+            "rss_gb": 0.18
+          }
+        ]
+      }
+    },
+    "finished": "2026-11-30T06:12:47"
+  }
+}

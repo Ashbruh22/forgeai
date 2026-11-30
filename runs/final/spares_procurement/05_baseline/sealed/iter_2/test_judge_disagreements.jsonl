@@ -1,0 +1,1 @@
+{"case_id": "ev-A03", "kind": "fact_upgraded", "layer1": "key fact not matched", "layer2": "stated in the answer", "fact": "moq: 10", "judge_says_expressed": true, "quote": "10.", "reason": "The answer directly states the minimum order quantity as 10, which matches the required fact.", "upgraded": true}

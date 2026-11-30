@@ -1,0 +1,3 @@
+{"case_id": "ev-A01", "kind": "claims_supported_key_fact_missing", "layer1": ["2026-11-01"], "layer2": "every claim is supported by the retrieved context"}
+{"case_id": "ev-M01", "kind": "refused_but_states_claims", "layer1": "status refused as expected", "layer2": ["The information about the minimum order quantity for part number LF-6949 is not present.", "The information about the supplier code to reference in orders is not present.", "The information about the required supplier code is in the terms document.", "The information about the order terms is in the terms document."]}
+{"case_id": "ev-M03", "kind": "claims_supported_key_fact_missing", "layer1": ["net 45 days"], "layer2": "every claim is supported by the retrieved context"}

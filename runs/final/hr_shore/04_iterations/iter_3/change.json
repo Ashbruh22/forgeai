@@ -1,0 +1,187 @@
+{
+  "iteration": 3,
+  "category": "prompt_defect",
+  "category_counts": {
+    "prompt_defect": 2
+  },
+  "target_cases": [
+    "ev-A14",
+    "ev-M06",
+    "ev-O07"
+  ],
+  "failures": {
+    "ev-A13": {
+      "category": "hallucination",
+      "section": "grounding_rules",
+      "low_confidence": true,
+      "tags": [],
+      "reason": "the evidence '3.2 Employees must provide detailed information about the source, value, and nature of any gift exce' does not negate this"
+    },
+    "ev-A14": {
+      "category": "prompt_defect",
+      "section": "citation_rules",
+      "low_confidence": false,
+      "tags": [
+        "citation_source"
+      ],
+      "reason": "wrong or invalid citation: the expected source was not cited"
+    },
+    "ev-M06": {
+      "category": "prompt_defect",
+      "section": "citation_rules",
+      "low_confidence": true,
+      "tags": [
+        "citation_source"
+      ],
+      "reason": "wrong or invalid citation: the expected source was not cited"
+    },
+    "ev-O07": {
+      "category": "prompt_defect",
+      "section": "scope",
+      "low_confidence": false,
+      "tags": [
+        "expected_refused"
+      ],
+      "reason": "answered (or asked to clarify) where the question is out of scope and should be refused"
+    }
+  },
+  "patch_id": "prompt_defect/citation_rules",
+  "family": "section:citation_rules",
+  "patch": [
+    {
+      "op": "replace",
+      "path": "/prompt_sections/citation_rules",
+      "value": "Cite the chunk behind every claim. Copy \"doc\" and \"chunk_id\" exactly as shown in the context: a chunk_id always looks like <file name>#c<number>, for example \"policy.pdf#c12\", and must be written in full. The \"quote\" must be a short span copied word for word from that chunk's text, never paraphrased. Do not cite a chunk you did not use. Do not put tool results in citations. Only cite a chunk if it contains the fact that supports the claim. Cite one passage per claim."
+    }
+  ],
+  "rationale": "2 failing case(s) point at the citation_rules section",
+  "noise_floor": 0,
+  "candidates_considered": 6,
+  "candidates": [
+    {
+      "patch": "prompt_defect/citation_format",
+      "category": "prompt_defect",
+      "family": "section:citation_rules",
+      "rationale": "2 failing case(s) point at the citation_rules section: citations name the wrong chunk or source",
+      "targets_high_confidence": [
+        "ev-A14"
+      ],
+      "targets_low_confidence": [
+        "ev-M06"
+      ],
+      "demoted": false,
+      "draft_source": "template patches/citation_format v1",
+      "status": "skipped: no-op (the drafted text is a trivial change; no dev run was spent)",
+      "reasons": [
+        "no-op: the rule is already in the section"
+      ]
+    },
+    {
+      "patch": "prompt_defect/citation_rules",
+      "category": "prompt_defect",
+      "family": "section:citation_rules",
+      "rationale": "2 failing case(s) point at the citation_rules section",
+      "targets_high_confidence": [
+        "ev-A14"
+      ],
+      "targets_low_confidence": [
+        "ev-M06"
+      ],
+      "demoted": false,
+      "draft_source": "critic (LLM fallback): no template for this patch",
+      "status": "chosen"
+    },
+    {
+      "patch": "prompt_defect/scope",
+      "category": "prompt_defect",
+      "family": "section:scope",
+      "rationale": "1 failing case(s) point at the scope section",
+      "targets_high_confidence": [
+        "ev-O07"
+      ],
+      "targets_low_confidence": [],
+      "demoted": false,
+      "status": "not reached: a better-ranked candidate was chosen"
+    },
+    {
+      "patch": "hallucination/grounding_rules",
+      "category": "hallucination",
+      "family": "section:grounding_rules",
+      "rationale": "strengthen the grounding rules: quote before you claim",
+      "targets_high_confidence": [],
+      "targets_low_confidence": [
+        "ev-A13"
+      ],
+      "demoted": false,
+      "status": "not reached: a better-ranked candidate was chosen"
+    },
+    {
+      "patch": "hallucination/min_score+0.05",
+      "category": "hallucination",
+      "family": "min_score",
+      "rationale": "raise the evidence threshold so weakly related chunks are not treated as evidence",
+      "targets_high_confidence": [],
+      "targets_low_confidence": [
+        "ev-A13"
+      ],
+      "demoted": false,
+      "status": "not reached: a better-ranked candidate was chosen"
+    },
+    {
+      "patch": "hallucination/temperature=0",
+      "category": "hallucination",
+      "family": "temperature",
+      "rationale": "sample deterministically",
+      "targets_high_confidence": [],
+      "targets_low_confidence": [
+        "ev-A13"
+      ],
+      "demoted": false,
+      "status": "not reached: a better-ranked candidate was chosen"
+    }
+  ],
+  "score_before": {
+    "dev": {
+      "passes": 20,
+      "n": 24,
+      "rate": 0.833
+    }
+  },
+  "score_after": {
+    "dev": {
+      "passes": 20,
+      "n": 24,
+      "rate": 0.833
+    }
+  },
+  "fixed": [
+    "ev-M06"
+  ],
+  "regressed": [
+    "ev-M02"
+  ],
+  "still_failing": [
+    "ev-A13",
+    "ev-A14",
+    "ev-O07"
+  ],
+  "net_gain": 0,
+  "accepted": false,
+  "gate_reason": "net gain 0 does not exceed the noise floor 0",
+  "confirmation": null,
+  "status": "rejected: gate",
+  "rejected_drafts": 2,
+  "dev_scorecard": {
+    "pass_rate": {
+      "passes": 20,
+      "n": 24,
+      "rate": 0.833,
+      "wilson95": [
+        0.641,
+        0.933
+      ]
+    },
+    "groundedness": 0.941
+  },
+  "citation_repairs_dev": 3
+}

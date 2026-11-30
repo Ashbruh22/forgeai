@@ -1,0 +1,35 @@
+{
+  "planted_facts_file": "spares_procurement",
+  "coverage": {
+    "planted_facts": 24,
+    "fully_covered": 4,
+    "partly_covered": 7,
+    "not_reached": 13,
+    "fraction_fully_covered": 0.167,
+    "fraction_reached": 0.458,
+    "not_reached_ids": [
+      "B-S01-02",
+      "B-S01-04",
+      "B-S02-01",
+      "B-S02-02",
+      "B-S02-04",
+      "B-S02-05",
+      "B-S03-02",
+      "B-S03-05",
+      "CSV-HD-1123-S01",
+      "CSV-HD-1123-S02",
+      "CSV-HD-1123-S03",
+      "CSV-TE-2207-S02",
+      "CSV-CP-3310-S03"
+    ]
+  },
+  "key_fact_agreement": {
+    "checked": 12,
+    "agree": 12,
+    "conflicts": 0,
+    "fraction": 1.0,
+    "unplanted_detail_in_a_planted_span": 2,
+    "not_checkable_no_planted_fact_in_span": 17,
+    "disagreements": []
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "iteration": 3,
+  "accepted": false,
+  "score_before": {
+    "test": {
+      "passes": 7,
+      "n": 8,
+      "rate": 0.875,
+      "wilson95": [
+        0.529,
+        0.978
+      ]
+    }
+  },
+  "score_after": {
+    "test": {
+      "passes": 7,
+      "n": 8,
+      "rate": 0.875,
+      "wilson95": [
+        0.529,
+        0.978
+      ]
+    }
+  },
+  "fixed": []
+}

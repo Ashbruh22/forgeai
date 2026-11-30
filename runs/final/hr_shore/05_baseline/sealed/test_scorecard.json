@@ -1,0 +1,110 @@
+{
+  "cases": 8,
+  "pass_rate": {
+    "passes": 8,
+    "n": 8,
+    "rate": 1.0,
+    "wilson95": [
+      0.676,
+      1.0
+    ]
+  },
+  "pass_rate_without_layer2_upgrades": {
+    "passes": 7,
+    "n": 8,
+    "rate": 0.875,
+    "wilson95": [
+      0.529,
+      0.978
+    ]
+  },
+  "pass_rate_by_type": {
+    "answerable": {
+      "passes": 5,
+      "n": 5,
+      "rate": 1.0,
+      "wilson95": [
+        0.566,
+        1.0
+      ]
+    },
+    "multidoc": {
+      "passes": 2,
+      "n": 2,
+      "rate": 1.0,
+      "wilson95": [
+        0.342,
+        1.0
+      ]
+    },
+    "out_of_scope": {
+      "passes": 1,
+      "n": 1,
+      "rate": 1.0,
+      "wilson95": [
+        0.207,
+        1.0
+      ]
+    }
+  },
+  "groundedness": {
+    "passes": 7,
+    "n": 7,
+    "rate": 1.0,
+    "wilson95": [
+      0.646,
+      1.0
+    ],
+    "note": "answered cases whose every claim is supported by the retrieved context (layer 2)"
+  },
+  "key_fact_recall": {
+    "matched": 12,
+    "total": 12,
+    "rate": 1.0,
+    "layer1_only_rate": 0.917
+  },
+  "refusal": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "refused_by_agent": 1,
+    "refusal_expected": 1,
+    "answered_when_refusal_expected": 0
+  },
+  "citation_validity": {
+    "valid": 9,
+    "total": 9,
+    "rate": 1.0
+  },
+  "retrieval_hit_at_k": {
+    "k": 5,
+    "hits": 7,
+    "n": 7,
+    "rate": 1.0,
+    "mean_first_hit_rank": 1
+  },
+  "tool_accuracy": {
+    "correct": 0,
+    "n": 0,
+    "rate": null
+  },
+  "latency_ms": {
+    "mean": 6894,
+    "median": 3468,
+    "max": 28264
+  },
+  "tokens_per_case": {
+    "agent_in": 3054,
+    "agent_out": 180,
+    "note": "live calls only; cached answers carry no token counts"
+  },
+  "layer2_low_confidence_types": [
+    "number_swap_given",
+    "negation",
+    "padded_correct",
+    "concise_correct"
+  ],
+  "low_confidence_cases": 1,
+  "split": "test",
+  "judge": "llama3.1:8b",
+  "scored_on": "2026-11-30"
+}

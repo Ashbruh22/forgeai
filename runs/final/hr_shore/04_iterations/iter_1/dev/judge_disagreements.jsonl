@@ -1,0 +1,2 @@
+{"case_id": "ev-A13", "kind": "layer1_passes_layer2_ungrounded", "layer1": "every deterministic check passed", "layer2": ["The maximum value of a gift that can be accepted without detailed reporting is USD 50.: the evidence '3.2 Employees must provide detailed information about the source, value, and nature of any gift exce' does not negate this"]}
+{"case_id": "ev-A14", "kind": "claims_supported_key_fact_missing", "layer1": ["prior to the leave start date"], "layer2": "every claim is supported by the retrieved context"}

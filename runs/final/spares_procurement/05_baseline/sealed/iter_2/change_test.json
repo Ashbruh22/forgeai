@@ -1,0 +1,29 @@
+{
+  "iteration": 2,
+  "accepted": true,
+  "score_before": {
+    "test": {
+      "passes": 5,
+      "n": 9,
+      "rate": 0.556,
+      "wilson95": [
+        0.267,
+        0.811
+      ]
+    }
+  },
+  "score_after": {
+    "test": {
+      "passes": 6,
+      "n": 9,
+      "rate": 0.667,
+      "wilson95": [
+        0.354,
+        0.879
+      ]
+    }
+  },
+  "fixed": [
+    "ev-A10"
+  ]
+}

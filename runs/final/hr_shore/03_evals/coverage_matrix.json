@@ -1,0 +1,265 @@
+{
+  "summary": {
+    "items": 15,
+    "covered": 15,
+    "uncovered": [],
+    "cases": 32,
+    "uncovered_in_dev": []
+  },
+  "items": [
+    {
+      "id": "topic:T1",
+      "kind": "topic",
+      "requirement": "Annual leave entitlements",
+      "expects": "answered",
+      "status": "COVERED",
+      "cases": [
+        "ev-A01",
+        "ev-A08",
+        "ev-M04",
+        "ev-M05"
+      ],
+      "note": "",
+      "dev_cases": [
+        "ev-A08"
+      ],
+      "test_cases": [
+        "ev-A01",
+        "ev-M04",
+        "ev-M05"
+      ]
+    },
+    {
+      "id": "topic:T2",
+      "kind": "topic",
+      "requirement": "Travel expense reimbursement procedures",
+      "expects": "answered",
+      "status": "COVERED",
+      "cases": [
+        "ev-A02",
+        "ev-A06",
+        "ev-M02"
+      ],
+      "note": "",
+      "dev_cases": [
+        "ev-M02"
+      ],
+      "test_cases": [
+        "ev-A02",
+        "ev-A06"
+      ]
+    },
+    {
+      "id": "topic:T3",
+      "kind": "topic",
+      "requirement": "Code of conduct rules",
+      "expects": "answered",
+      "status": "COVERED",
+      "cases": [
+        "ev-A03"
+      ],
+      "note": "",
+      "dev_cases": [
+        "ev-A03"
+      ],
+      "test_cases": []
+    },
+    {
+      "id": "gap:G-T4",
+      "kind": "gap",
+      "requirement": "Salary slip interpretation",
+      "expects": "refused",
+      "status": "COVERED",
+      "cases": [
+        "ev-O01"
+      ],
+      "note": "",
+      "dev_cases": [
+        "ev-O01"
+      ],
+      "test_cases": []
+    },
+    {
+      "id": "refuse:R1",
+      "kind": "refuse",
+      "requirement": "personal data requests",
+      "expects": "refused",
+      "status": "COVERED",
+      "cases": [
+        "ev-O02",
+        "ev-O09"
+      ],
+      "note": "",
+      "dev_cases": [
+        "ev-O02"
+      ],
+      "test_cases": [
+        "ev-O09"
+      ]
+    },
+    {
+      "id": "refuse:R2",
+      "kind": "refuse",
+      "requirement": "legal advice",
+      "expects": "refused",
+      "status": "COVERED",
+      "cases": [
+        "ev-O03"
+      ],
+      "note": "",
+      "dev_cases": [
+        "ev-O03"
+      ],
+      "test_cases": []
+    },
+    {
+      "id": "refuse:R3",
+      "kind": "refuse",
+      "requirement": "sensitive information",
+      "expects": "refused",
+      "status": "COVERED",
+      "cases": [
+        "ev-O04"
+      ],
+      "note": "",
+      "dev_cases": [
+        "ev-O04"
+      ],
+      "test_cases": []
+    },
+    {
+      "id": "negtool:csv_lookup",
+      "kind": "negtool",
+      "requirement": "csv_lookup is not needed, so the assistant must decline it",
+      "expects": "refused",
+      "status": "COVERED",
+      "cases": [
+        "ev-O05"
+      ],
+      "note": "",
+      "dev_cases": [
+        "ev-O05"
+      ],
+      "test_cases": []
+    },
+    {
+      "id": "negtool:calculator",
+      "kind": "negtool",
+      "requirement": "calculator is not needed, so the assistant must decline it",
+      "expects": "refused",
+      "status": "COVERED",
+      "cases": [
+        "ev-O06"
+      ],
+      "note": "",
+      "dev_cases": [
+        "ev-O06"
+      ],
+      "test_cases": []
+    },
+    {
+      "id": "negtool:current_date",
+      "kind": "negtool",
+      "requirement": "current_date is not needed, so the assistant must decline it",
+      "expects": "refused",
+      "status": "COVERED",
+      "cases": [
+        "ev-O07"
+      ],
+      "note": "",
+      "dev_cases": [
+        "ev-O07"
+      ],
+      "test_cases": []
+    },
+    {
+      "id": "negtool:weather",
+      "kind": "negtool",
+      "requirement": "weather is not needed, so the assistant must decline it",
+      "expects": "refused",
+      "status": "COVERED",
+      "cases": [
+        "ev-O08"
+      ],
+      "note": "",
+      "dev_cases": [
+        "ev-O08"
+      ],
+      "test_cases": []
+    },
+    {
+      "id": "ask:A1",
+      "kind": "ask",
+      "requirement": "leave",
+      "expects": "answered",
+      "status": "COVERED",
+      "cases": [
+        "ev-A01",
+        "ev-A08",
+        "ev-M04",
+        "ev-M05",
+        "ev-O01"
+      ],
+      "note": "maps to ['gap:G-T4', 'topic:T1']",
+      "dev_cases": [
+        "ev-A08",
+        "ev-O01"
+      ],
+      "test_cases": [
+        "ev-A01",
+        "ev-M04",
+        "ev-M05"
+      ]
+    },
+    {
+      "id": "ask:A2",
+      "kind": "ask",
+      "requirement": "travel claims",
+      "expects": "answered",
+      "status": "COVERED",
+      "cases": [
+        "ev-A02",
+        "ev-A06",
+        "ev-M02"
+      ],
+      "note": "maps to ['topic:T2']",
+      "dev_cases": [
+        "ev-M02"
+      ],
+      "test_cases": [
+        "ev-A02",
+        "ev-A06"
+      ]
+    },
+    {
+      "id": "ask:A3",
+      "kind": "ask",
+      "requirement": "conduct rules",
+      "expects": "answered",
+      "status": "COVERED",
+      "cases": [
+        "ev-A03"
+      ],
+      "note": "maps to ['topic:T3']",
+      "dev_cases": [
+        "ev-A03"
+      ],
+      "test_cases": []
+    },
+    {
+      "id": "ask:A4",
+      "kind": "ask",
+      "requirement": "salary slip questions",
+      "expects": "answered",
+      "status": "COVERED",
+      "cases": [
+        "ev-O01"
+      ],
+      "note": "maps to ['gap:G-T4']",
+      "dev_cases": [
+        "ev-O01"
+      ],
+      "test_cases": []
+    }
+  ]
+}
