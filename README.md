@@ -72,7 +72,7 @@ forgeai chat runs\mine\05_final\agent.yaml
 
 `forgeai chat <agent.yaml>` works with any generated agent: `/sources` shows the retrieved chunks, `/debug` the raw JSON and tool calls, `/reset` clears the history, `/quit` leaves.
 
-## Review-day runbook (unseen brief, unattended)
+## runbook 
 
 1. **Close your IDE and your browser, and every other heavy program.** The two 8B models and the embedding model need the GPU and about 12 GB of RAM; a build that is starved of memory slows down or is killed by the operating system.
 2. Check the Ollama settings above (start Ollama after setting them). Both models are already pulled; the build needs no internet.
