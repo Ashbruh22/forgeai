@@ -36,7 +36,7 @@ ollama pull llama3.1:8b
 
 ### Ollama server settings (important)
 
-ForgeAI relies on four Ollama server settings. Set them as **user environment variables**, then quit and restart Ollama so the server picks them up:
+ForgeAI relies on four Ollama server settings. Setting them is **two steps, and both are required**: (1) set them as user environment variables with `setx`, and (2) **fully quit Ollama from the system tray icon and start it again**. `setx` only affects programs started afterwards, so an Ollama that was already running keeps its old settings. (The first build was run without them; the start-up check caught it.)
 
 | variable | value | why |
 |---|---|---|
@@ -50,10 +50,10 @@ setx OLLAMA_NUM_PARALLEL 1
 setx OLLAMA_FLASH_ATTENTION 1
 setx OLLAMA_KV_CACHE_TYPE q8_0
 setx OLLAMA_MAX_LOADED_MODELS 1
-# then quit Ollama from the tray icon and start it again
+# then right-click the Ollama tray icon, choose Quit, and start Ollama again
 ```
 
-Every stage reads the server's own start-up log and prints `wanted X, server has Y` for each variable; a mismatch is shown in the output and recorded in `manifest.json`.
+Every stage reads the server's own start-up log (the preflight check) and prints `wanted X, server has Y` for each variable; a mismatch is shown in the output and recorded in `manifest.json`. If you see a mismatch, the restart did not happen: quit Ollama from the tray and start it again.
 
 ## Quickstart: one command
 
@@ -126,4 +126,4 @@ Tests that need Ollama are marked `live` and are skipped loudly, never silently 
 
 ## Layout
 
-`forgeai/` is the domain-free factory (ingest, intake, guard, generator, evals, judge, optimizer, runner, report, build); a test enforces that it contains no demo-specific logic. `data/` holds the demos' briefs, documents and the synthesis prompts, and `data/rehearsal/` the blind-rehearsal brief and public-domain documents. `runs/` holds the committed outputs of every phase, `scripts/` analysis helpers (not part of the factory), `docs/` the spec and the decisions log.
+`forgeai/` is the domain-free factory (ingest, intake, guard, generator, evals, judge, optimizer, runner, report, build); a test enforces that it contains no demo-specific logic. `data/` holds the demos' briefs, documents and the synthesis prompts, and `data/rehearsal/` the blind-rehearsal brief and public-domain documents. **The blind rehearsal was dropped for time and has not been run** (there is no `runs/rehearsal/`). `runs/` holds the committed outputs of every phase, `scripts/` analysis helpers (not part of the factory), `docs/` the spec and the decisions log.
